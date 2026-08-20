@@ -487,3 +487,105 @@ h1 span { color: var(--cyan); }
   .rd-cta-inner h2 { font-size: 26px; }
 }
 
+
+/* ===========================================================
+   Global motion system (page load, reveals, hover polish)
+   Applies consistently across the whole OJAS site.
+   =========================================================== */
+
+/* Page-level transition on route change (Layout keys page-main by pathname) */
+.page-main { animation: pageMainIn .5s cubic-bezier(.2,.7,.25,1) both; }
+@keyframes pageMainIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* Hero media subtle scale-in (Home hero image) */
+.hero-media img { animation: heroMediaIn 1.4s cubic-bezier(.2,.7,.25,1) both; }
+@keyframes heroMediaIn {
+  from { opacity: 0; transform: scale(1.035); }
+  to   { opacity: .43; transform: none; }
+}
+
+/* Reveal-on-scroll — set by Layout via IntersectionObserver */
+.reveal { opacity: 0; will-change: opacity, transform; }
+.reveal.is-visible {
+  animation: revealFadeUp .75s cubic-bezier(.2,.7,.25,1) both;
+  animation-delay: var(--reveal-delay, 0s);
+}
+@keyframes revealFadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Card hover polish — subtle, no glow overload
+   (Base transitions already defined; add unified arrow motion.) */
+.card-link svg, .section-link svg { transition: transform .28s cubic-bezier(.2,.7,.25,1); }
+.card-link:hover svg, a:hover > .card-link svg { transform: translateX(4px); }
+
+/* Button hover + active — smooth, tactile, no bounce */
+.button-primary, .nav-cta, .button-outline {
+  transition: transform .22s cubic-bezier(.2,.7,.25,1), box-shadow .22s ease, background-color .22s ease, border-color .22s ease, color .22s ease;
+}
+.button-primary:active, .nav-cta:active, .button-outline:active {
+  transform: translateY(0) scale(.985);
+  transition-duration: .08s;
+}
+
+/* FAQ smooth accordion — grid rows trick keeps it framework-free */
+.faq-answer-wrap {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows .32s cubic-bezier(.2,.7,.25,1), opacity .28s ease;
+  opacity: 0;
+}
+.faq-answer-wrap > p { overflow: hidden; margin: 0 40px 0 0; padding-bottom: 17px; color: var(--muted); font-size: 13px; line-height: 1.6; }
+.faq-item.open .faq-answer-wrap { grid-template-rows: 1fr; opacity: 1; }
+.faq-item button { transition: color .22s ease; }
+.faq-item button span:last-child { transition: transform .3s cubic-bezier(.2,.7,.25,1); display: inline-block; }
+.faq-item.open button span:last-child { transform: rotate(180deg); }
+
+/* Navbar dropdown open/close */
+.dropdown { animation: dropdownIn .2s cubic-bezier(.2,.7,.25,1) both; transform-origin: top center; }
+@keyframes dropdownIn {
+  from { opacity: 0; transform: translateY(-6px) scale(.985); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+.dropdown a { transition: background-color .18s ease, color .18s ease, transform .18s ease; }
+.dropdown a:hover { transform: translateX(2px); }
+
+/* Mobile nav drawer */
+.mobile-nav { animation: mobileNavIn .28s cubic-bezier(.2,.7,.25,1) both; }
+@keyframes mobileNavIn {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* Navbar link hover — soft colour transition already present; add underline reveal */
+.desktop-nav > a, .nav-group-link { transition: color .22s ease; }
+.desktop-nav .active::after { transition: transform .35s cubic-bezier(.2,.7,.25,1); }
+
+/* Card / list hover arrow — for solution items etc. */
+.solution-item svg:last-child { transition: transform .25s cubic-bezier(.2,.7,.25,1); }
+.solution-item:hover svg:last-child { transform: translate(3px, -2px); }
+
+/* Ensure inner card image transitions remain in sync (already scoped per page) */
+.platform-image-card img, .solution-image-card img, .rd-area-card img, .use-case-media img, .leader-media img {
+  transition: transform .55s cubic-bezier(.2,.7,.25,1), opacity .35s ease;
+}
+
+/* Respect the user's OS setting — kill motion, keep everything visible */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal, .reveal.is-visible { opacity: 1 !important; transform: none !important; }
+  .hero-media img { opacity: .43 !important; transform: none !important; }
+  .faq-answer-wrap { transition: none !important; }
+}
+
