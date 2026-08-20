@@ -4,6 +4,7 @@ import Layout from "@/layouts/Layout";
 import Home from "@/pages/Home";
 import PlaceholderPage from "@/pages/PlaceholderPage";
 import PlatformsOverview from "@/pages/PlatformsOverview";
+import PlatformConnect from "@/pages/PlatformConnect";
 
 const platformRoutes = ["connect", "vision", "insight", "predict", "twin", "edge", "fleet"];
 const solutionRoutes = [
@@ -21,7 +22,11 @@ function App() {
         <Route element={<Layout />}>
           <Route path="/" element={<Home />} />
           <Route path="/platforms" element={<PlatformsOverview />} />
-          {platformRoutes.map((item) => <Route key={item} path={`/platforms/${item}`} element={<PlaceholderPage section="Platforms" title={item} />} />)}
+          {platformRoutes.map((item) => (
+            item === "connect"
+              ? <Route key={item} path={`/platforms/${item}`} element={<PlatformConnect />} />
+              : <Route key={item} path={`/platforms/${item}`} element={<PlaceholderPage section="Platforms" title={item} />} />
+          ))}
           <Route path="/solutions" element={<PlaceholderPage section="Solutions" title="Intelligence that moves industry forward." />} />
           {solutionRoutes.map((item) => <Route key={item} path={`/solutions/${item}`} element={<PlaceholderPage section="Solutions" title={item} />} />)}
           <Route path="/rd-innovation" element={<PlaceholderPage section="R&D / Innovation" title="Research at the edge of possibility." />} />
