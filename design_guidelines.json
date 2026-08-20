@@ -1,0 +1,56 @@
+{
+  "brand_name": "OJAS",
+  "tagline": "Physical AI, Autonomous Systems & Advanced R&D",
+  "theme": "dark",
+  "typography": {
+    "headings": "Plus Jakarta Sans, sans-serif",
+    "body": "Inter, sans-serif",
+    "mono": "JetBrains Mono, monospace"
+  },
+  "colors": {
+    "background": "#05070B",
+    "surface": "#0A0E17",
+    "surface_elevated": "#111827",
+    "primary": "#00F0FF",
+    "secondary": "#0066FF",
+    "accent": "#00FF88",
+    "border": "#1E293B",
+    "text_primary": "#FFFFFF",
+    "text_secondary": "#94A3B8"
+  },
+  "routes": [
+    "/",
+    "/platforms",
+    "/platforms/connect",
+    "/platforms/vision",
+    "/platforms/insight",
+    "/platforms/predict",
+    "/platforms/twin",
+    "/platforms/edge",
+    "/platforms/fleet",
+    "/solutions",
+    "/solutions/physical-ai",
+    "/solutions/smart-factory",
+    "/solutions/ai-quality-inspection",
+    "/solutions/predictive-operations",
+    "/solutions/worker-safety",
+    "/solutions/autonomous-material-movement",
+    "/solutions/energy-intelligence",
+    "/rd-innovation",
+    "/rd-innovation/physical-ai",
+    "/rd-innovation/humanoid-training",
+    "/rd-innovation/drone-analytics",
+    "/rd-innovation/agv-amr",
+    "/rd-innovation/autonomous-robotics",
+    "/rd-innovation/emerging-technologies",
+    "/about",
+    "/contact"
+  ],
+  "image_urls": {
+    "hero_abstract": "https://images.unsplash.com/photo-1779082550299-4fc2eb5fee89?crop=entropy&cs=srgb&fm=jpg&q=85",
+    "cyber_grid": "https://images.unsplash.com/photo-1771011726574-60ab6028724a?crop=entropy&cs=srgb&fm=jpg&q=85",
+    "tunnel_motion": "https://images.pexels.com/photos/12707786/pexels-photo-12707786.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+  },
+  "component_path": "/app/frontend/src/components/",
+  "instructions_to_main_agent": "Implement a pristine multi-page React/TypeScript application with robust routing for OJAS. Ensure full responsiveness, smooth navigation with multi-tier dropdowns for Platforms, Solutions, and R&D / Innovation, and a gorgeous futuristic dark aesthetic adhering strictly to the OJAS design system."
+}
