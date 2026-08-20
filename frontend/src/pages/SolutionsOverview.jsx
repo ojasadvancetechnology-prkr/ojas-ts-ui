@@ -1,49 +1,186 @@
-import React from 'react';
-import { Link } from 'react-router-dom';
-import { ArrowRight, ShieldCheck, Cpu } from 'lucide-react';
+import { Link } from "react-router-dom";
+import {
+  ArrowRight,
+  BrainCircuit,
+  Factory,
+  Eye,
+  Gauge,
+  ShieldCheck,
+  Waypoints,
+  Zap,
+} from "lucide-react";
+
+const solutions = [
+  {
+    name: "Physical AI",
+    path: "/solutions/physical-ai",
+    tag: "Autonomy & Robotics",
+    icon: BrainCircuit,
+    description:
+      "Perception, decision and action for robots, humanoids and autonomous machines in the real world.",
+    image:
+      "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&w=1200&q=80",
+  },
+  {
+    name: "Smart Factory",
+    path: "/solutions/smart-factory",
+    tag: "Industry 4.0",
+    icon: Factory,
+    description:
+      "Connect every line and machine into one intelligent, adaptive factory — from shopfloor to enterprise.",
+    image:
+      "https://images.unsplash.com/photo-1567789884554-0b844b597180?auto=format&fit=crop&w=1200&q=80",
+  },
+  {
+    name: "AI Quality Inspection",
+    path: "/solutions/ai-quality-inspection",
+    tag: "Vision Systems",
+    icon: Eye,
+    description:
+      "Sub-second defect and anomaly detection on live production lines — with human-grade accuracy.",
+    image:
+      "https://images.unsplash.com/photo-1535378917042-10a22c95931a?auto=format&fit=crop&w=1200&q=80",
+  },
+  {
+    name: "Predictive Operations",
+    path: "/solutions/predictive-operations",
+    tag: "Analytics & Forecasting",
+    icon: Gauge,
+    description:
+      "Move from reactive to predictive — anticipate failures, demand and load before they impact the plant.",
+    image:
+      "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80",
+  },
+  {
+    name: "Worker Safety",
+    path: "/solutions/worker-safety",
+    tag: "Safety Intelligence",
+    icon: ShieldCheck,
+    description:
+      "Real-time hazard, PPE and proximity awareness — protecting workforces without slowing operations.",
+    image:
+      "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1200&q=80",
+  },
+  {
+    name: "Autonomous Material Movement",
+    path: "/solutions/autonomous-material-movement",
+    tag: "AGV / AMR",
+    icon: Waypoints,
+    description:
+      "Coordinate AMRs, forklifts and conveyors as one adaptive fleet across warehouses and yards.",
+    image:
+      "https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=1200&q=80",
+  },
+  {
+    name: "Energy Intelligence",
+    path: "/solutions/energy-intelligence",
+    tag: "Grid & Assets",
+    icon: Zap,
+    description:
+      "Unify substations, solar arrays and battery assets into one control and telemetry plane.",
+    image:
+      "https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1200&q=80",
+  },
+];
+
+const industries = [
+  "Automotive & EV",
+  "Electronics & Semiconductor",
+  "Pharmaceutical",
+  "Manufacturing",
+  "Energy & Utilities",
+  "Food & Beverage",
+];
 
 export default function SolutionsOverview() {
-  const solutions = [
-    { name: 'Physical AI', path: '/solutions/physical-ai', desc: 'Embodied foundation models for autonomous multi-modal robotics and manipulators.' },
-    { name: 'Smart Factory', path: '/solutions/smart-factory', desc: 'Self-optimizing manufacturing lines with real-time adaptive machine control.' },
-    { name: 'AI Quality Inspection', path: '/solutions/ai-quality-inspection', desc: 'Sub-micron defect detection at line speed with continuous neural learning.' },
-    { name: 'Predictive Operations', path: '/solutions/predictive-operations', desc: 'Zero-downtime industrial infrastructure monitoring and automated intervention.' },
-    { name: 'Worker Safety', path: '/solutions/worker-safety', desc: 'Proactive hazard prevention and ergonomic intelligence in heavy industrial plants.' },
-    { name: 'Autonomous Material Movement', path: '/solutions/autonomous-material-movement', desc: 'Intelligent AMR/AGV routing for zero-latency facility logistics.' },
-    { name: 'Energy Intelligence', path: '/solutions/energy-intelligence', desc: 'Grid load forecasting and dynamic power optimization for smart industrial campuses.' }
-  ];
-
   return (
-    <div data-testid="solutions-overview-page" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-16">
-      <div className="text-center max-w-3xl mx-auto space-y-4">
-        <span className="text-xs font-mono text-cyan-400 uppercase tracking-widest">Enterprise Impact</span>
-        <h1 className="text-4xl sm:text-5xl font-black text-white tracking-tight">OJAS Solutions</h1>
-        <p className="text-gray-300 text-lg">
-          Transforming heavy industry, manufacturing, and autonomous logistics through physical AI and real-time intelligence.
+    <div className="solutions-page" data-testid="solutions-overview-page">
+      {/* INTRO */}
+      <section className="solutions-intro" data-testid="solutions-intro">
+        <div className="eyebrow">Our Solutions</div>
+        <h1>
+          Intelligence built for <span>real-world challenges.</span>
+        </h1>
+        <p>
+          Purpose-built solutions that turn OJAS platforms into measurable
+          outcomes on the ground — safer workplaces, smarter factories, more
+          resilient operations. Each solution is composable, deployable and
+          designed to scale.
         </p>
-      </div>
+      </section>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-        {solutions.map((s, idx) => (
-          <Link
-            key={s.path}
-            to={s.path}
-            data-testid={`solution-card-${idx}`}
-            className="group p-8 rounded-2xl bg-[#0A0E17]/90 border border-white/10 hover:border-cyan-500/50 transition-all duration-300 flex flex-col justify-between shadow-xl"
-          >
-            <div className="space-y-4">
-              <div className="w-12 h-12 rounded-xl bg-blue-500/10 border border-blue-500/30 flex items-center justify-center text-blue-400 group-hover:scale-110 transition-transform">
-                <ShieldCheck className="w-6 h-6" />
+      {/* SOLUTION CARDS */}
+      <section className="solutions-grid-section" data-testid="solutions-grid-section">
+        <div className="solution-image-grid">
+          {solutions.map(({ name, path, tag, icon: Icon, description, image }, index) => (
+            <Link
+              to={path}
+              key={path}
+              className="solution-image-card"
+              data-testid={`solution-card-${index}`}
+            >
+              <div className="solution-card-media">
+                <img src={image} alt={`${name} preview`} loading="lazy" />
+                <div className="solution-card-media-shade" />
+                <span className="solution-card-index">0{index + 1}</span>
+                <span className="solution-card-icon">
+                  <Icon size={18} />
+                </span>
               </div>
-              <h3 className="text-2xl font-bold text-white group-hover:text-cyan-300 transition-colors">{s.name}</h3>
-              <p className="text-sm text-gray-400 leading-relaxed">{s.desc}</p>
-            </div>
-            <div className="pt-6 flex items-center gap-2 text-xs font-semibold text-cyan-400 tracking-wider uppercase">
-              Learn More <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-            </div>
+              <div className="solution-card-body">
+                <span className="solution-card-tag">{tag}</span>
+                <h3>{name}</h3>
+                <p>{description}</p>
+                <span className="card-link">
+                  Explore solution <ArrowRight size={15} />
+                </span>
+              </div>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      {/* INDUSTRIES */}
+      <section className="solutions-industries" data-testid="solutions-industries">
+        <div className="solutions-industries-heading">
+          <div className="eyebrow">Industries we serve</div>
+          <h2>
+            Deployed where <span>complexity is highest.</span>
+          </h2>
+        </div>
+        <ul className="industries-list">
+          {industries.map((industry, index) => (
+            <li key={industry} data-testid={`industry-${index}`}>
+              <span className="industries-number">0{index + 1}</span>
+              <span className="industries-name">{industry}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {/* FINAL CTA */}
+      <section className="solutions-cta" data-testid="solutions-cta">
+        <div className="solutions-cta-inner">
+          <div>
+            <div className="eyebrow">Ready to explore?</div>
+            <h2>
+              Have a challenge <span>worth solving?</span>
+            </h2>
+            <p>
+              Bring us the operational problem you&rsquo;re stuck on. We&rsquo;ll
+              show you the fastest path from a working prototype to a deployed
+              solution.
+            </p>
+          </div>
+          <Link
+            to="/contact"
+            className="button-primary"
+            data-testid="solutions-cta-contact"
+          >
+            Talk to OJAS <ArrowRight size={17} />
           </Link>
-        ))}
-      </div>
+        </div>
+      </section>
     </div>
   );
 }

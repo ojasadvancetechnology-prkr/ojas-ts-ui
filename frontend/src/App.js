@@ -7,6 +7,7 @@ import PlatformsOverview from "@/pages/PlatformsOverview";
 import PlatformConnect from "@/pages/PlatformConnect";
 import Contact from "@/pages/Contact";
 import About from "@/pages/About";
+import SolutionsOverview from "@/pages/SolutionsOverview";
 
 const platformRoutes = ["connect", "vision", "insight", "predict", "twin", "edge", "fleet"];
 const solutionRoutes = [
@@ -29,7 +30,7 @@ function App() {
               ? <Route key={item} path={`/platforms/${item}`} element={<PlatformConnect />} />
               : <Route key={item} path={`/platforms/${item}`} element={<PlaceholderPage section="Platforms" title={item} />} />
           ))}
-          <Route path="/solutions" element={<PlaceholderPage section="Solutions" title="Intelligence that moves industry forward." />} />
+          <Route path="/solutions" element={<SolutionsOverview />} />
           {solutionRoutes.map((item) => <Route key={item} path={`/solutions/${item}`} element={<PlaceholderPage section="Solutions" title={item} />} />)}
           <Route path="/rd-innovation" element={<PlaceholderPage section="R&D / Innovation" title="Research at the edge of possibility." />} />
           {researchRoutes.map((item) => <Route key={item} path={`/rd-innovation/${item}`} element={<PlaceholderPage section="R&D / Innovation" title={item} />} />)}
