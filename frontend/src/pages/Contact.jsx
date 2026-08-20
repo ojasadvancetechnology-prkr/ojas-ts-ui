@@ -1,0 +1,292 @@
+import { useState } from "react";
+import { Link } from "react-router-dom";
+import {
+  ArrowRight,
+  Mail,
+  Phone,
+  MapPin,
+  CheckCircle2,
+} from "lucide-react";
+
+const LinkedinIcon = (props) => (
+  <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true" {...props}>
+    <path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.22 8h4.56v14H.22V8zm7.4 0h4.37v1.92h.06c.61-1.15 2.1-2.37 4.32-2.37 4.62 0 5.47 3.04 5.47 7v7.45h-4.55v-6.6c0-1.57-.03-3.6-2.2-3.6-2.2 0-2.54 1.72-2.54 3.5V22H7.62V8z" />
+  </svg>
+);
+
+const TwitterIcon = (props) => (
+  <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true" {...props}>
+    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.451-6.231zm-1.161 17.52h1.833L7.084 4.126H5.117L17.083 19.77z" />
+  </svg>
+);
+
+const GithubIcon = (props) => (
+  <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true" {...props}>
+    <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2.17c-3.2.7-3.87-1.37-3.87-1.37-.52-1.32-1.28-1.67-1.28-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.18 1.75 1.18 1.03 1.76 2.7 1.25 3.35.95.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.18-3.1-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.16 1.19.92-.26 1.9-.39 2.88-.39.98 0 1.96.13 2.88.39 2.2-1.5 3.16-1.19 3.16-1.19.62 1.59.23 2.76.11 3.05.73.81 1.18 1.84 1.18 3.1 0 4.43-2.69 5.4-5.25 5.69.41.36.78 1.05.78 2.12v3.14c0 .31.21.67.8.55C20.22 21.39 23.5 17.07 23.5 12 23.5 5.65 18.35.5 12 .5z" />
+  </svg>
+);
+
+const contactChannels = [
+  {
+    icon: Mail,
+    label: "Email",
+    value: "hello@ojas.ai",
+    href: "mailto:hello@ojas.ai",
+    testid: "contact-email",
+  },
+  {
+    icon: Phone,
+    label: "Phone",
+    value: "+91 80 4890 2200",
+    href: "tel:+918048902200",
+    testid: "contact-phone",
+  },
+  {
+    icon: MapPin,
+    label: "Studio",
+    value: "OJAS Research Labs · Bengaluru, India",
+    href: null,
+    testid: "contact-location",
+  },
+];
+
+const socialLinks = [
+  { icon: LinkedinIcon, label: "LinkedIn", href: "https://linkedin.com", testid: "contact-linkedin" },
+  { icon: TwitterIcon, label: "Twitter / X", href: "https://twitter.com", testid: "contact-twitter" },
+  { icon: GithubIcon, label: "GitHub", href: "https://github.com", testid: "contact-github" },
+];
+
+const interestOptions = [
+  "Physical AI & Robotics",
+  "Smart Factory / Industry 4.0",
+  "AI Quality Inspection",
+  "Predictive Operations",
+  "Autonomous Material Movement",
+  "R&D Collaboration",
+  "Partnership / Investment",
+  "Something else",
+];
+
+const initialForm = {
+  name: "",
+  company: "",
+  email: "",
+  phone: "",
+  subject: "",
+  message: "",
+};
+
+export default function Contact() {
+  const [form, setForm] = useState(initialForm);
+  const [submitted, setSubmitted] = useState(false);
+
+  const handleChange = (field) => (event) => {
+    setForm((prev) => ({ ...prev, [field]: event.target.value }));
+  };
+
+  const handleSubmit = (event) => {
+    event.preventDefault();
+    setSubmitted(true);
+    setForm(initialForm);
+    setTimeout(() => setSubmitted(false), 5000);
+  };
+
+  return (
+    <div className="contact-page" data-testid="contact-page">
+      {/* INTRO */}
+      <section className="contact-intro" data-testid="contact-intro">
+        <div className="eyebrow">Contact OJAS</div>
+        <h1>
+          Let&rsquo;s build <span>what comes next.</span>
+        </h1>
+        <p>
+          Companies, partners and innovators solving hard, real-world technology
+          challenges — we want to hear from you. Tell us what you&rsquo;re trying
+          to move, sense or make autonomous, and we&rsquo;ll bring the right
+          people to the conversation.
+        </p>
+      </section>
+
+      {/* CONTACT LAYOUT */}
+      <section className="contact-layout" data-testid="contact-layout">
+        {/* Left — info */}
+        <aside className="contact-info" data-testid="contact-info">
+          <div className="eyebrow">Reach us</div>
+          <h2>
+            One conversation is often <span>enough to start.</span>
+          </h2>
+          <p>
+            Send us a note, or reach the team directly through any of the
+            channels below. We usually respond within one business day.
+          </p>
+
+          <ul className="contact-channels">
+            {contactChannels.map(({ icon: Icon, label, value, href, testid }) => (
+              <li key={label} data-testid={testid}>
+                <span className="contact-channel-icon">
+                  <Icon size={17} />
+                </span>
+                <div className="contact-channel-body">
+                  <span className="contact-channel-label">{label}</span>
+                  {href ? (
+                    <a href={href}>{value}</a>
+                  ) : (
+                    <span className="contact-channel-value">{value}</span>
+                  )}
+                </div>
+              </li>
+            ))}
+          </ul>
+
+          <div className="contact-socials" data-testid="contact-socials">
+            <span className="contact-socials-label">Follow OJAS</span>
+            <div className="contact-socials-list">
+              {socialLinks.map(({ icon: Icon, label, href, testid }) => (
+                <a
+                  key={label}
+                  href={href}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={label}
+                  data-testid={testid}
+                >
+                  <Icon />
+                </a>
+              ))}
+            </div>
+          </div>
+        </aside>
+
+        {/* Right — form */}
+        <form
+          className="contact-form"
+          onSubmit={handleSubmit}
+          data-testid="contact-form"
+          noValidate
+        >
+          <div className="contact-form-header">
+            <div className="eyebrow">Enquiry form</div>
+            <h3>Tell us about your challenge.</h3>
+          </div>
+
+          <div className="contact-form-grid">
+            <label className="contact-field">
+              <span>Name</span>
+              <input
+                type="text"
+                required
+                value={form.name}
+                onChange={handleChange("name")}
+                placeholder="Your full name"
+                data-testid="contact-input-name"
+              />
+            </label>
+            <label className="contact-field">
+              <span>Company</span>
+              <input
+                type="text"
+                value={form.company}
+                onChange={handleChange("company")}
+                placeholder="Company or organisation"
+                data-testid="contact-input-company"
+              />
+            </label>
+            <label className="contact-field">
+              <span>Email</span>
+              <input
+                type="email"
+                required
+                value={form.email}
+                onChange={handleChange("email")}
+                placeholder="you@company.com"
+                data-testid="contact-input-email"
+              />
+            </label>
+            <label className="contact-field">
+              <span>Phone</span>
+              <input
+                type="tel"
+                value={form.phone}
+                onChange={handleChange("phone")}
+                placeholder="+91 · optional"
+                data-testid="contact-input-phone"
+              />
+            </label>
+            <label className="contact-field contact-field-full">
+              <span>Subject / Interest</span>
+              <select
+                value={form.subject}
+                onChange={handleChange("subject")}
+                data-testid="contact-input-subject"
+                required
+              >
+                <option value="" disabled>
+                  Select an area
+                </option>
+                {interestOptions.map((option) => (
+                  <option key={option} value={option}>
+                    {option}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label className="contact-field contact-field-full">
+              <span>Message</span>
+              <textarea
+                rows={5}
+                required
+                value={form.message}
+                onChange={handleChange("message")}
+                placeholder="Briefly describe the challenge you&rsquo;re working on."
+                data-testid="contact-input-message"
+              />
+            </label>
+          </div>
+
+          <div className="contact-form-footer">
+            <button
+              type="submit"
+              className="button-primary"
+              data-testid="contact-submit"
+            >
+              Send Enquiry <ArrowRight size={16} />
+            </button>
+            {submitted && (
+              <div className="contact-success" data-testid="contact-success">
+                <CheckCircle2 size={16} />
+                <span>Thanks — your enquiry is queued. We&rsquo;ll be in touch shortly.</span>
+              </div>
+            )}
+            <p className="contact-form-note">
+              By sending this enquiry you agree to be contacted by the OJAS team.
+              We never share your details.
+            </p>
+          </div>
+        </form>
+      </section>
+
+      {/* FINAL CTA */}
+      <section className="contact-final-cta" data-testid="contact-final-cta">
+        <div className="contact-final-inner">
+          <div>
+            <div className="eyebrow">Still thinking?</div>
+            <h2>
+              Have a challenge <span>worth solving?</span>
+            </h2>
+            <p>
+              Skip the form — reach a human on the OJAS team and start with a
+              simple conversation.
+            </p>
+          </div>
+          <a
+            href="mailto:hello@ojas.ai"
+            className="button-primary"
+            data-testid="contact-final-cta-button"
+          >
+            Talk to OJAS <ArrowRight size={17} />
+          </a>
+        </div>
+      </section>
+    </div>
+  );
+}

@@ -5,6 +5,7 @@ import Home from "@/pages/Home";
 import PlaceholderPage from "@/pages/PlaceholderPage";
 import PlatformsOverview from "@/pages/PlatformsOverview";
 import PlatformConnect from "@/pages/PlatformConnect";
+import Contact from "@/pages/Contact";
 
 const platformRoutes = ["connect", "vision", "insight", "predict", "twin", "edge", "fleet"];
 const solutionRoutes = [
@@ -32,7 +33,7 @@ function App() {
           <Route path="/rd-innovation" element={<PlaceholderPage section="R&D / Innovation" title="Research at the edge of possibility." />} />
           {researchRoutes.map((item) => <Route key={item} path={`/rd-innovation/${item}`} element={<PlaceholderPage section="R&D / Innovation" title={item} />} />)}
           <Route path="/about" element={<PlaceholderPage section="About" title="Engineering the next continuous system." />} />
-          <Route path="/contact" element={<PlaceholderPage section="Contact" title="Start a conversation with OJAS." />} />
+          <Route path="/contact" element={<Contact />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Route>
       </Routes>
