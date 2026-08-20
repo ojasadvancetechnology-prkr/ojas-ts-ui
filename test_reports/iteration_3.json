@@ -1,0 +1,32 @@
+{
+  "summary": "Frontend-only visual/CSS verification of the five Home page (/) changes on desktop 1920x900 and mobile 375x812 using computed styles + screenshots. Verified: hero image opacity .72, logo width 108px, solution icons have no circle/border, trust-item & approach-step hover effects, and no route regressions (all 6 routes 200 with correct h1). 3 defects found: (a) solution icons render grey #6f8791 instead of cyan due to CSS specificity collision, (b) the translateY lift on .trust-item / .approach-step hover never applies because the .reveal.is-visible animation uses fill-mode 'both' and its final keyframe transform overrides the :hover transform, (c) the mobile hero opacity override (.58) is dead for the same fill-mode reason.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "Home / Solutions section icons", "issue": "Icons are NOT cyan. Computed color/stroke of the svg inside .solution-icon = rgb(111,135,145) (grey). Rule `.solution-item svg:last-child { color: #6f8791 }` (specificity 0,2,1) is a descendant selector that also matches the icon svg (it is the only/last child of .solution-icon), beating `.solution-icon { color: var(--cyan) }` (0,1,0). Fix: scope the arrow rule as `.solution-item > svg:last-child` (also for the hover translate rule at line ~570).", "selector": "[data-testid=solutions-section] .solution-icon svg", "priority": "HIGH"},
+      {"component": "Home / Why OJAS trust cards + Approach steps", "issue": "Card-level hover lift does not render. Computed transform on hover stays matrix(1,0,0,1,0,0) for [data-testid=trust-item-1..3] and [data-testid=approach-step-*]. Root cause: these elements carry class `reveal` and `.reveal.is-visible { animation: revealFadeUp .75s ... both }` — with fill-mode 'both' the animation's final keyframe (transform: translateY(0)) stays applied and CSS animations override normal :hover declarations. Proof: after removing the reveal animation via JS, hover transform correctly became matrix(1,0,0,1,0,-4) (trust) and (0,-3) (approach). Icon scale (1.1 / 1.08), cyan inset box-shadow, cyan border/bg on .approach-icon DO work.", "selector": "[data-testid=trust-item-1], [data-testid=approach-step-think]", "priority": "HIGH"},
+      {"component": "Home / hero (mobile)", "issue": "@media (max-width:560px) sets .hero-media img opacity .58 but computed opacity on 375px viewport is 0.72 — the heroMediaIn animation (fill-mode both, ends at opacity .72) overrides the media query. Mobile hero text sits on a fairly busy image; readability acceptable but the intended dimming is dead code.", "selector": ".hero-media img", "priority": "MEDIUM"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Navbar logo", "issues": ["[data-testid=ojas-logo] is 108x46 as requested, but uses object-fit: cover on a 1254x1254 source, i.e. the logo is cropped rather than aspect-ratio preserved (object-fit: contain would preserve it). Mobile <=560px still sets 110px, slightly larger than desktop 108px - inconsistent but harmless."]}
+    ]
+  },
+  "test_report_links": [],
+  "action_items": [
+    "Scope the solution arrow colour rule to `.solution-item > svg:last-child` so `.solution-icon` renders cyan (#18d8ee).",
+    "Stop the reveal animation from clobbering hover transforms: e.g. add `animation-fill-mode: forwards` with a final keyframe of `transform: none`, or put `.reveal` on a wrapper element and keep hover transforms on the inner card, or set the hover transform on an inner element.",
+    "Either drop the dead mobile `.hero-media img { opacity: .58 }` rule or make heroMediaIn end at a CSS variable so the mobile override applies."
+  ],
+  "critical_code_review_comments": [
+    "App.css uses very long single-line rule blocks (lines 48/57/58/64 are 1000+ chars) making specificity collisions like the solution-icon bug hard to spot; consider splitting into per-section files.",
+    "Any `animation: ... both` on elements that also have :hover transforms will always win the cascade — audit .reveal usage across pages (platform cards, rd-approach-step, etc.) for the same hover-lift regression."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "not tested", "frontend": "3 of 5 requested items fully pass; 2 partial (solution icon colour, card hover lift)"},
+  "seed_data_creation": "none",
+  "should_call_test_agent_after_fix": true,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "Verify via page.evaluate+getComputedStyle: (1) .solution-icon svg color == rgb(24,216,238); (2) hover transform on [data-testid=trust-item-1] == matrix(1,0,0,1,0,-4) and [data-testid=approach-step-think] == (0,-3) WITHOUT removing the reveal class; (3) mobile hero opacity. Routes /platforms /solutions /rd-innovation /about /contact all return 200 and render correct h1 — no regression. Note: tool screenshots of the hero show a ghost of the next section, but bounding rects prove no DOM overlap (hero 90-899, next 899-1837) — screenshot compositing artifact from will-change layers, not a bug.",
+  "rca_of_the_issue": "Both main defects are CSS cascade issues: (1) descendant selector `.solution-item svg:last-child` unintentionally matches the icon svg and has higher specificity than `.solution-icon`; (2) CSS animations with fill-mode 'both' apply their keyframed `transform` at a higher cascade origin than normal :hover declarations, so `.trust-item:hover { transform: translateY(-4px) }` and `.approach-step:hover { transform: translateY(-3px) }` are ignored on revealed elements."
+}
