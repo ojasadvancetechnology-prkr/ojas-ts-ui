@@ -35,7 +35,13 @@ export default function Home() {
   const [openFaq, setOpenFaq] = useState(0);
   return <div className="home-content" data-testid="home-page">
     <section className="home-hero" data-testid="home-hero">
-      <div className="hero-media" aria-hidden="true"><img src="https://images.unsplash.com/photo-1567789884554-0b844b597180?auto=format&fit=crop&w=1920&q=85" alt="" /><div className="hero-media-shade" /></div>
+      <div className="hero-media" aria-hidden="true">
+        <img src="https://images.unsplash.com/photo-1567789884554-0b844b597180?auto=format&fit=crop&w=1920&q=85" alt="" />
+        <img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=1920&q=85" alt="" />
+        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1920&q=85" alt="" />
+        <img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1920&q=85" alt="" />
+        <div className="hero-media-shade" />
+      </div>
       <div className="hero-content"><div className="eyebrow" data-testid="hero-eyebrow">Physical AI · Autonomous Systems · R&D</div><h1 data-testid="hero-title">Building the <span>physical AI future</span> that works in the real world.</h1><p data-testid="hero-description">Intelligent physical systems that perceive, decide and act — continuously.</p><div className="hero-actions"><Link to="/solutions" className="button-primary" data-testid="hero-explore-solutions">Explore solutions <ArrowRight size={17} /></Link><Link to="/rd-innovation" className="button-outline" data-testid="hero-explore-rd">Explore R&D <ArrowUpRight size={17} /></Link></div></div>
       <div className="hero-index" data-testid="hero-index"><span>OJAS / CONTINUOUS INNOVATION</span></div>
     </section>
