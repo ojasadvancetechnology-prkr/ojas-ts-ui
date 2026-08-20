@@ -1,49 +1,177 @@
-import React from 'react';
-import { Link } from 'react-router-dom';
-import { ArrowRight, Cpu, Layers, Sparkles } from 'lucide-react';
+import { Link } from "react-router-dom";
+import { ArrowRight, ArrowUpRight, Network, Eye, Gauge, Sparkles, Waypoints, Zap, Truck, CheckCircle2 } from "lucide-react";
+
+const platforms = [
+  {
+    name: "OJAS Connect",
+    short: "CONNECT",
+    path: "/platforms/connect",
+    tag: "Distributed Infrastructure",
+    icon: Network,
+    description: "Secure infrastructure to connect, monitor and orchestrate distributed systems across sites.",
+    image: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=80",
+  },
+  {
+    name: "OJAS Vision",
+    short: "VISION",
+    path: "/platforms/vision",
+    tag: "Real-time Perception",
+    icon: Eye,
+    description: "Computer vision engineered for detection, inspection and spatial analytics in the physical world.",
+    image: "https://images.unsplash.com/photo-1535378917042-10a22c95931a?auto=format&fit=crop&w=1200&q=80",
+  },
+  {
+    name: "OJAS Insight",
+    short: "INSIGHT",
+    path: "/platforms/insight",
+    tag: "Operational Analytics",
+    icon: Gauge,
+    description: "Turn operational data streams into decisions your teams and machines can act on.",
+    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80",
+  },
+  {
+    name: "OJAS Predict",
+    short: "PREDICT",
+    path: "/platforms/predict",
+    tag: "Predictive Intelligence",
+    icon: Sparkles,
+    description: "Move from reactive to predictive — anticipate failures, demand and shifts before they arrive.",
+    image: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80",
+  },
+  {
+    name: "OJAS Twin",
+    short: "TWIN",
+    path: "/platforms/twin",
+    tag: "Simulated Environments",
+    icon: Waypoints,
+    description: "Model complex physical environments in high fidelity before you change them in the real world.",
+    image: "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&w=1200&q=80",
+  },
+  {
+    name: "OJAS Edge",
+    short: "EDGE",
+    path: "/platforms/edge",
+    tag: "On-device Compute",
+    icon: Zap,
+    description: "Bring intelligence closer to the machines, people and places that need it most.",
+    image: "https://images.unsplash.com/photo-1591405351990-4726e331f141?auto=format&fit=crop&w=1200&q=80",
+  },
+  {
+    name: "OJAS Fleet",
+    short: "FLEET",
+    path: "/platforms/fleet",
+    tag: "Autonomous Coordination",
+    icon: Truck,
+    description: "Coordinate robots, vehicles and mobile assets as a single, adaptive autonomous fleet.",
+    image: "https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=1200&q=80",
+  },
+];
+
+const visionCapabilities = [
+  "Sub-second defect and anomaly detection on live production lines",
+  "Multi-camera spatial understanding for people, machines and material",
+  "Edge-ready models that run reliably in industrial environments",
+  "Continuous learning from your operations, not generic datasets",
+];
 
 export default function PlatformsOverview() {
-  const platforms = [
-    { name: 'Connect', path: '/platforms/connect', desc: 'Real-time telemetry and ultra-low latency mesh networking for distributed robotics.' },
-    { name: 'Vision', path: '/platforms/vision', desc: 'Spatial intelligence and neural camera pipelines for sub-millisecond hazard detection.' },
-    { name: 'Insight', path: '/platforms/insight', desc: 'Predictive analytics and behavioral modeling engine for industrial workforces.' },
-    { name: 'Predict', path: '/platforms/predict', desc: 'Autonomous failure prevention system forecasting mechanical anomalies before occurrence.' },
-    { name: 'Twin', path: '/platforms/twin', desc: 'High-fidelity digital twin simulation environments powered by real-world telemetry.' },
-    { name: 'Edge', path: '/platforms/edge', desc: 'Sub-millisecond on-device neural processing clusters for hardware-agnostic nodes.' },
-    { name: 'Fleet', path: '/platforms/fleet', desc: 'Swarm orchestration and multi-agent routing for autonomous guided vehicles.' }
-  ];
-
   return (
-    <div data-testid="platforms-overview-page" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-16">
-      <div className="text-center max-w-3xl mx-auto space-y-4">
-        <span className="text-xs font-mono text-cyan-400 uppercase tracking-widest">Autonomous Infrastructure</span>
-        <h1 className="text-4xl sm:text-5xl font-black text-white tracking-tight">OJAS Platforms</h1>
-        <p className="text-gray-300 text-lg">
-          The comprehensive modular stack powering physical AI, humanoid training, and distributed edge intelligence.
+    <div className="platforms-page" data-testid="platforms-overview-page">
+      <section className="platforms-intro" data-testid="platforms-intro">
+        <div className="eyebrow">Our Platforms</div>
+        <h1>
+          Technology that connects <span>intelligence</span> to the real world.
+        </h1>
+        <p>
+          A modular stack of OJAS platforms — built to sense, decide and act across physical
+          operations. Composable pieces you can deploy independently or as one system.
         </p>
-      </div>
+      </section>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-        {platforms.map((p, idx) => (
-          <Link
-            key={p.path}
-            to={p.path}
-            data-testid={`platform-card-${idx}`}
-            className="group p-8 rounded-2xl bg-[#0A0E17]/90 border border-white/10 hover:border-cyan-500/50 transition-all duration-300 flex flex-col justify-between shadow-xl"
-          >
-            <div className="space-y-4">
-              <div className="w-12 h-12 rounded-xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400 group-hover:scale-110 transition-transform">
-                <Cpu className="w-6 h-6" />
+      <section className="platforms-grid-section" data-testid="platforms-grid-section">
+        <div className="platform-image-grid">
+          {platforms.map(({ name, short, path, tag, icon: Icon, description, image }, index) => (
+            <Link
+              to={path}
+              key={path}
+              className="platform-image-card"
+              data-testid={`platform-card-${short.toLowerCase()}`}
+            >
+              <div className="platform-card-media">
+                <img src={image} alt={`${name} preview`} loading="lazy" />
+                <div className="platform-card-media-shade" />
+                <span className="platform-card-index">0{index + 1}</span>
+                <span className="platform-card-icon">
+                  <Icon size={18} />
+                </span>
               </div>
-              <h3 className="text-2xl font-bold text-white group-hover:text-cyan-300 transition-colors">{p.name}</h3>
-              <p className="text-sm text-gray-400 leading-relaxed">{p.desc}</p>
-            </div>
-            <div className="pt-6 flex items-center gap-2 text-xs font-semibold text-cyan-400 tracking-wider uppercase">
-              Explore {p.name} <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-            </div>
+              <div className="platform-card-body">
+                <span className="platform-card-tag">{tag}</span>
+                <h3>{name}</h3>
+                <p>{description}</p>
+                <span className="card-link">
+                  Explore platform <ArrowRight size={15} />
+                </span>
+              </div>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      <section className="platforms-featured" data-testid="platforms-featured-vision">
+        <div className="platforms-featured-media" aria-hidden="true">
+          <img
+            src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1600&q=80"
+            alt=""
+          />
+          <div className="platforms-featured-shade" />
+        </div>
+        <div className="platforms-featured-content">
+          <div className="eyebrow">Featured Platform · OJAS Vision</div>
+          <h2>
+            Sight that <span>understands</span> the physical world.
+          </h2>
+          <p>
+            OJAS Vision is a production-grade perception platform, built for the messy realities
+            of factories, warehouses and industrial sites. It sees what matters, in real time —
+            and hands that understanding to the systems and teams that act on it.
+          </p>
+          <ul className="platforms-featured-list">
+            {visionCapabilities.map((item) => (
+              <li key={item}>
+                <CheckCircle2 size={16} />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+          <div className="platforms-featured-actions">
+            <Link to="/platforms/vision" className="button-primary" data-testid="featured-explore-vision">
+              Explore OJAS Vision <ArrowRight size={16} />
+            </Link>
+            <Link to="/platforms" className="button-outline" data-testid="featured-all-platforms">
+              All platforms <ArrowUpRight size={16} />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="platforms-cta" data-testid="platforms-cta">
+        <div className="platforms-cta-inner">
+          <div>
+            <div className="eyebrow">Ready to build?</div>
+            <h2>
+              Talk to the team behind <span>OJAS</span>.
+            </h2>
+            <p>
+              Bring us the hardest problem in your physical operations. We&rsquo;ll show you the
+              platforms — and the path from prototype to production.
+            </p>
+          </div>
+          <Link to="/contact" className="button-primary" data-testid="platforms-cta-contact">
+            Talk to OJAS <ArrowRight size={17} />
           </Link>
-        ))}
-      </div>
+        </div>
+      </section>
     </div>
   );
 }

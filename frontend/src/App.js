@@ -3,6 +3,7 @@ import "@/App.css";
 import Layout from "@/layouts/Layout";
 import Home from "@/pages/Home";
 import PlaceholderPage from "@/pages/PlaceholderPage";
+import PlatformsOverview from "@/pages/PlatformsOverview";
 
 const platformRoutes = ["connect", "vision", "insight", "predict", "twin", "edge", "fleet"];
 const solutionRoutes = [
@@ -19,7 +20,7 @@ function App() {
       <Routes>
         <Route element={<Layout />}>
           <Route path="/" element={<Home />} />
-          <Route path="/platforms" element={<PlaceholderPage section="Platforms" title="Autonomous systems, composed for the real world." />} />
+          <Route path="/platforms" element={<PlatformsOverview />} />
           {platformRoutes.map((item) => <Route key={item} path={`/platforms/${item}`} element={<PlaceholderPage section="Platforms" title={item} />} />)}
           <Route path="/solutions" element={<PlaceholderPage section="Solutions" title="Intelligence that moves industry forward." />} />
           {solutionRoutes.map((item) => <Route key={item} path={`/solutions/${item}`} element={<PlaceholderPage section="Solutions" title={item} />} />)}
