@@ -270,3 +270,89 @@ h1 span { color: var(--cyan); }
   .contact-final-inner h2 { font-size: 26px; }
 }
 
+
+/* About page */
+.about-page { background: linear-gradient(180deg, #050811 0%, #07111d 55%, #050811 100%); }
+
+/* Shared section heading */
+.about-section-heading { max-width: 780px; margin: 0 auto 52px; text-align: center; }
+.about-section-heading h2 { font: 600 clamp(30px, 3.8vw, 48px)/1.1 'Space Grotesk'; letter-spacing: -.032em; margin: 14px 0 16px; }
+.about-section-heading h2 span { color: var(--cyan); }
+.about-section-heading p { color: var(--muted); font-size: 16px; line-height: 1.65; margin: 0 auto; max-width: 620px; }
+
+/* Intro */
+.about-intro { max-width: 1180px; margin: auto; padding: 108px 36px 40px; }
+.about-intro h1 { font: 600 clamp(40px, 5.6vw, 78px)/1.05 'Space Grotesk', sans-serif; letter-spacing: -.035em; margin: 18px 0 22px; max-width: 900px; }
+.about-intro h1 span { background: linear-gradient(90deg, var(--blue), var(--cyan), var(--mint)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.about-intro p { color: var(--muted); font-size: 17px; line-height: 1.7; max-width: 640px; margin: 0; }
+
+/* Who we are */
+.about-who { max-width: 1180px; margin: auto; padding: 88px 36px; display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; border-bottom: 1px solid var(--line); }
+.about-who-media { position: relative; aspect-ratio: 4/3; overflow: hidden; border: 1px solid var(--line); background: #071522; }
+.about-who-media img { width: 100%; height: 100%; object-fit: cover; opacity: .82; filter: saturate(.9) contrast(1.05); }
+.about-who-media-frame { position: absolute; inset: 0; box-shadow: inset 0 0 0 1px rgba(24,216,238,.15), inset 0 -60px 120px rgba(5,8,17,.55); pointer-events: none; }
+.about-who-content h2 { font: 600 clamp(26px, 3.2vw, 40px)/1.15 'Space Grotesk'; letter-spacing: -.028em; margin: 14px 0 18px; }
+.about-who-content h2 span { color: var(--cyan); }
+.about-who-content p { color: var(--muted); font-size: 15.5px; line-height: 1.7; margin: 0 0 16px; max-width: 520px; }
+.about-who-list { list-style: none; padding: 0; margin: 22px 0 0; display: grid; gap: 12px; }
+.about-who-list li { display: flex; align-items: flex-start; gap: 10px; color: #dbe6ec; font-size: 14px; line-height: 1.55; }
+.about-who-list li svg { color: var(--cyan); margin-top: 3px; flex-shrink: 0; }
+
+/* Philosophy */
+.about-philosophy { max-width: 1180px; margin: auto; padding: 96px 36px; border-bottom: 1px solid var(--line); }
+.philosophy-flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.philosophy-step { position: relative; padding: 30px 22px 24px; border: 1px solid var(--line); background: linear-gradient(160deg, rgba(11,25,40,.65), rgba(6,13,22,.85)); transition: border-color .25s ease, transform .25s ease; }
+.philosophy-step:hover { border-color: rgba(24,216,238,.45); transform: translateY(-3px); }
+.philosophy-index { color: #78909c; font: 600 11px 'Space Grotesk'; letter-spacing: .18em; }
+.philosophy-icon { width: 46px; height: 46px; display: grid; place-items: center; border-radius: 50%; border: 1px solid rgba(24,216,238,.4); color: var(--cyan); background: rgba(24,216,238,.06); margin: 18px 0 20px; }
+.philosophy-step h3 { font: 600 17px 'Space Grotesk'; letter-spacing: .05em; text-transform: uppercase; margin: 0 0 10px; }
+.philosophy-step p { color: var(--muted); font-size: 13.5px; line-height: 1.6; margin: 0; }
+.philosophy-arrow { position: absolute; top: 50%; right: -14px; transform: translateY(-50%); color: #4b7484; z-index: 1; background: #050811; padding: 4px 0; }
+
+/* Vision */
+.about-vision { max-width: 1180px; margin: auto; padding: 96px 36px; border-bottom: 1px solid var(--line); }
+.about-vision-inner { max-width: 900px; margin: auto; text-align: center; }
+.about-vision-inner h2 { font: 600 clamp(28px, 3.6vw, 44px)/1.15 'Space Grotesk'; letter-spacing: -.03em; margin: 14px 0 22px; }
+.about-vision-inner h2 span { color: var(--cyan); }
+.about-vision-inner p { color: #b7c5cd; font-size: 17px; line-height: 1.75; margin: 0 auto; max-width: 760px; }
+
+/* Leadership */
+.about-leadership { max-width: 1180px; margin: auto; padding: 96px 36px; border-bottom: 1px solid var(--line); }
+.leadership-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.leader-card { display: flex; flex-direction: column; border: 1px solid var(--line); background: linear-gradient(160deg, rgba(13,30,46,.75), rgba(6,13,22,.9)); overflow: hidden; transition: transform .28s ease, border-color .28s ease; }
+.leader-card:hover { transform: translateY(-4px); border-color: rgba(24,216,238,.42); }
+.leader-media { position: relative; aspect-ratio: 4/5; overflow: hidden; background: #0a1421; }
+.leader-media img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.85) contrast(1.02); transition: transform .5s ease; }
+.leader-card:hover .leader-media img { transform: scale(1.04); }
+.leader-media-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(5,8,17,.05) 0%, rgba(5,8,17,.35) 78%, rgba(5,8,17,.7) 100%); }
+.leader-body { padding: 22px 22px 26px; display: flex; flex-direction: column; gap: 6px; }
+.leader-body h3 { font: 600 17px 'Space Grotesk'; margin: 0; letter-spacing: -.005em; }
+.leader-role { color: var(--cyan); font: 600 11px 'Space Grotesk'; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 6px; }
+.leader-body p { color: var(--muted); font-size: 13px; line-height: 1.6; margin: 0; }
+
+/* Final CTA */
+.about-cta { max-width: 1180px; margin: 0 auto; padding: 96px 36px 120px; }
+.about-cta-inner { padding: 46px; border: 1px solid rgba(24,216,238,.28); background: radial-gradient(circle at 88% 20%, rgba(24,216,238,.22), transparent 15rem), linear-gradient(140deg, #0b2537, #07121f); display: flex; align-items: center; justify-content: space-between; gap: 32px; flex-wrap: wrap; }
+.about-cta-inner h2 { font: 600 clamp(28px, 3.2vw, 42px)/1.12 'Space Grotesk'; letter-spacing: -.03em; margin: 12px 0 12px; }
+.about-cta-inner h2 span { color: var(--cyan); }
+.about-cta-inner p { color: #b2c0c8; font-size: 15px; line-height: 1.6; max-width: 520px; margin: 0; }
+
+@media (max-width: 1000px) {
+  .about-who { grid-template-columns: 1fr; gap: 40px; padding: 72px 36px; }
+  .philosophy-flow { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .philosophy-arrow { display: none; }
+  .leadership-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 640px) {
+  .about-intro { padding: 84px 20px 24px; }
+  .about-intro h1 { font-size: 44px; }
+  .about-intro p { font-size: 15px; }
+  .about-who, .about-philosophy, .about-vision, .about-leadership, .about-cta { padding: 72px 20px; }
+  .philosophy-flow { grid-template-columns: 1fr; }
+  .leadership-grid { grid-template-columns: 1fr; }
+  .about-cta { padding: 0 20px 88px; }
+  .about-cta-inner { padding: 28px 22px; }
+  .about-cta-inner h2 { font-size: 26px; }
+  .about-vision-inner p { font-size: 15px; }
+}
+
