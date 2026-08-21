@@ -40,29 +40,29 @@ const contactChannels = [
   {
     icon: Mail,
     label: "Email",
-    value: "hello@ojas.ai",
-    href: "mailto:hello@ojas.ai",
+    value: "contact@ojas-ts.com",
+    href: null,
     testid: "contact-email",
   },
   {
     icon: Phone,
     label: "Phone",
-    value: "+91 80 4890 2200",
-    href: "tel:+918048902200",
+    value: "+91 95532 13579",
+    href: "tel:+919553213579",
     testid: "contact-phone",
   },
   {
     icon: MessageCircle,
     label: "WhatsApp",
-    value: "+91 80 4890 2200",
-    href: "https://wa.me/918048902200",
+    value: "+91 95532 13579",
+    href: "https://wa.me/919553213579?text=Hello%20OJAS%20team%2C%20I%E2%80%99m%20interested%20in%20learning%20more%20about%20your%20Physical%20AI%20and%20autonomous%20systems%20solutions.",
     testid: "contact-whatsapp",
   },
   {
     icon: MapPin,
     label: "Studio",
-    value: "OJAS Research Labs · Bengaluru, India",
-    href: null,
+    value: "Tirupati, Andhra Pradesh",
+    href: "https://www.google.com/maps/search/?api=1&query=Tirupati%2C%20Andhra%20Pradesh",
     testid: "contact-location",
   },
 ];
@@ -97,16 +97,24 @@ const initialForm = {
 export default function Contact() {
   const [form, setForm] = useState(initialForm);
   const [submitted, setSubmitted] = useState(false);
+  const [error, setError] = useState("");
 
   const handleChange = (field) => (event) => {
     setForm((prev) => ({ ...prev, [field]: event.target.value }));
   };
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
-    setSubmitted(true);
-    setForm(initialForm);
-    setTimeout(() => setSubmitted(false), 5000);
+    setError("");
+    try {
+      const response = await fetch(`${process.env.REACT_APP_API_BASE_URL || ""}/api/contact`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(form) });
+      if (!response.ok) throw new Error("Unable to send enquiry");
+      setSubmitted(true);
+      setForm(initialForm);
+      setTimeout(() => setSubmitted(false), 5000);
+    } catch {
+      setError("We couldn't send your enquiry right now. Please email contact@ojas-ts.com.");
+    }
   };
 
   return (
@@ -275,6 +283,7 @@ export default function Contact() {
                 <span>Thanks — your enquiry is queued. We&rsquo;ll be in touch shortly.</span>
               </div>
             )}
+            {error && <div className="contact-error" role="alert">{error}</div>}
             <p className="contact-form-note">
               By sending this enquiry you agree to be contacted by the OJAS team.
               We never share your details.

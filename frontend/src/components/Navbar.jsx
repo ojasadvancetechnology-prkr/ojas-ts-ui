@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { ChevronDown, Menu, X, ArrowUpRight } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 import { TalkToOjasButton } from "@/components/ContactDialog";
+import logo from "@/assets/ojas-logo-header.png";
 
 const groups = [
   { label: "Platforms", path: "/platforms", items: ["connect", "vision", "insight", "predict", "twin", "edge", "fleet"] },
@@ -22,7 +23,7 @@ export default function Navbar() {
     <header className="site-header" data-testid="navbar-header">
       <div className="nav-inner">
         <Link to="/" className="brand" data-testid="navbar-logo-link" aria-label="OJAS home">
-          <img src="https://customer-assets-jt897jd0.emergentagent.net/job_b8c4f29f-cf50-451b-b678-47eb9106b461/artifacts/jprqp5jv_logo.jpeg" alt="OJAS — Continuous Innovation" data-testid="ojas-logo" />
+          <img src={logo} alt="OJAS — Continuous Innovation" data-testid="ojas-logo" />
         </Link>
         <nav className="desktop-nav" data-testid="desktop-navigation">
           <Link to="/" className={location.pathname === "/" ? "active" : ""} data-testid="nav-link-home">Home</Link>

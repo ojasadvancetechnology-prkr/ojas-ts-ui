@@ -14,8 +14,21 @@ export function useContactDialog() {
 function EnquiryForm() {
   const [form, setForm] = useState(emptyForm);
   const [submitted, setSubmitted] = useState(false);
+  const [error, setError] = useState("");
   const change = (field) => (event) => setForm((current) => ({ ...current, [field]: event.target.value }));
-  const submit = (event) => { event.preventDefault(); setSubmitted(true); setForm(emptyForm); window.setTimeout(() => setSubmitted(false), 5000); };
+  const submit = async (event) => {
+    event.preventDefault();
+    setError("");
+    try {
+      const response = await fetch(`${process.env.REACT_APP_API_BASE_URL || ""}/api/contact`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(form) });
+      if (!response.ok) throw new Error("Unable to send enquiry");
+      setSubmitted(true);
+      setForm(emptyForm);
+      window.setTimeout(() => setSubmitted(false), 5000);
+    } catch {
+      setError("We couldn't send your enquiry right now. Please email contact@ojas-ts.com.");
+    }
+  };
   return <form className="contact-form contact-dialog-form" onSubmit={submit} noValidate>
     <div className="contact-form-header"><div className="eyebrow">Enquiry form</div><h3>Tell us about your challenge.</h3></div>
     <div className="contact-form-grid">
@@ -27,6 +40,7 @@ function EnquiryForm() {
       <label className="contact-field contact-field-full"><span>Message</span><textarea rows={5} required value={form.message} onChange={change("message")} placeholder="Briefly describe the challenge you’re working on." /></label>
     </div>
     <div className="contact-form-footer"><button type="submit" className="button-primary">Send Enquiry <ArrowRight size={16} /></button>{submitted && <div className="contact-success"><CheckCircle2 size={16} /><span>Thanks — your enquiry is queued. We’ll be in touch shortly.</span></div>}<p className="contact-form-note">By sending this enquiry you agree to be contacted by the OJAS team. We never share your details.</p></div>
+    {error && <div className="contact-error" role="alert">{error}</div>}
   </form>;
 }
 
