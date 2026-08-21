@@ -4,9 +4,11 @@ import {
   ArrowRight,
   Mail,
   Phone,
+  MessageCircle,
   MapPin,
   CheckCircle2,
 } from "lucide-react";
+import { TalkToOjasButton } from "@/components/ContactDialog";
 
 const LinkedinIcon = (props) => (
   <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true" {...props}>
@@ -26,6 +28,14 @@ const GithubIcon = (props) => (
   </svg>
 );
 
+const InstagramIcon = (props) => (
+  <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>
+    <rect x="3" y="3" width="18" height="18" rx="5" />
+    <circle cx="12" cy="12" r="4" />
+    <circle cx="17.5" cy="6.5" r=".7" fill="currentColor" stroke="none" />
+  </svg>
+);
+
 const contactChannels = [
   {
     icon: Mail,
@@ -42,6 +52,13 @@ const contactChannels = [
     testid: "contact-phone",
   },
   {
+    icon: MessageCircle,
+    label: "WhatsApp",
+    value: "+91 80 4890 2200",
+    href: "https://wa.me/918048902200",
+    testid: "contact-whatsapp",
+  },
+  {
     icon: MapPin,
     label: "Studio",
     value: "OJAS Research Labs · Bengaluru, India",
@@ -54,6 +71,7 @@ const socialLinks = [
   { icon: LinkedinIcon, label: "LinkedIn", href: "https://linkedin.com", testid: "contact-linkedin" },
   { icon: TwitterIcon, label: "Twitter / X", href: "https://twitter.com", testid: "contact-twitter" },
   { icon: GithubIcon, label: "GitHub", href: "https://github.com", testid: "contact-github" },
+  { icon: InstagramIcon, label: "Instagram", href: "https://instagram.com", testid: "contact-instagram" },
 ];
 
 const interestOptions = [
@@ -266,7 +284,7 @@ export default function Contact() {
       </section>
 
       {/* FINAL CTA */}
-      <section className="contact-final-cta" data-testid="contact-final-cta">
+      {/* <section className="contact-final-cta" data-testid="contact-final-cta">
         <div className="contact-final-inner">
           <div>
             <div className="eyebrow">Still thinking?</div>
@@ -278,15 +296,14 @@ export default function Contact() {
               simple conversation.
             </p>
           </div>
-          <a
-            href="mailto:hello@ojas.ai"
+          <TalkToOjasButton
             className="button-primary"
-            data-testid="contact-final-cta-button"
+            testId="contact-final-cta-button"
           >
             Talk to OJAS <ArrowRight size={17} />
-          </a>
+          </TalkToOjasButton>
         </div>
-      </section>
+      </section> */}
     </div>
   );
 }

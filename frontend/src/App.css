@@ -253,6 +253,12 @@ h1 span { color: var(--cyan); }
 .contact-form-footer .button-primary { background: linear-gradient(100deg, var(--blue), var(--cyan)); }
 .contact-form-note { color: #6f818c; font-size: 11.5px; line-height: 1.55; margin: 0; letter-spacing: .01em; flex: 1 1 240px; }
 .contact-success { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border: 1px solid rgba(102,242,194,.4); background: rgba(102,242,194,.08); color: var(--mint); font: 600 12px 'Space Grotesk'; letter-spacing: .04em; }
+.contact-trigger { cursor: pointer; font: inherit; }
+.contact-dialog-backdrop { position: fixed; z-index: 1000; inset: 0; display: grid; place-items: center; padding: 24px; background: rgba(1, 5, 10, .78); backdrop-filter: blur(8px); }
+.contact-dialog { position: relative; width: min(720px, 100%); max-height: calc(100vh - 48px); overflow-y: auto; box-shadow: 0 30px 80px rgba(0, 0, 0, .55); }
+.contact-dialog-form { margin: 0; }
+.contact-dialog-close { position: absolute; z-index: 1; top: 15px; right: 15px; width: 38px; height: 38px; display: grid; place-items: center; color: #d9e7eb; background: rgba(5, 10, 18, .8); border: 1px solid var(--line); cursor: pointer; }
+.contact-dialog-close:hover { color: var(--cyan); border-color: rgba(24,216,238,.6); }
 
 /* Final CTA */
 .contact-final-cta { max-width: 1180px; margin: 0 auto; padding: 0 36px 120px; }

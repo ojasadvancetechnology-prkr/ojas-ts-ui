@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { ChevronDown, Menu, X, ArrowUpRight } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
+import { TalkToOjasButton } from "@/components/ContactDialog";
 
 const groups = [
   { label: "Platforms", path: "/platforms", items: ["connect", "vision", "insight", "predict", "twin", "edge", "fleet"] },
@@ -39,7 +40,7 @@ export default function Navbar() {
           <Link to="/about" className={location.pathname === "/about" ? "active" : ""} data-testid="nav-link-about">About</Link>
           <Link to="/contact" className={location.pathname === "/contact" ? "active" : ""} data-testid="nav-link-contact">Contact</Link>
         </nav>
-        <Link to="/contact" className="nav-cta" data-testid="navbar-cta-button">Talk to OJAS <ArrowUpRight size={16} /></Link>
+        <TalkToOjasButton className="nav-cta" testId="navbar-cta-button">Talk to OJAS <ArrowUpRight size={16} /></TalkToOjasButton>
         <button className="menu-button" onClick={() => setMobile(!mobile)} data-testid="mobile-menu-toggle" aria-label="Toggle navigation">{mobile ? <X /> : <Menu />}</button>
       </div>
       {mobile && <nav className="mobile-nav" data-testid="mobile-menu-drawer">

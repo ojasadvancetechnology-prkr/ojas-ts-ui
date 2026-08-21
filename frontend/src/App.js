@@ -9,6 +9,7 @@ import Contact from "@/pages/Contact";
 import About from "@/pages/About";
 import SolutionsOverview from "@/pages/SolutionsOverview";
 import RdInnovationOverview from "@/pages/RdInnovationOverview";
+import { ContactDialogProvider } from "@/components/ContactDialog";
 
 const platformRoutes = ["connect", "vision", "insight", "predict", "twin", "edge", "fleet"];
 const solutionRoutes = [
@@ -22,6 +23,7 @@ const researchRoutes = [
 function App() {
   return (
     <BrowserRouter>
+      <ContactDialogProvider>
       <Routes>
         <Route element={<Layout />}>
           <Route path="/" element={<Home />} />
@@ -40,6 +42,7 @@ function App() {
           <Route path="*" element={<Navigate to="/" replace />} />
         </Route>
       </Routes>
+      </ContactDialogProvider>
     </BrowserRouter>
   );
 }

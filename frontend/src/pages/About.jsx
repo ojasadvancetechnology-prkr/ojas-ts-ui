@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, Radio, BrainCircuit, Zap, Sparkles, CheckCircle2 } from "lucide-react";
+import { TalkToOjasButton } from "@/components/ContactDialog";
 
 const philosophy = [
   {
@@ -211,9 +212,9 @@ export default function About() {
               first conversation to a working system, we&rsquo;ll walk it with you.
             </p>
           </div>
-          <Link to="/contact" className="button-primary" data-testid="about-cta-contact">
+          <TalkToOjasButton className="button-primary" testId="about-cta-contact">
             Talk to OJAS <ArrowRight size={17} />
-          </Link>
+          </TalkToOjasButton>
         </div>
       </section>
     </div>
