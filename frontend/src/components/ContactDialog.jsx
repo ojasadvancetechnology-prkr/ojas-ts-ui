@@ -39,11 +39,7 @@ function EnquiryForm() {
     }
     setIsSubmitting(true);
     try {
-<<<<<<< HEAD
       const response = await fetch(`${import.meta.env.VITE_API_BASE_URL || "http://localhost:8000"}/api/contact`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
-=======
-      const response = await fetch(`${process.env.REACT_APP_API_BASE_URL || ""}/api/contact`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
->>>>>>> origin/main
       if (!response.ok) throw new Error("Unable to send enquiry");
       setSubmitted(true);
       setForm(emptyForm);

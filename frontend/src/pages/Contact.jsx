@@ -126,11 +126,7 @@ export default function Contact() {
     }
     setIsSubmitting(true);
     try {
-<<<<<<< HEAD
       const response = await fetch(`${import.meta.env.VITE_API_BASE_URL || "http://localhost:8000"}/api/contact`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
-=======
-      const response = await fetch(`${process.env.REACT_APP_API_BASE_URL || ""}/api/contact`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
->>>>>>> origin/main
       if (!response.ok) throw new Error("Unable to send enquiry");
       setSubmitted(true);
       setForm(initialForm);
@@ -321,11 +317,8 @@ export default function Contact() {
                 <span>Thanks — your enquiry is queued. We&rsquo;ll be in touch shortly.</span>
               </div>
             )}
-<<<<<<< HEAD
             {false && error && <div className="contact-error" role="alert">{error}</div>}
-=======
             {error && <div className="contact-error" role="alert">{error}</div>}
->>>>>>> origin/main
             <p className="contact-form-note">
               By sending this enquiry you agree to be contacted by the OJAS team.
               We never share your details.
