@@ -118,7 +118,12 @@ export default function Contact() {
     setError("");
     const { errors, payload } = validateContactForm(form);
     setFieldErrors(errors);
-    if (Object.keys(errors).length) return;
+    if (Object.keys(errors).length) {
+      // Show the first validation message in the top banner so users know why submit failed
+      const first = Object.values(errors).find(Boolean);
+      if (first) setError(first);
+      return;
+    }
     setIsSubmitting(true);
     try {
       const response = await fetch(`${process.env.REACT_APP_API_BASE_URL || ""}/api/contact`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });

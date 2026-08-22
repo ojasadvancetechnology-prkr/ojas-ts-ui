@@ -25,29 +25,133 @@ function validate(payload) {
   return enquiry;
 }
 
-function enquiryHtml(enquiry) {
-  const rows = [
-    ["Name", enquiry.name], ["Company", enquiry.company || "Not provided"],
-    ["Email", enquiry.email], ["Phone", enquiry.phone || "Not provided"], ["Interest", enquiry.subject],
-  ].map(([label, value]) => `<tr><th align="left" style="padding:6px 12px 6px 0">${escapeHtml(label)}</th><td style="padding:6px 0">${escapeHtml(value)}</td></tr>`).join("");
-  return `<h2>New OJAS website enquiry</h2><table>${rows}</table><h3>Message</h3><p style="white-space:pre-wrap">${escapeHtml(enquiry.message)}</p>`;
+function enquiryHtml({ name, company, email, phone, subject, message, referer }) {
+  const sentAt = new Date().toUTCString();
+  const safe = (s) => escapeHtml(s || "—");
+
+  const html = `
+  <!doctype html>
+  <html>
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <style>
+      body { margin:0; padding:0; background-color:#f3f4f6; }
+      .wrapper { width:100%; table-layout:fixed; background-color:#f3f4f6; padding:20px 0; }
+      .main { background:#ffffff; margin:0 auto; width:680px; border-radius:6px; overflow:hidden; }
+      .padding { padding:20px; font-family: Arial, Helvetica, sans-serif; color:#111827; }
+      .h { font-size:18px; font-weight:700; margin-bottom:8px; color:#111827; }
+      .muted { color:#6b7280; font-size:13px; margin-bottom:12px; }
+      .row { padding:8px 0; border-bottom:1px solid #eef2f6; }
+      .label { display:block; font-weight:600; color:#0f172a; font-size:13px; margin-bottom:4px; }
+      .value { font-size:14px; color:#0f172a; white-space:pre-wrap; word-wrap:break-word; }
+      .footer { padding:12px 20px; font-size:12px; color:#6b7280; background:#fafafa; }
+      @media only screen and (max-width:700px){ .main{ width:92% !important; } }
+    </style>
+  </head>
+  <body>
+    <center class="wrapper">
+      <table role="presentation" class="main" cellpadding="0" cellspacing="0" width="680">
+        <tr>
+          <td class="padding" style="padding:20px;">
+            <div class="h">New enquiry from your website</div>
+            <div class="muted">Received: ${sentAt}</div>
+
+            <div class="row">
+              <span class="label">Name</span>
+              <div class="value">${safe(name)}</div>
+            </div>
+
+            <div class="row">
+              <span class="label">Email</span>
+              <div class="value">${safe(email)}</div>
+            </div>
+
+            <div class="row">
+              <span class="label">Phone</span>
+              <div class="value">${safe(phone)}</div>
+            </div>
+
+            <div class="row">
+              <span class="label">Subject</span>
+              <div class="value">${safe(subject)}</div>
+            </div>
+
+            <div class="row" style="border-bottom:none;">
+              <span class="label">Message</span>
+              <div class="value">${safe(message)}</div>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td class="footer">
+            Referrer: ${safe(referer)}
+          </td>
+        </tr>
+      </table>
+    </center>
+  </body>
+  </html>
+  `;
+
+  const text = [
+    'New enquiry from your website',
+    `Received: ${sentAt}`,
+    '',
+    `Name: ${safe(name)}`,
+    `Email: ${safe(email)}`,
+    `Phone: ${safe(phone)}`,
+    `Subject: ${safe(subject)}`,
+    '',
+    'Message:',
+    safe(message),
+    '',
+    `Referrer: ${safe(referer)}`
+  ].join('\n');
+
+  return { html, text };
 }
 
 export async function onRequestPost({ request, env }) {
-  if (!env.RESEND_API_KEY || !env.RESEND_FROM_EMAIL || !env.RESEND_TO_EMAIL || !env.SUPABASE_URL || !env.SUPABASE_SECRET_KEY) {
-    console.error("Required contact-form secrets are not configured");
+  // Log presence of required environment variables (do NOT print secret values)
+  try {
+    const envPresence = {
+      RESEND_API_KEY: Boolean(env.RESEND_API_KEY),
+      RESEND_FROM_EMAIL: Boolean(env.RESEND_FROM_EMAIL),
+      RESEND_TO_EMAIL: Boolean(env.RESEND_TO_EMAIL),
+      SUPABASE_URL: Boolean(env.SUPABASE_URL),
+      SUPABASE_SECRET_KEY: Boolean(env.SUPABASE_SECRET_KEY),
+    };
+    console.info("Contact function env presence:", envPresence);
+  } catch (e) {
+    console.warn("Could not read env presence: ", e && e.message);
+  }
+
+  if (!env.RESEND_API_KEY || !env.RESEND_FROM_EMAIL || !env.RESEND_TO_EMAIL) {
+    console.error("Required contact-form secrets are not configured (missing RESEND_* or FROM/TO)");
     return json({ error: "Email service is not configured" }, 503);
   }
 
   let payload;
   try {
     payload = await request.json();
-  } catch {
+    // Safe payload summary for debugging (avoid printing full user content or secrets)
+    const payloadSummary = {
+      keys: Object.keys(payload || {}),
+      nameLength: payload && payload.name ? String(payload.name).length : 0,
+      emailPresent: Boolean(payload && payload.email),
+      subjectPresent: Boolean(payload && payload.subject),
+      messageLength: payload && payload.message ? String(payload.message).length : 0,
+    };
+    console.info("Contact payload summary:", payloadSummary);
+  } catch (err) {
+    console.error("Failed to parse request body:", err && err.message);
     return json({ error: "Invalid request body" }, 400);
   }
   const enquiry = validate(payload);
   if (!enquiry) return json({ error: "Please provide valid contact details" }, 400);
 
+  const emailContent = enquiryHtml(enquiry);
   const emailResponse = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: {
@@ -60,8 +164,8 @@ export async function onRequestPost({ request, env }) {
       to: [env.RESEND_TO_EMAIL],
       reply_to: enquiry.email,
       subject: `Website enquiry: ${enquiry.subject}`,
-      html: enquiryHtml(enquiry),
-      text: `New OJAS website enquiry\n\nName: ${enquiry.name}\nCompany: ${enquiry.company || "Not provided"}\nEmail: ${enquiry.email}\nPhone: ${enquiry.phone || "Not provided"}\nInterest: ${enquiry.subject}\n\nMessage:\n${enquiry.message}`,
+      html: emailContent.html,
+      text: emailContent.text,
     }),
   });
   if (!emailResponse.ok) {

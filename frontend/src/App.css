@@ -272,6 +272,7 @@ h1 span { color: var(--cyan); }
 .contact-form-note { color: #6f818c; font-size: 11.5px; line-height: 1.55; margin: 0; letter-spacing: .01em; flex: 1 1 240px; }
 .contact-success { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border: 1px solid rgba(102,242,194,.4); background: rgba(102,242,194,.08); color: var(--mint); font: 600 12px 'Space Grotesk'; letter-spacing: .04em; }
 .contact-error { padding: 8px 14px; border: 1px solid rgba(255, 125, 125, .45); background: rgba(255, 125, 125, .08); color: #ffb4b4; font: 600 12px 'Space Grotesk'; letter-spacing: .02em; }
+.contact-alert { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; padding: 10px 14px; border-radius: 6px; }
 .contact-trigger { cursor: pointer; font: inherit; }
 .contact-dialog-backdrop { position: fixed; z-index: 1000; inset: 0; display: grid; place-items: center; padding: 24px; background: rgba(1, 5, 10, .78); backdrop-filter: blur(8px); }
 .contact-dialog { position: relative; width: min(720px, 100%); max-height: calc(100vh - 48px); overflow-x: hidden; overflow-y: auto; scrollbar-gutter: stable; border: 1px solid rgba(24,216,238,.22); border-radius: 16px; background: #07111d; scrollbar-width: thin; scrollbar-color: rgba(24,216,238,.55) rgba(5,10,18,.65); box-shadow: 0 30px 80px rgba(0, 0, 0, .55); }

@@ -32,7 +32,11 @@ function EnquiryForm() {
     setError("");
     const { errors, payload } = validateContactForm(form);
     setFieldErrors(errors);
-    if (Object.keys(errors).length) return;
+    if (Object.keys(errors).length) {
+      const first = Object.values(errors).find(Boolean);
+      if (first) setError(first);
+      return;
+    }
     setIsSubmitting(true);
     try {
       const response = await fetch(`${process.env.REACT_APP_API_BASE_URL || ""}/api/contact`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
@@ -49,6 +53,19 @@ function EnquiryForm() {
   const validationMessage = Object.values(fieldErrors).find(Boolean);
   return <form className="contact-form contact-dialog-form" onSubmit={submit} noValidate>
     <div className="contact-form-header"><div className="eyebrow">Enquiry form</div><h3>Tell us about your challenge.</h3><p className="contact-required-note"><span aria-hidden="true">*</span> Required fields</p></div>
+
+    {/* Top banner for validation / server errors and success */}
+    {(error || validationMessage) && (
+      <div className={`contact-alert ${error ? "contact-error" : "contact-success"}`} role="alert">
+        {error || validationMessage}
+      </div>
+    )}
+    {submitted && (
+      <div className="contact-alert contact-success">
+        <CheckCircle2 size={16} />
+        <span>Thanks — your enquiry is queued. We&rsquo;ll be in touch shortly.</span>
+      </div>
+    )}
     <div className="contact-form-grid">
       <label className={`contact-field${fieldErrors.name ? " contact-field-invalid" : ""}`}><span>Name <b aria-hidden="true">*</b></span><input type="text" required value={form.name} onChange={change("name")} placeholder="Your full name" maxLength={contactFieldLimits.name} aria-invalid={Boolean(fieldErrors.name)} /></label>
       <label className={`contact-field${fieldErrors.company ? " contact-field-invalid" : ""}`}><span>Company</span><input type="text" value={form.company} onChange={change("company")} placeholder="Company or organisation" maxLength={contactFieldLimits.company} aria-invalid={Boolean(fieldErrors.company)} /></label>
@@ -57,8 +74,7 @@ function EnquiryForm() {
       <label className={`contact-field contact-field-full${fieldErrors.subject ? " contact-field-invalid" : ""}`}><span>Subject / Interest <b aria-hidden="true">*</b></span><InterestSelect id="dialog-input-subject" value={form.subject} onValueChange={(value) => changeValue("subject", value)} options={interestOptions} invalid={Boolean(fieldErrors.subject)} /></label>
       <label className={`contact-field contact-field-full${fieldErrors.message ? " contact-field-invalid" : ""}`}><span>Message</span><textarea rows={5} value={form.message} onChange={change("message")} placeholder="Briefly describe the challenge you’re working on." maxLength={contactFieldLimits.message} aria-invalid={Boolean(fieldErrors.message)} /></label>
     </div>
-    <div className="contact-form-footer"><button type="submit" className="button-primary" disabled={isSubmitting}>{isSubmitting ? "Sending…" : "Send Enquiry"} <ArrowRight size={16} /></button>{submitted && <div className="contact-success"><CheckCircle2 size={16} /><span>Thanks — your enquiry is queued. We’ll be in touch shortly.</span></div>}<p className="contact-form-note">By sending this enquiry you agree to be contacted by the OJAS team. We never share your details.</p></div>
-    {(error || validationMessage) && <div className="contact-error" role="alert">{error || validationMessage}</div>}
+    <div className="contact-form-footer"><button type="submit" className="button-primary" disabled={isSubmitting}>{isSubmitting ? "Sending…" : "Send Enquiry"} <ArrowRight size={16} /></button><p className="contact-form-note">By sending this enquiry you agree to be contacted by the OJAS team. We never share your details.</p></div>
   </form>;
 }
 
