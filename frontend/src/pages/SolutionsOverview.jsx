@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { TalkToOjasButton } from "@/components/ContactDialog";
 import {
   ArrowRight,
   BrainCircuit,
@@ -172,13 +173,12 @@ export default function SolutionsOverview() {
               solution.
             </p>
           </div>
-          <Link
-            to="/contact"
+          <TalkToOjasButton
             className="button-primary"
-            data-testid="solutions-cta-contact"
+            testId="solutions-cta-contact"
           >
             Talk to OJAS <ArrowRight size={17} />
-          </Link>
+          </TalkToOjasButton>
         </div>
       </section>
     </div>

@@ -1,6 +1,7 @@
 import React from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { ArrowLeft, ShieldCheck, ArrowRight, CheckCircle2 } from 'lucide-react';
+import { TalkToOjasButton } from "@/components/ContactDialog";
 
 export default function SolutionDetail() {
   const { solutionName } = useParams();
@@ -51,13 +52,12 @@ export default function SolutionDetail() {
             <h4 className="text-xl font-bold text-white">Deploy {formattedName}</h4>
             <p className="text-sm text-gray-400">Speak with our enterprise solutions architects today.</p>
           </div>
-          <Link
-            to="/contact"
-            data-testid="solution-talk-to-ojas"
+          <TalkToOjasButton
+            testId="solution-talk-to-ojas"
             className="w-full py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-bold text-center flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(0,240,255,0.3)]"
           >
             Talk to OJAS <ArrowRight className="w-4 h-4" />
-          </Link>
+          </TalkToOjasButton>
         </div>
       </div>
     </div>

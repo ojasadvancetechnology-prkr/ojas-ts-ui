@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, ArrowUpRight, Network, Eye, Gauge, Sparkles, Waypoints, Zap, Truck, CheckCircle2 } from "lucide-react";
+import { TalkToOjasButton } from "@/components/ContactDialog";
 
 const platforms = [
   {
@@ -167,9 +168,9 @@ export default function PlatformsOverview() {
               platforms — and the path from prototype to production.
             </p>
           </div>
-          <Link to="/contact" className="button-primary" data-testid="platforms-cta-contact">
+          <TalkToOjasButton className="button-primary" testId="platforms-cta-contact">
             Talk to OJAS <ArrowRight size={17} />
-          </Link>
+          </TalkToOjasButton>
         </div>
       </section>
     </div>

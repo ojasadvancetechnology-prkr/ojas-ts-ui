@@ -10,6 +10,7 @@ import {
   ShieldCheck,
   Rocket,
 } from "lucide-react";
+import { TalkToOjasButton } from "@/components/ContactDialog";
 
 const researchAreas = [
   {
@@ -162,9 +163,9 @@ export default function RdInnovationOverview() {
               studies and long-horizon deployments in Physical AI.
             </p>
           </div>
-          <Link to="/contact" className="button-primary" data-testid="rd-cta-contact">
+          <TalkToOjasButton className="button-primary" testId="rd-cta-contact">
             Talk to OJAS <ArrowRight size={17} />
-          </Link>
+          </TalkToOjasButton>
         </div>
       </section>
     </div>

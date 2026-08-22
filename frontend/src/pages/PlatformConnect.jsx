@@ -11,6 +11,7 @@ import {
   Zap,
   CheckCircle2,
 } from "lucide-react";
+import { TalkToOjasButton } from "@/components/ContactDialog";
 
 const capabilities = [
   {
@@ -105,20 +106,19 @@ export default function PlatformConnect() {
             time, at scale.
           </p>
           <div className="connect-hero-actions">
-            <Link
-              to="/contact"
+            <TalkToOjasButton
               className="button-primary"
-              data-testid="connect-hero-cta"
+              testId="connect-hero-cta"
             >
               Talk to OJAS <ArrowRight size={16} />
-            </Link>
-            <Link
+            </TalkToOjasButton>
+            {/* <Link
               to="/platforms"
               className="button-outline"
               data-testid="connect-hero-back"
             >
               All platforms <ArrowUpRight size={16} />
-            </Link>
+            </Link> */}
           </div>
         </div>
         <div className="connect-hero-meta" data-testid="connect-hero-meta">
@@ -240,13 +240,12 @@ export default function PlatformConnect() {
               intelligent fabric.
             </p>
           </div>
-          <Link
-            to="/contact"
+          <TalkToOjasButton
             className="button-primary"
-            data-testid="connect-cta-contact"
+            testId="connect-cta-contact"
           >
             Talk to OJAS <ArrowRight size={17} />
-          </Link>
+          </TalkToOjasButton>
         </div>
       </section>
     </div>
