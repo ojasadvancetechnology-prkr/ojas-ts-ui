@@ -1,0 +1,4 @@
+# SPA fallback for React Router (BrowserRouter)
+# Every non-file URL must serve index.html so client-side routes
+# (/platforms, /about, /contact, ...) don't 404 on refresh.
+/*    /index.html   200

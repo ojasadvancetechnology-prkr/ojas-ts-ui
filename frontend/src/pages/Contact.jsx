@@ -126,7 +126,7 @@ export default function Contact() {
     }
     setIsSubmitting(true);
     try {
-      const response = await fetch(`${process.env.REACT_APP_API_BASE_URL || ""}/api/contact`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+      const response = await fetch(`${import.meta.env.VITE_API_BASE_URL || "http://localhost:8000"}/api/contact`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
       if (!response.ok) throw new Error("Unable to send enquiry");
       setSubmitted(true);
       setForm(initialForm);
@@ -216,6 +216,9 @@ export default function Contact() {
             <h3>Tell us about your challenge.</h3>
             <p className="contact-required-note"><span aria-hidden="true">*</span> Required fields</p>
           </div>
+
+          {error && <div className="contact-alert contact-error" role="alert">{error}</div>}
+          {submitted && <div className="contact-alert contact-success" data-testid="contact-success" role="status"><CheckCircle2 size={16} /><span>Thanks — your enquiry is queued. We&rsquo;ll be in touch shortly.</span></div>}
 
           <div className="contact-form-grid">
             <label className={`contact-field${fieldErrors.name ? " contact-field-invalid" : ""}`}>
@@ -308,12 +311,13 @@ export default function Contact() {
             >
               {isSubmitting ? "Sending…" : "Send Enquiry"} <ArrowRight size={16} />
             </button>
-            {submitted && (
+            {false && submitted && (
               <div className="contact-success" data-testid="contact-success">
                 <CheckCircle2 size={16} />
                 <span>Thanks — your enquiry is queued. We&rsquo;ll be in touch shortly.</span>
               </div>
             )}
+            {false && error && <div className="contact-error" role="alert">{error}</div>}
             {error && <div className="contact-error" role="alert">{error}</div>}
             <p className="contact-form-note">
               By sending this enquiry you agree to be contacted by the OJAS team.
