@@ -9,6 +9,8 @@ import {
   CheckCircle2,
 } from "lucide-react";
 import { TalkToOjasButton } from "@/components/ContactDialog";
+import InterestSelect from "@/components/InterestSelect";
+import { contactFieldLimits, validateContactForm } from "@/lib/contactValidation";
 
 const LinkedinIcon = (props) => (
   <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true" {...props}>
@@ -98,22 +100,36 @@ export default function Contact() {
   const [form, setForm] = useState(initialForm);
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState("");
+  const [fieldErrors, setFieldErrors] = useState({});
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleChange = (field) => (event) => {
     setForm((prev) => ({ ...prev, [field]: event.target.value }));
+    setFieldErrors((current) => ({ ...current, [field]: "" }));
+  };
+
+  const handleValueChange = (field, value) => {
+    setForm((prev) => ({ ...prev, [field]: value }));
+    setFieldErrors((current) => ({ ...current, [field]: "" }));
   };
 
   const handleSubmit = async (event) => {
     event.preventDefault();
     setError("");
+    const { errors, payload } = validateContactForm(form);
+    setFieldErrors(errors);
+    if (Object.keys(errors).length) return;
+    setIsSubmitting(true);
     try {
-      const response = await fetch(`${process.env.REACT_APP_API_BASE_URL || ""}/api/contact`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(form) });
+      const response = await fetch(`${process.env.REACT_APP_API_BASE_URL || ""}/api/contact`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
       if (!response.ok) throw new Error("Unable to send enquiry");
       setSubmitted(true);
       setForm(initialForm);
       setTimeout(() => setSubmitted(false), 5000);
     } catch {
       setError("We couldn't send your enquiry right now. Please email contact@ojas-ts.com.");
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
@@ -193,11 +209,12 @@ export default function Contact() {
           <div className="contact-form-header">
             <div className="eyebrow">Enquiry form</div>
             <h3>Tell us about your challenge.</h3>
+            <p className="contact-required-note"><span aria-hidden="true">*</span> Required fields</p>
           </div>
 
           <div className="contact-form-grid">
-            <label className="contact-field">
-              <span>Name</span>
+            <label className={`contact-field${fieldErrors.name ? " contact-field-invalid" : ""}`}>
+              <span>Name <b aria-hidden="true">*</b></span>
               <input
                 type="text"
                 required
@@ -205,9 +222,12 @@ export default function Contact() {
                 onChange={handleChange("name")}
                 placeholder="Your full name"
                 data-testid="contact-input-name"
+                maxLength={contactFieldLimits.name}
+                aria-invalid={Boolean(fieldErrors.name)}
               />
+              {fieldErrors.name && <span className="contact-field-error">{fieldErrors.name}</span>}
             </label>
-            <label className="contact-field">
+            <label className={`contact-field${fieldErrors.company ? " contact-field-invalid" : ""}`}>
               <span>Company</span>
               <input
                 type="text"
@@ -215,10 +235,13 @@ export default function Contact() {
                 onChange={handleChange("company")}
                 placeholder="Company or organisation"
                 data-testid="contact-input-company"
+                maxLength={contactFieldLimits.company}
+                aria-invalid={Boolean(fieldErrors.company)}
               />
+              {fieldErrors.company && <span className="contact-field-error">{fieldErrors.company}</span>}
             </label>
-            <label className="contact-field">
-              <span>Email</span>
+            <label className={`contact-field${fieldErrors.email ? " contact-field-invalid" : ""}`}>
+              <span>Email <b aria-hidden="true">*</b></span>
               <input
                 type="email"
                 required
@@ -226,46 +249,48 @@ export default function Contact() {
                 onChange={handleChange("email")}
                 placeholder="you@company.com"
                 data-testid="contact-input-email"
+                maxLength={contactFieldLimits.email}
+                aria-invalid={Boolean(fieldErrors.email)}
               />
+              {fieldErrors.email && <span className="contact-field-error">{fieldErrors.email}</span>}
             </label>
-            <label className="contact-field">
+            <label className={`contact-field${fieldErrors.phone ? " contact-field-invalid" : ""}`}>
               <span>Phone</span>
               <input
                 type="tel"
                 value={form.phone}
                 onChange={handleChange("phone")}
-                placeholder="+91 · optional"
+                placeholder="+91 98765 43210"
                 data-testid="contact-input-phone"
+                maxLength={contactFieldLimits.phone}
+                aria-invalid={Boolean(fieldErrors.phone)}
               />
+              {fieldErrors.phone && <span className="contact-field-error">{fieldErrors.phone}</span>}
             </label>
-            <label className="contact-field contact-field-full">
-              <span>Subject / Interest</span>
-              <select
+            <label className={`contact-field contact-field-full${fieldErrors.subject ? " contact-field-invalid" : ""}`}>
+              <span>Subject / Interest <b aria-hidden="true">*</b></span>
+              <InterestSelect
+                id="contact-input-subject"
                 value={form.subject}
-                onChange={handleChange("subject")}
-                data-testid="contact-input-subject"
-                required
-              >
-                <option value="" disabled>
-                  Select an area
-                </option>
-                {interestOptions.map((option) => (
-                  <option key={option} value={option}>
-                    {option}
-                  </option>
-                ))}
-              </select>
+                onValueChange={(value) => handleValueChange("subject", value)}
+                options={interestOptions}
+                testId="contact-input-subject"
+                invalid={Boolean(fieldErrors.subject)}
+              />
+              {fieldErrors.subject && <span className="contact-field-error">{fieldErrors.subject}</span>}
             </label>
-            <label className="contact-field contact-field-full">
+            <label className={`contact-field contact-field-full${fieldErrors.message ? " contact-field-invalid" : ""}`}>
               <span>Message</span>
               <textarea
                 rows={5}
-                required
                 value={form.message}
                 onChange={handleChange("message")}
                 placeholder="Briefly describe the challenge you&rsquo;re working on."
                 data-testid="contact-input-message"
+                maxLength={contactFieldLimits.message}
+                aria-invalid={Boolean(fieldErrors.message)}
               />
+              {fieldErrors.message && <span className="contact-field-error">{fieldErrors.message}</span>}
             </label>
           </div>
 
@@ -274,8 +299,9 @@ export default function Contact() {
               type="submit"
               className="button-primary"
               data-testid="contact-submit"
+              disabled={isSubmitting}
             >
-              Send Enquiry <ArrowRight size={16} />
+              {isSubmitting ? "Sending…" : "Send Enquiry"} <ArrowRight size={16} />
             </button>
             {submitted && (
               <div className="contact-success" data-testid="contact-success">

@@ -19,7 +19,7 @@ function escapeHtml(value) {
 
 function validate(payload) {
   const enquiry = Object.fromEntries(Object.keys(MAX_LENGTHS).map((key) => [key, text(payload[key])]));
-  if (!enquiry.name || !enquiry.subject || !enquiry.message || !enquiry.email) return null;
+  if (!enquiry.name || !enquiry.subject || !enquiry.email) return null;
   if (Object.entries(MAX_LENGTHS).some(([key, maximum]) => enquiry[key].length > maximum)) return null;
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(enquiry.email)) return null;
   return enquiry;

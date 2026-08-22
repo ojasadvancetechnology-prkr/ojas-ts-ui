@@ -1,5 +1,7 @@
 import { createContext, useContext, useEffect, useState } from "react";
 import { ArrowRight, CheckCircle2, X } from "lucide-react";
+import { contactFieldLimits, validateContactForm } from "@/lib/contactValidation";
+import InterestSelect from "@/components/InterestSelect";
 
 const ContactDialogContext = createContext(null);
 const interestOptions = ["Physical AI & Robotics", "Smart Factory / Industry 4.0", "AI Quality Inspection", "Predictive Operations", "Autonomous Material Movement", "R&D Collaboration", "Partnership / Investment", "Something else"];
@@ -15,32 +17,48 @@ function EnquiryForm() {
   const [form, setForm] = useState(emptyForm);
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState("");
-  const change = (field) => (event) => setForm((current) => ({ ...current, [field]: event.target.value }));
+  const [fieldErrors, setFieldErrors] = useState({});
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const change = (field) => (event) => {
+    setForm((current) => ({ ...current, [field]: event.target.value }));
+    setFieldErrors((current) => ({ ...current, [field]: "" }));
+  };
+  const changeValue = (field, value) => {
+    setForm((current) => ({ ...current, [field]: value }));
+    setFieldErrors((current) => ({ ...current, [field]: "" }));
+  };
   const submit = async (event) => {
     event.preventDefault();
     setError("");
+    const { errors, payload } = validateContactForm(form);
+    setFieldErrors(errors);
+    if (Object.keys(errors).length) return;
+    setIsSubmitting(true);
     try {
-      const response = await fetch(`${process.env.REACT_APP_API_BASE_URL || ""}/api/contact`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(form) });
+      const response = await fetch(`${process.env.REACT_APP_API_BASE_URL || ""}/api/contact`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
       if (!response.ok) throw new Error("Unable to send enquiry");
       setSubmitted(true);
       setForm(emptyForm);
       window.setTimeout(() => setSubmitted(false), 5000);
     } catch {
       setError("We couldn't send your enquiry right now. Please email contact@ojas-ts.com.");
+    } finally {
+      setIsSubmitting(false);
     }
   };
+  const validationMessage = Object.values(fieldErrors).find(Boolean);
   return <form className="contact-form contact-dialog-form" onSubmit={submit} noValidate>
-    <div className="contact-form-header"><div className="eyebrow">Enquiry form</div><h3>Tell us about your challenge.</h3></div>
+    <div className="contact-form-header"><div className="eyebrow">Enquiry form</div><h3>Tell us about your challenge.</h3><p className="contact-required-note"><span aria-hidden="true">*</span> Required fields</p></div>
     <div className="contact-form-grid">
-      <label className="contact-field"><span>Name</span><input type="text" required value={form.name} onChange={change("name")} placeholder="Your full name" /></label>
-      <label className="contact-field"><span>Company</span><input type="text" value={form.company} onChange={change("company")} placeholder="Company or organisation" /></label>
-      <label className="contact-field"><span>Email</span><input type="email" required value={form.email} onChange={change("email")} placeholder="you@company.com" /></label>
-      <label className="contact-field"><span>Phone</span><input type="tel" value={form.phone} onChange={change("phone")} placeholder="+91 · optional" /></label>
-      <label className="contact-field contact-field-full"><span>Subject / Interest</span><select value={form.subject} onChange={change("subject")} required><option value="" disabled>Select an area</option>{interestOptions.map((option) => <option key={option} value={option}>{option}</option>)}</select></label>
-      <label className="contact-field contact-field-full"><span>Message</span><textarea rows={5} required value={form.message} onChange={change("message")} placeholder="Briefly describe the challenge you’re working on." /></label>
+      <label className={`contact-field${fieldErrors.name ? " contact-field-invalid" : ""}`}><span>Name <b aria-hidden="true">*</b></span><input type="text" required value={form.name} onChange={change("name")} placeholder="Your full name" maxLength={contactFieldLimits.name} aria-invalid={Boolean(fieldErrors.name)} /></label>
+      <label className={`contact-field${fieldErrors.company ? " contact-field-invalid" : ""}`}><span>Company</span><input type="text" value={form.company} onChange={change("company")} placeholder="Company or organisation" maxLength={contactFieldLimits.company} aria-invalid={Boolean(fieldErrors.company)} /></label>
+      <label className={`contact-field${fieldErrors.email ? " contact-field-invalid" : ""}`}><span>Email <b aria-hidden="true">*</b></span><input type="email" required value={form.email} onChange={change("email")} placeholder="you@company.com" maxLength={contactFieldLimits.email} aria-invalid={Boolean(fieldErrors.email)} /></label>
+      <label className={`contact-field${fieldErrors.phone ? " contact-field-invalid" : ""}`}><span>Phone</span><input type="tel" value={form.phone} onChange={change("phone")} placeholder="+91 98765 43210" maxLength={contactFieldLimits.phone} aria-invalid={Boolean(fieldErrors.phone)} /></label>
+      <label className={`contact-field contact-field-full${fieldErrors.subject ? " contact-field-invalid" : ""}`}><span>Subject / Interest <b aria-hidden="true">*</b></span><InterestSelect id="dialog-input-subject" value={form.subject} onValueChange={(value) => changeValue("subject", value)} options={interestOptions} invalid={Boolean(fieldErrors.subject)} /></label>
+      <label className={`contact-field contact-field-full${fieldErrors.message ? " contact-field-invalid" : ""}`}><span>Message</span><textarea rows={5} value={form.message} onChange={change("message")} placeholder="Briefly describe the challenge you’re working on." maxLength={contactFieldLimits.message} aria-invalid={Boolean(fieldErrors.message)} /></label>
     </div>
-    <div className="contact-form-footer"><button type="submit" className="button-primary">Send Enquiry <ArrowRight size={16} /></button>{submitted && <div className="contact-success"><CheckCircle2 size={16} /><span>Thanks — your enquiry is queued. We’ll be in touch shortly.</span></div>}<p className="contact-form-note">By sending this enquiry you agree to be contacted by the OJAS team. We never share your details.</p></div>
-    {error && <div className="contact-error" role="alert">{error}</div>}
+    <div className="contact-form-footer"><button type="submit" className="button-primary" disabled={isSubmitting}>{isSubmitting ? "Sending…" : "Send Enquiry"} <ArrowRight size={16} /></button>{submitted && <div className="contact-success"><CheckCircle2 size={16} /><span>Thanks — your enquiry is queued. We’ll be in touch shortly.</span></div>}<p className="contact-form-note">By sending this enquiry you agree to be contacted by the OJAS team. We never share your details.</p></div>
+    {(error || validationMessage) && <div className="contact-error" role="alert">{error || validationMessage}</div>}
   </form>;
 }
 

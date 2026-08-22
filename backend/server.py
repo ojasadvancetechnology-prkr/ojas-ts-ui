@@ -46,7 +46,7 @@ class ContactEnquiry(BaseModel):
     email: EmailStr
     phone: str = Field(default="", max_length=50)
     subject: str = Field(min_length=1, max_length=160)
-    message: str = Field(min_length=1, max_length=5000)
+    message: str = Field(default="", max_length=5000)
 
 
 def enquiry_html(enquiry: ContactEnquiry) -> str:
