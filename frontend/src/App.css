@@ -615,3 +615,41 @@ h1 span { color: var(--cyan); }
 .approach-step:hover h3 { color: #ffffff; letter-spacing: .1em; }
 .approach-step:hover .approach-arrow { color: var(--cyan); transform: translateX(3px); }
 
+
+/* ===========================================================
+   Mega-dropdown (Industries / Technologies) with inner accordion
+   Uses same visual language as the existing single-column dropdown.
+   =========================================================== */
+
+.mega-dropdown { position: absolute; top: 74px; left: -22px; width: 340px; padding: 12px; background: #0a1421; border: 1px solid rgba(24, 216, 238, .26); box-shadow: 0 18px 45px rgba(0, 0, 0, .4); display: grid; gap: 4px; animation: dropdownIn .2s cubic-bezier(.2,.7,.25,1) both; transform-origin: top center; z-index: 40; }
+.mega-dropdown .dropdown-overview { display: flex; justify-content: space-between; padding: 9px 11px; font-size: 13px; color: var(--cyan); border-bottom: 1px solid var(--line); margin-bottom: 4px; transition: background-color .18s ease, color .18s ease; }
+.mega-dropdown .dropdown-overview:hover { background: rgba(24, 216, 238, .08); color: #fff; }
+
+.mega-groups { display: grid; gap: 2px; }
+.mega-group { border-bottom: 1px solid rgba(255,255,255,.03); }
+.mega-group:last-child { border-bottom: 0; }
+.mega-group-toggle { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 11px; background: transparent; border: 0; color: #d5e2e8; font: 500 12.5px 'Space Grotesk', sans-serif; letter-spacing: .01em; cursor: pointer; text-align: left; transition: background-color .18s ease, color .18s ease; }
+.mega-group-toggle:hover { background: rgba(24, 216, 238, .06); color: #fff; }
+.mega-group-toggle svg { transition: transform .28s cubic-bezier(.2,.7,.25,1); color: #6f8791; flex-shrink: 0; }
+.mega-group.open .mega-group-toggle { color: var(--cyan); }
+.mega-group.open .mega-group-toggle svg { transform: rotate(180deg); color: var(--cyan); }
+.mega-group-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .3s cubic-bezier(.2,.7,.25,1); }
+.mega-group.open .mega-group-panel { grid-template-rows: 1fr; }
+.mega-group-panel ul { overflow: hidden; list-style: none; margin: 0; padding: 0 0 6px 0; }
+.mega-group-panel li a { display: block; padding: 7px 11px 7px 24px; font-size: 12.5px; color: #a8b9c3; line-height: 1.35; transition: background-color .18s ease, color .18s ease, transform .18s ease; border-left: 1px solid transparent; margin-left: 11px; }
+.mega-group-panel li a:hover { background: rgba(24, 216, 238, .08); color: #fff; border-left-color: rgba(24, 216, 238, .45); transform: translateX(2px); }
+
+/* --- Mobile version of the mega-dropdown --- */
+.mobile-taxonomy { display: grid; gap: 6px; }
+.mobile-taxonomy .mobile-taxonomy-title { color: #fff; font-size: 15px; font-weight: 500; }
+.mobile-groups { display: grid; gap: 4px; padding: 4px 0 0 14px; border-left: 1px solid var(--line); }
+.mobile-group.open .mobile-group-toggle { color: var(--cyan); }
+.mobile-group-toggle { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 0; background: transparent; border: 0; color: #cddce2; font: 500 13px 'Space Grotesk', sans-serif; text-align: left; cursor: pointer; }
+.mobile-group-toggle svg { transition: transform .28s cubic-bezier(.2,.7,.25,1); }
+.mobile-group.open .mobile-group-toggle svg { transform: rotate(180deg); color: var(--cyan); }
+.mobile-group-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .28s cubic-bezier(.2,.7,.25,1); }
+.mobile-group.open .mobile-group-panel { grid-template-rows: 1fr; }
+.mobile-group-panel > * { overflow: hidden; }
+.mobile-group-panel a { display: block; padding: 6px 0 6px 12px; color: var(--muted); font-size: 12.5px; line-height: 1.4; border-left: 1px solid var(--line); margin-left: 2px; }
+.mobile-group-panel a:hover { color: var(--cyan); border-left-color: var(--cyan); }
+
