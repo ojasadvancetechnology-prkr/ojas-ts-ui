@@ -677,3 +677,120 @@ h1 span { color: var(--cyan); }
 .approach-step:hover h3 { color: #ffffff; letter-spacing: .1em; }
 .approach-step:hover .approach-arrow { color: var(--cyan); transform: translateX(3px); }
 
+
+/* ===========================================================
+   Mega-dropdown (Industries / Technologies) with inner accordion
+   Uses same visual language as the existing single-column dropdown.
+   =========================================================== */
+
+.mega-dropdown { position: absolute; top: 74px; left: -22px; width: 360px; padding: 12px; background: #0a1421; border: 1px solid rgba(24, 216, 238, .26); box-shadow: 0 18px 45px rgba(0, 0, 0, .4); display: grid; gap: 4px; animation: dropdownIn .2s cubic-bezier(.2,.7,.25,1) both; transform-origin: top center; z-index: 40; }
+.mega-dropdown .dropdown-overview { display: flex; justify-content: space-between; padding: 9px 11px; font-size: 13px; color: var(--cyan); border-bottom: 1px solid var(--line); margin-bottom: 4px; transition: background-color .18s ease, color .18s ease; }
+.mega-dropdown .dropdown-overview:hover { background: rgba(24, 216, 238, .08); color: #fff; }
+
+.mega-groups { display: grid; gap: 2px; }
+.mega-group { border-bottom: 1px solid rgba(255,255,255,.03); }
+.mega-group:last-child { border-bottom: 0; }
+.mega-group-row { display: flex; align-items: stretch; }
+.mega-group-link { flex: 1; padding: 10px 11px; color: #d5e2e8; font: 500 12.5px 'Space Grotesk', sans-serif; letter-spacing: .01em; transition: background-color .18s ease, color .18s ease; display: flex; align-items: center; }
+.mega-group-link:hover { background: rgba(24, 216, 238, .06); color: #fff; }
+.mega-group-toggle { padding: 0 12px; background: transparent; border: 0; border-left: 1px solid rgba(255,255,255,.04); color: #6f8791; cursor: pointer; display: grid; place-items: center; transition: background-color .18s ease, color .18s ease; }
+.mega-group-toggle:hover { background: rgba(24, 216, 238, .06); color: var(--cyan); }
+.mega-group-toggle svg { transition: transform .28s cubic-bezier(.2,.7,.25,1); }
+.mega-group.open .mega-group-link { color: var(--cyan); }
+.mega-group.open .mega-group-toggle svg { transform: rotate(180deg); color: var(--cyan); }
+.mega-group-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .3s cubic-bezier(.2,.7,.25,1); }
+.mega-group.open .mega-group-panel { grid-template-rows: 1fr; }
+.mega-group-panel ul { overflow: hidden; list-style: none; margin: 0; padding: 0 0 6px 0; }
+.mega-group-panel li a { display: block; padding: 7px 11px 7px 24px; font-size: 12.5px; color: #a8b9c3; line-height: 1.35; transition: background-color .18s ease, color .18s ease, transform .18s ease; border-left: 1px solid transparent; margin-left: 11px; }
+.mega-group-panel li a:hover { background: rgba(24, 216, 238, .08); color: #fff; border-left-color: rgba(24, 216, 238, .45); transform: translateX(2px); }
+
+/* --- Mobile version of the mega-dropdown --- */
+.mobile-taxonomy { display: grid; gap: 6px; }
+.mobile-taxonomy .mobile-taxonomy-title { color: #fff; font-size: 15px; font-weight: 500; }
+.mobile-groups { display: grid; gap: 2px; padding: 4px 0 0 14px; border-left: 1px solid var(--line); }
+.mobile-group { border-bottom: 1px solid rgba(255,255,255,.04); }
+.mobile-group:last-child { border-bottom: 0; }
+.mobile-group-row { display: flex; align-items: center; }
+.mobile-group-link { flex: 1; padding: 8px 0; color: #cddce2; font: 500 13px 'Space Grotesk', sans-serif; }
+.mobile-group.open .mobile-group-link { color: var(--cyan); }
+.mobile-group-toggle { padding: 8px 4px 8px 12px; background: transparent; border: 0; color: #8aa0aa; cursor: pointer; display: grid; place-items: center; }
+.mobile-group-toggle svg { transition: transform .28s cubic-bezier(.2,.7,.25,1); }
+.mobile-group.open .mobile-group-toggle svg { transform: rotate(180deg); color: var(--cyan); }
+.mobile-group-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .28s cubic-bezier(.2,.7,.25,1); }
+.mobile-group.open .mobile-group-panel { grid-template-rows: 1fr; }
+.mobile-group-panel-inner { overflow: hidden; display: grid; gap: 2px; padding: 4px 0 8px 0; }
+.mobile-group-panel-inner a { display: block; padding: 6px 0 6px 12px; color: var(--muted); font-size: 12.5px; line-height: 1.4; border-left: 1px solid var(--line); margin-left: 2px; }
+.mobile-group-panel-inner a:hover { color: var(--cyan); border-left-color: var(--cyan); }
+
+/* ===========================================================
+   Taxonomy Overview + Group Overview page templates
+   =========================================================== */
+
+.taxonomy-overview-page,
+.taxonomy-group-page { background: linear-gradient(180deg, #050811 0%, #07111d 55%, #050811 100%); min-height: 100vh; }
+
+.taxonomy-overview-intro,
+.taxonomy-group-intro { max-width: 1180px; margin: auto; padding: 108px 36px 40px; }
+.taxonomy-overview-intro h1,
+.taxonomy-group-intro h1 { font: 600 clamp(40px, 5.6vw, 76px)/1.05 'Space Grotesk', sans-serif; letter-spacing: -.035em; margin: 18px 0 22px; max-width: 900px; }
+.taxonomy-overview-intro h1 span,
+.taxonomy-group-intro h1 span { background: linear-gradient(90deg, var(--blue), var(--cyan), var(--mint)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.taxonomy-overview-intro p,
+.taxonomy-group-intro p { color: var(--muted); font-size: 17px; line-height: 1.7; max-width: 640px; margin: 0; }
+.taxonomy-group-intro h1 span { background: none; -webkit-background-clip: initial; background-clip: initial; color: var(--cyan); }
+
+.taxonomy-overview-grid-section,
+.taxonomy-group-grid-section { max-width: 1280px; margin: auto; padding: 32px 36px 72px; }
+.taxonomy-overview-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+.taxonomy-group-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+
+/* -- Premium image cards for group overview (mirrors .platform-image-card) -- */
+.taxonomy-image-card { display: flex; flex-direction: column; background: linear-gradient(160deg, rgba(13,30,46,.85), rgba(6,13,22,.9)); border: 1px solid var(--line); overflow: hidden; transition: transform .28s ease, border-color .28s ease, box-shadow .28s ease; }
+.taxonomy-image-card:hover { transform: translateY(-4px); border-color: rgba(24,216,238,.55); box-shadow: 0 22px 55px rgba(2, 8, 18, .55), 0 0 0 1px rgba(24,216,238,.12) inset; }
+.taxonomy-image-card-media { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: #071522; }
+.taxonomy-image-card-media img { width: 100%; height: 100%; object-fit: cover; opacity: .78; filter: saturate(.9) contrast(1.05); transition: transform .55s ease, opacity .35s ease; }
+.taxonomy-image-card:hover .taxonomy-image-card-media img { transform: scale(1.06); opacity: .95; }
+.taxonomy-image-card-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(5,8,17,.15) 0%, rgba(5,8,17,.55) 65%, rgba(5,8,17,.92) 100%); }
+.taxonomy-image-card-index { position: absolute; top: 16px; left: 18px; color: var(--cyan); font: 600 11px 'Space Grotesk', sans-serif; letter-spacing: .18em; z-index: 1; }
+.taxonomy-image-card-body { padding: 24px 24px 26px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+.taxonomy-image-card-tag { color: var(--cyan); font: 600 10px 'Space Grotesk', sans-serif; letter-spacing: .16em; text-transform: uppercase; }
+.taxonomy-image-card-body h3 { font: 600 20px 'Space Grotesk', sans-serif; letter-spacing: -.015em; margin: 0; color: #fff; }
+.taxonomy-image-card-body p { color: var(--muted); font-size: 13.5px; line-height: 1.6; margin: 0 0 6px; }
+.taxonomy-image-card-body .card-link { margin-top: auto; padding-top: 12px; text-transform: uppercase; letter-spacing: .16em; font: 600 11px 'Space Grotesk', sans-serif; }
+.taxonomy-image-card:hover .taxonomy-image-card-body .card-link svg { transform: translateX(4px); }
+
+/* -- Fallback text-only card kept for the top-level /industries + /technologies overview -- */
+.taxonomy-overview-card { position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 22px; padding: 30px 28px 26px; background: linear-gradient(160deg, rgba(13,30,46,.75), rgba(6,13,22,.9)); border: 1px solid var(--line); transition: transform .28s cubic-bezier(.2,.7,.25,1), border-color .28s ease, background-color .28s ease, box-shadow .28s ease; min-height: 190px; }
+.taxonomy-overview-card:hover { transform: translateY(-4px); border-color: rgba(24, 216, 238, .55); background: linear-gradient(160deg, rgba(15,36,55,.85), rgba(6,13,22,.9)); box-shadow: 0 18px 45px rgba(2, 8, 18, .5); }
+.taxonomy-overview-index { color: var(--cyan); font: 600 11px 'Space Grotesk', sans-serif; letter-spacing: .18em; }
+.taxonomy-overview-card h3 { font: 600 22px 'Space Grotesk', sans-serif; letter-spacing: -.015em; margin: 12px 0 0; color: #fff; }
+.taxonomy-overview-card p { color: var(--muted); font-size: 13px; letter-spacing: .04em; text-transform: uppercase; margin: 8px 0 0; }
+.card-link { display: inline-flex; align-items: center; gap: 6px; color: var(--cyan); font: 600 12px 'Space Grotesk', sans-serif; letter-spacing: .06em; text-transform: uppercase; }
+.card-link svg { transition: transform .28s cubic-bezier(.2,.7,.25,1); }
+.taxonomy-overview-card:hover .card-link svg { transform: translateX(4px); }
+
+.taxonomy-overview-cta,
+.taxonomy-group-cta { max-width: 1180px; margin: 0 auto; padding: 24px 36px 120px; }
+.taxonomy-overview-cta-inner,
+.taxonomy-group-cta-inner { padding: 40px 46px; border: 1px solid rgba(24,216,238,.28); background: radial-gradient(circle at 88% 20%, rgba(24,216,238,.22), transparent 15rem), linear-gradient(140deg, #0b2537, #07121f); display: flex; align-items: center; justify-content: space-between; gap: 32px; flex-wrap: wrap; }
+.taxonomy-overview-cta-inner h2,
+.taxonomy-group-cta-inner h2 { font: 600 clamp(24px, 2.6vw, 34px)/1.15 'Space Grotesk', sans-serif; letter-spacing: -.025em; margin: 10px 0 0; }
+.taxonomy-overview-cta-inner h2 span,
+.taxonomy-group-cta-inner h2 span { color: var(--cyan); }
+
+@media (max-width: 1000px) {
+  .taxonomy-overview-grid { grid-template-columns: 1fr; }
+  .taxonomy-group-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 640px) {
+  .taxonomy-overview-intro,
+  .taxonomy-group-intro { padding: 92px 22px 24px; }
+  .taxonomy-overview-grid-section,
+  .taxonomy-group-grid-section { padding: 24px 22px 56px; }
+  .taxonomy-group-grid { grid-template-columns: 1fr; }
+  .taxonomy-overview-cta,
+  .taxonomy-group-cta { padding: 0 22px 96px; }
+  .taxonomy-overview-cta-inner,
+  .taxonomy-group-cta-inner { padding: 28px 24px; }
+}
+
