@@ -14,9 +14,7 @@ import InitialLoader from "@/components/InitialLoader";
 import TaxonomyLeaf from "@/pages/TaxonomyLeaf";
 import TaxonomyGroupOverview from "@/pages/TaxonomyGroupOverview";
 import TaxonomyOverview from "@/pages/TaxonomyOverview";
-import TechnologyDetail from "@/pages/TechnologyDetail";
 import { INDUSTRIES_NAV, TECHNOLOGIES_NAV } from "@/constants/navigation";
-import { TECHNOLOGY_SLUGS } from "@/data/technologies";
 
 // Preserved sub-routes for the older sitemap (Platforms / Solutions / R&D).
 // They are hidden from the navbar but the URLs still resolve.
@@ -63,14 +61,6 @@ function App() {
             }
           />
           <Route path="/technologies/:groupSlug" element={<TaxonomyGroupOverview nav={TECHNOLOGIES_NAV} />} />
-          {/* Data-driven Technology detail pages. Static slug routes rank above the
-              dynamic :groupSlug route in React Router v6, so /technologies/embodied-ai
-              resolves to the TechnologyDetail template while real group slugs still
-              resolve to the group overview. Add a technology in data/technologies.js
-              to auto-generate its page here. */}
-          {TECHNOLOGY_SLUGS.map((slug) => (
-            <Route key={slug} path={`/technologies/${slug}`} element={<TechnologyDetail slug={slug} />} />
-          ))}
           <Route path="/technologies/:groupSlug/:itemSlug" element={<TaxonomyLeaf nav={TECHNOLOGIES_NAV} />} />
 
           <Route path="/about" element={<About />} />
