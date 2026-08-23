@@ -41,3 +41,8 @@ Build the foundation for a premium, futuristic multi-page website for OJAS, a Ph
 2. Define content for each platform, solution, and research route.
 3. Select or create approved imagery for the homepage and detail pages.
 4. Add contact workflow only after its fields and delivery service are specified.
+
+### 2026-08-23 — Industry & Technology detail systems
+- Added a reusable, data-driven `IndustrySubsectionPage` (Hero → Focus Areas → Capabilities → Applications → CTA) powered by `constants/industrySubsections.js`. All 9 Discrete Manufacturing industries (Electronics & Semiconductors, Automotive, Aerospace & Defense, Industrial Equipment, Consumer Durables, Medical Devices, Fabricated Metal, Shipbuilding & Rail, Clean Energy Hardware) render from one template; `TaxonomyLeaf` renders the rich page when data exists, else falls back to `PlaceholderPage`. 3 navbar/Explore slugs shortened to match routes.
+- Added a SEPARATE, distinct `TechnologyDetail` template (Hero → Technology Overview + AI→…→Physical Action pipeline → OJAS Example → What OJAS Provides progression → CTA) powered by `data/technologies.js`. First page: `/technologies/embodied-ai` (3.1 Embodied AI / Physical AI). Routes auto-generate from data keys (static routes rank above the dynamic group route in RR v6). Reused the existing "Talk to OJAS" ContactDialog.
+- Industries data/template untouched by the Technologies work; no routes removed.

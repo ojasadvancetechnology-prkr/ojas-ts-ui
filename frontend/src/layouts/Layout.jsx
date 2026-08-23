@@ -51,6 +51,13 @@ const REVEAL_SELECTORS = [
   ".subsection-cap-media",
   ".application-card",
   ".subsection-cta-inner",
+  ".tech-hero-content > *",
+  ".tech-overview-copy",
+  ".tech-pipeline",
+  ".tech-example-card",
+  ".tech-provides-head",
+  ".tech-step",
+  ".tech-cta-inner",
 ];
 
 export default function Layout() {
