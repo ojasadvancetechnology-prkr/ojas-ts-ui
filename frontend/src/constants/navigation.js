@@ -101,7 +101,7 @@ export const TECHNOLOGIES_NAV = {
       slug: "embodied-physical-ai-robotics",
       tagline: "Perception, decision and action for robots and autonomous machines in the real world.",
       items: [
-        it("Embodied AI (Physical AI)", "embodied-ai-physical-ai", "Physical AI", "Foundational models that perceive, reason and act in physical environments.", "humanoid"),
+        it("Embodied AI (Physical AI)", "embodied-ai", "Physical AI", "Foundational models that perceive, reason and act in physical environments.", "humanoid"),
         it("Robotics AI", "robotics-ai", "Robotics Stack", "AI for motion planning, manipulation and multi-robot coordination.", "humanoidF"),
         it("Autonomous Systems", "autonomous-systems", "Autonomy", "End-to-end autonomy stacks for mobile, aerial and industrial machines.", "logistics"),
         it("Intelligent Machines", "intelligent-machines", "Machine Intelligence", "AI that turns industrial machines into self-optimising, aware systems.", "industrial"),
