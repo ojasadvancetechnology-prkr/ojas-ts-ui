@@ -10,6 +10,7 @@ import About from "@/pages/About";
 import SolutionsOverview from "@/pages/SolutionsOverview";
 import RdInnovationOverview from "@/pages/RdInnovationOverview";
 import { ContactDialogProvider } from "@/components/ContactDialog";
+import InitialLoader from "@/components/InitialLoader";
 
 const platformRoutes = ["connect", "vision", "insight", "predict", "twin", "edge", "fleet"];
 const solutionRoutes = [
@@ -23,6 +24,7 @@ const researchRoutes = [
 function App() {
   return (
     <BrowserRouter>
+      <InitialLoader />
       <ContactDialogProvider>
       <Routes>
         <Route element={<Layout />}>

@@ -112,6 +112,23 @@ function enquiryHtml({ name, company, email, phone, subject, message, referer })
   return { html, text };
 }
 
+function productionEnquiryHtml({ name, company, email, phone, subject, message, referer }) {
+  const sentAt = new Date().toUTCString();
+  const safe = (value) => escapeHtml(value || "—");
+  const label = "font-family:Arial,Helvetica,sans-serif;font-size:11px;line-height:16px;font-weight:bold;letter-spacing:1px;text-transform:uppercase;color:#6f818c;";
+  const value = "margin:4px 0 0;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:22px;color:#102a3b;word-break:break-word;";
+  const html = `<!doctype html><html lang="en"><body style="margin:0;padding:0;background:#f3f6f8;"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background:#f3f6f8;"><tr><td align="center" style="padding:32px 16px;"><table role="presentation" width="680" cellspacing="0" cellpadding="0" border="0" style="width:680px;max-width:100%;background:#ffffff;border:1px solid #dce5e9;">
+<tr><td style="padding:24px 32px;background:#061a2a;border-bottom:3px solid #18d8ee;"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0"><tr><td style="font-family:Arial,Helvetica,sans-serif;font-size:24px;line-height:28px;font-weight:bold;letter-spacing:4px;color:#18d8ee;">OJAS</td><td align="right" style="${label}color:#a7bdc8;">Website notification</td></tr></table></td></tr>
+<tr><td style="padding:32px 32px 16px;"><h1 style="margin:0 0 8px;font-family:Arial,Helvetica,sans-serif;font-size:24px;line-height:30px;color:#102a3b;">New Website Enquiry</h1><p style="margin:0;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:21px;color:#617583;">A new enquiry was submitted through the OJAS website.</p></td></tr>
+<tr><td style="padding:8px 32px 16px;"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0"><tr><td width="50%" valign="top" style="padding:0 12px 18px 0;"><p style="${label}">Name</p><p style="${value}">${safe(name)}</p></td><td width="50%" valign="top" style="padding:0 0 18px 12px;"><p style="${label}">Company</p><p style="${value}">${safe(company)}</p></td></tr><tr><td width="50%" valign="top" style="padding:0 12px 8px 0;"><p style="${label}">Email</p><p style="${value}"><a href="mailto:${safe(email)}" style="color:#087f95;text-decoration:none;">${safe(email)}</a></p></td><td width="50%" valign="top" style="padding:0 0 8px 12px;"><p style="${label}">Phone</p><p style="${value}">${safe(phone)}</p></td></tr></table></td></tr>
+<tr><td style="padding:16px 32px;"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background:#e8fbfd;border-left:4px solid #18d8ee;"><tr><td style="padding:16px 18px;"><p style="${label}color:#087f95;">Subject / interest</p><p style="margin:5px 0 0;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:24px;font-weight:bold;color:#102a3b;">${safe(subject)}</p></td></tr></table></td></tr>
+<tr><td style="padding:8px 32px 32px;"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="border:1px solid #dce5e9;background:#fafcfd;"><tr><td style="padding:18px;"><p style="${label}">Message</p><p style="margin:8px 0 0;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:23px;color:#263e4d;white-space:pre-wrap;word-break:break-word;">${safe(message)}</p></td></tr></table></td></tr>
+<tr><td style="padding:18px 32px;background:#f3f6f8;border-top:1px solid #dce5e9;"><p style="margin:0 0 4px;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:18px;color:#617583;">Submitted ${safe(sentAt)} &middot; Source: ${safe(referer)}</p><p style="margin:0;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:18px;color:#617583;">OJAS &mdash; Continuous innovation for systems that sense, think, act and evolve.</p></td></tr>
+</table></td></tr></table></body></html>`;
+  const text = ["New Website Enquiry", `Submitted: ${sentAt}`, `Source: ${referer || "OJAS website"}`, "", `Name: ${name}`, `Company: ${company || "-"}`, `Email: ${email}`, `Phone: ${phone || "-"}`, `Subject: ${subject}`, "", "Message:", message || "-"].join("\n");
+  return { html, text };
+}
+
 export async function onRequestPost({ request, env }) {
   // Log presence of required environment variables (do NOT print secret values)
   try {
@@ -151,7 +168,10 @@ export async function onRequestPost({ request, env }) {
   const enquiry = validate(payload);
   if (!enquiry) return json({ error: "Please provide valid contact details" }, 400);
 
-  const emailContent = enquiryHtml(enquiry);
+  const emailContent = productionEnquiryHtml({
+    ...enquiry,
+    referer: request.headers.get("Referer") || "OJAS website",
+  });
   const emailResponse = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: {
