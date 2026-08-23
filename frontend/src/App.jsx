@@ -10,6 +10,8 @@ import About from "@/pages/About";
 import SolutionsOverview from "@/pages/SolutionsOverview";
 import RdInnovationOverview from "@/pages/RdInnovationOverview";
 import TaxonomyLeaf from "@/pages/TaxonomyLeaf";
+import TaxonomyGroupOverview from "@/pages/TaxonomyGroupOverview";
+import TaxonomyOverview from "@/pages/TaxonomyOverview";
 import { INDUSTRIES_NAV, TECHNOLOGIES_NAV } from "@/constants/navigation";
 
 // Preserved sub-routes for the older sitemap (Platforms / Solutions / R&D).
@@ -31,11 +33,31 @@ function App() {
           <Route path="/" element={<Home />} />
 
           {/* New sitemap: Industries + Technologies (data-driven, no per-item components) */}
-          <Route path="/industries" element={<PlaceholderPage section="Industries" title="Industries we serve" />} />
-          <Route path="/industries/:slug" element={<TaxonomyLeaf nav={INDUSTRIES_NAV} />} />
+          <Route
+            path="/industries"
+            element={
+              <TaxonomyOverview
+                nav={INDUSTRIES_NAV}
+                title={{ head: "Industries", accent: "we serve." }}
+                tagline="Purpose-built for the operational realities of discrete, process, smart-city and technology-partner environments."
+              />
+            }
+          />
+          <Route path="/industries/:groupSlug" element={<TaxonomyGroupOverview nav={INDUSTRIES_NAV} />} />
+          <Route path="/industries/:groupSlug/:itemSlug" element={<TaxonomyLeaf nav={INDUSTRIES_NAV} />} />
 
-          <Route path="/technologies" element={<PlaceholderPage section="Technologies" title="Our technologies" />} />
-          <Route path="/technologies/:slug" element={<TaxonomyLeaf nav={TECHNOLOGIES_NAV} />} />
+          <Route
+            path="/technologies"
+            element={
+              <TaxonomyOverview
+                nav={TECHNOLOGIES_NAV}
+                title={{ head: "Technologies", accent: "we build with." }}
+                tagline="A layered stack — from embodied AI and edge intelligence to industrial automation and semiconductor engineering."
+              />
+            }
+          />
+          <Route path="/technologies/:groupSlug" element={<TaxonomyGroupOverview nav={TECHNOLOGIES_NAV} />} />
+          <Route path="/technologies/:groupSlug/:itemSlug" element={<TaxonomyLeaf nav={TECHNOLOGIES_NAV} />} />
 
           <Route path="/about" element={<About />} />
           <Route path="/contact" element={<Contact />} />

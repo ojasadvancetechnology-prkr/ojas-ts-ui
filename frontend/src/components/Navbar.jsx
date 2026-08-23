@@ -3,9 +3,9 @@ import { ChevronDown, Menu, X, ArrowUpRight } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 import { INDUSTRIES_NAV, TECHNOLOGIES_NAV } from "@/constants/navigation";
 
-// NOTE: Platforms / Solutions / R&D routes still exist (see App.jsx) and are
-// intentionally hidden from the navbar for now, per current sitemap. Do not
-// remove — restoring them is a nav-only change.
+// NOTE: Platforms / Solutions / R&D routes still exist in App.jsx and are
+// intentionally hidden from the navbar for now. Do not remove — restoring
+// them is a nav-only change.
 const NAV_TAXONOMIES = [
   { key: "industries", label: "Industries", data: INDUSTRIES_NAV },
   { key: "technologies", label: "Technologies", data: TECHNOLOGIES_NAV },
@@ -14,22 +14,23 @@ const NAV_TAXONOMIES = [
 export default function Navbar() {
   const location = useLocation();
   const [openTop, setOpenTop] = useState(null);
-  const [openGroup, setOpenGroup] = useState({}); // { industries: 'discrete-manufacturing', technologies: '...' }
+  const [openGroup, setOpenGroup] = useState({}); // { industries: 'slug', technologies: 'slug', m_industries: 'slug', ... }
   const [mobile, setMobile] = useState(false);
 
-  // Reset all open menus whenever the route changes.
+  // Reset everything on route change.
   useEffect(() => {
     setOpenTop(null);
     setOpenGroup({});
     setMobile(false);
   }, [location.pathname]);
 
-  const isActivePath = (path) => location.pathname === path || location.pathname.startsWith(`${path}/`);
+  const isActivePath = (path) =>
+    location.pathname === path || location.pathname.startsWith(`${path}/`);
 
-  const toggleGroup = (taxonomyKey, groupSlug) =>
+  const toggleGroup = (stateKey, groupSlug) =>
     setOpenGroup((prev) => ({
       ...prev,
-      [taxonomyKey]: prev[taxonomyKey] === groupSlug ? null : groupSlug,
+      [stateKey]: prev[stateKey] === groupSlug ? null : groupSlug,
     }));
 
   return (
@@ -82,28 +83,38 @@ export default function Navbar() {
                   <div className="mega-groups">
                     {data.groups.map((group) => {
                       const isOpen = openGroup[key] === group.slug;
+                      const groupPath = `${data.overview.path}/${group.slug}`;
                       return (
                         <div
                           className={`mega-group ${isOpen ? "open" : ""}`}
                           key={group.slug}
                           data-testid={`mega-group-${group.slug}`}
                         >
-                          <button
-                            type="button"
-                            className="mega-group-toggle"
-                            onClick={() => toggleGroup(key, group.slug)}
-                            aria-expanded={isOpen}
-                            data-testid={`mega-group-toggle-${group.slug}`}
-                          >
-                            <span>{group.label}</span>
-                            <ChevronDown size={14} />
-                          </button>
+                          <div className="mega-group-row">
+                            <Link
+                              to={groupPath}
+                              className="mega-group-link"
+                              data-testid={`mega-group-link-${group.slug}`}
+                            >
+                              {group.label}
+                            </Link>
+                            <button
+                              type="button"
+                              className="mega-group-toggle"
+                              onClick={() => toggleGroup(key, group.slug)}
+                              aria-expanded={isOpen}
+                              aria-label={`Toggle ${group.label} sub-items`}
+                              data-testid={`mega-group-toggle-${group.slug}`}
+                            >
+                              <ChevronDown size={14} />
+                            </button>
+                          </div>
                           <div className="mega-group-panel" aria-hidden={!isOpen}>
                             <ul>
                               {group.items.map((item) => (
                                 <li key={item.slug}>
                                   <Link
-                                    to={`${data.overview.path}/${item.slug}`}
+                                    to={`${groupPath}/${item.slug}`}
                                     data-testid={`dropdown-item-${item.slug}`}
                                   >
                                     {item.label}
@@ -164,34 +175,42 @@ export default function Navbar() {
               </Link>
               <div className="mobile-groups">
                 {data.groups.map((group) => {
-                  const isOpen = openGroup[`m_${key}`] === group.slug;
+                  const stateKey = `m_${key}`;
+                  const isOpen = openGroup[stateKey] === group.slug;
+                  const groupPath = `${data.overview.path}/${group.slug}`;
                   return (
                     <div className={`mobile-group ${isOpen ? "open" : ""}`} key={group.slug}>
-                      <button
-                        type="button"
-                        className="mobile-group-toggle"
-                        onClick={() =>
-                          setOpenGroup((prev) => ({
-                            ...prev,
-                            [`m_${key}`]: prev[`m_${key}`] === group.slug ? null : group.slug,
-                          }))
-                        }
-                        aria-expanded={isOpen}
-                        data-testid={`mobile-group-toggle-${group.slug}`}
-                      >
-                        <span>{group.label}</span>
-                        <ChevronDown size={14} />
-                      </button>
+                      <div className="mobile-group-row">
+                        <Link
+                          to={groupPath}
+                          className="mobile-group-link"
+                          data-testid={`mobile-group-link-${group.slug}`}
+                        >
+                          {group.label}
+                        </Link>
+                        <button
+                          type="button"
+                          className="mobile-group-toggle"
+                          onClick={() => toggleGroup(stateKey, group.slug)}
+                          aria-expanded={isOpen}
+                          aria-label={`Toggle ${group.label} sub-items`}
+                          data-testid={`mobile-group-toggle-${group.slug}`}
+                        >
+                          <ChevronDown size={14} />
+                        </button>
+                      </div>
                       <div className="mobile-group-panel" aria-hidden={!isOpen}>
-                        {group.items.map((item) => (
-                          <Link
-                            key={item.slug}
-                            to={`${data.overview.path}/${item.slug}`}
-                            data-testid={`mobile-item-${item.slug}`}
-                          >
-                            {item.label}
-                          </Link>
-                        ))}
+                        <div className="mobile-group-panel-inner">
+                          {group.items.map((item) => (
+                            <Link
+                              key={item.slug}
+                              to={`${groupPath}/${item.slug}`}
+                              data-testid={`mobile-item-${item.slug}`}
+                            >
+                              {item.label}
+                            </Link>
+                          ))}
+                        </div>
                       </div>
                     </div>
                   );
