@@ -29,7 +29,7 @@ export default function InitialLoader() {
       setIsVisible(false);
     } else {
       // A short minimum keeps the launch screen perceptible on very fast loads.
-      minimumDisplayTimer = window.setTimeout(leave, 30000);
+      minimumDisplayTimer = window.setTimeout(leave, 3000);
     }
     return () => {
       window.cancelAnimationFrame(firstFrame);
