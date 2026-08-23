@@ -13,7 +13,7 @@ import { ContactDialogProvider } from "@/components/ContactDialog";
 import InitialLoader from "@/components/InitialLoader";
 import TaxonomyLeaf from "@/pages/TaxonomyLeaf";
 import TaxonomyGroupOverview from "@/pages/TaxonomyGroupOverview";
-import TaxonomyOverview from "@/pages/TaxonomyOverview";
+import CaseStudyDetail from "@/pages/CaseStudyDetail";
 import { INDUSTRIES_NAV, TECHNOLOGIES_NAV } from "@/constants/navigation";
 
 // Preserved sub-routes for the older sitemap (Platforms / Solutions / R&D).
@@ -36,32 +36,19 @@ function App() {
         <Route element={<Layout />}>
           <Route path="/" element={<Home />} />
 
-          {/* New sitemap: Industries + Technologies (data-driven, no per-item components) */}
-          <Route
-            path="/industries"
-            element={
-              <TaxonomyOverview
-                nav={INDUSTRIES_NAV}
-                title={{ head: "Industries", accent: "we serve." }}
-                tagline="Purpose-built for the operational realities of discrete, process, smart-city and technology-partner environments."
-              />
-            }
-          />
+          {/* New sitemap: Industries + Technologies (data-driven, no per-item components).
+              The bare /industries and /technologies overview pages are intentionally
+              hidden — they redirect to their first group so the overview is never shown. */}
+          <Route path="/industries" element={<Navigate to={`/industries/${INDUSTRIES_NAV.groups[0].slug}`} replace />} />
           <Route path="/industries/:groupSlug" element={<TaxonomyGroupOverview nav={INDUSTRIES_NAV} />} />
           <Route path="/industries/:groupSlug/:itemSlug" element={<TaxonomyLeaf nav={INDUSTRIES_NAV} />} />
 
-          <Route
-            path="/technologies"
-            element={
-              <TaxonomyOverview
-                nav={TECHNOLOGIES_NAV}
-                title={{ head: "Technologies", accent: "we build with." }}
-                tagline="A layered stack — from embodied AI and edge intelligence to industrial automation and semiconductor engineering."
-              />
-            }
-          />
+          <Route path="/technologies" element={<Navigate to={`/technologies/${TECHNOLOGIES_NAV.groups[0].slug}`} replace />} />
           <Route path="/technologies/:groupSlug" element={<TaxonomyGroupOverview nav={TECHNOLOGIES_NAV} />} />
           <Route path="/technologies/:groupSlug/:itemSlug" element={<TaxonomyLeaf nav={TECHNOLOGIES_NAV} />} />
+
+          {/* Reusable data-driven case-study detail template */}
+          <Route path="/case-studies/:slug" element={<CaseStudyDetail />} />
 
           <Route path="/about" element={<About />} />
           <Route path="/contact" element={<Contact />} />

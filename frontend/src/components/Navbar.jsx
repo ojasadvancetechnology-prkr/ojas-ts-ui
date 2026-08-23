@@ -66,7 +66,7 @@ export default function Navbar() {
               }}
             >
               <Link
-                to={data.overview.path}
+                to={`${data.overview.path}/${data.groups[0].slug}`}
                 className={isActivePath(data.overview.path) ? "active nav-group-link" : "nav-group-link"}
                 data-testid={`nav-link-${key}`}
               >
@@ -75,13 +75,6 @@ export default function Navbar() {
               </Link>
               {openTop === key && (
                 <div className="mega-dropdown" data-testid={`dropdown-${key}`}>
-                  <Link
-                    to={data.overview.path}
-                    className="dropdown-overview"
-                    data-testid={`dropdown-${key}-overview`}
-                  >
-                    {data.overview.label} <ArrowUpRight size={14} />
-                  </Link>
                   <div className="mega-groups">
                     {data.groups.map((group) => {
                       const isOpen = openGroup[key] === group.slug;
@@ -159,7 +152,7 @@ export default function Navbar() {
           {NAV_TAXONOMIES.map(({ key, label, data }) => (
             <div className="mobile-taxonomy" key={key}>
               <Link
-                to={data.overview.path}
+                to={`${data.overview.path}/${data.groups[0].slug}`}
                 className="mobile-taxonomy-title"
                 data-testid={`mobile-nav-${key}`}
               >
