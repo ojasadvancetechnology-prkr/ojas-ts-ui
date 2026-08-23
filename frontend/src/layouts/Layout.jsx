@@ -45,6 +45,12 @@ const REVEAL_SELECTORS = [
   ".contact-cta",
   ".rd-band > *",
   ".faq-list",
+  ".subsection-hero-content > *",
+  ".focus-area-card",
+  ".cap-flow",
+  ".subsection-cap-media",
+  ".application-card",
+  ".subsection-cta-inner",
 ];
 
 export default function Layout() {
