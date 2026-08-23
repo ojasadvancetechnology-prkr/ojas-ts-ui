@@ -13,6 +13,7 @@ import { ContactDialogProvider } from "@/components/ContactDialog";
 import InitialLoader from "@/components/InitialLoader";
 import TaxonomyLeaf from "@/pages/TaxonomyLeaf";
 import TaxonomyGroupOverview from "@/pages/TaxonomyGroupOverview";
+import CaseStudyDetail from "@/pages/CaseStudyDetail";
 import { INDUSTRIES_NAV, TECHNOLOGIES_NAV } from "@/constants/navigation";
 
 // Preserved sub-routes for the older sitemap (Platforms / Solutions / R&D).
@@ -45,6 +46,9 @@ function App() {
           <Route path="/technologies" element={<Navigate to={`/technologies/${TECHNOLOGIES_NAV.groups[0].slug}`} replace />} />
           <Route path="/technologies/:groupSlug" element={<TaxonomyGroupOverview nav={TECHNOLOGIES_NAV} />} />
           <Route path="/technologies/:groupSlug/:itemSlug" element={<TaxonomyLeaf nav={TECHNOLOGIES_NAV} />} />
+
+          {/* Reusable data-driven case-study detail template */}
+          <Route path="/case-studies/:slug" element={<CaseStudyDetail />} />
 
           <Route path="/about" element={<About />} />
           <Route path="/contact" element={<Contact />} />

@@ -1,5 +1,6 @@
 import { Link, Navigate, useParams } from "react-router-dom";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
+import CaseStudiesSection from "@/components/CaseStudiesSection";
 
 // Reusable group overview page. Same visual language as the Platforms overview:
 // intro + image-card grid + closing CTA. One component powers every group under
@@ -49,6 +50,10 @@ export default function TaxonomyGroupOverview({ nav }) {
           ))}
         </div>
       </section>
+
+      {/* Reusable, data-driven Case Studies section. Renders only for Industry
+          groups that have approved case studies; a no-op for Technologies. */}
+      {nav.section === "Industries" && <CaseStudiesSection groupSlug={group.slug} />}
 
       <section className="taxonomy-group-cta" data-testid="taxonomy-group-cta">
         <div className="taxonomy-group-cta-inner">

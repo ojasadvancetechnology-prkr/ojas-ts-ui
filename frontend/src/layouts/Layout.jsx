@@ -58,6 +58,10 @@ const REVEAL_SELECTORS = [
   ".tech-provides-head",
   ".tech-step",
   ".tech-cta-inner",
+  ".case-studies-section .section-heading",
+  ".case-study-card",
+  ".case-detail-hero-content > *",
+  ".case-detail-block",
 ];
 
 export default function Layout() {
