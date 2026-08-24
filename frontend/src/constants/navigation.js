@@ -28,7 +28,7 @@ export const INDUSTRIES_NAV = {
     {
       label: "Discrete Manufacturing",
       slug: "discrete-manufacturing",
-      tagline: "AI, automation and vision systems for high-mix, high-precision assembly floors.",
+      tagline: "Discrete manufacturing transforms raw materials, components and assemblies into finished products through distinct, repeatable production processes.OJAS combines AI, Embodied AI, On-device AI, Industrial Automation, Robotics and advanced analytics to improve production efficiency, product quality, equipment reliability and manufacturing intelligence.From electronics and semiconductors to automotive, aerospace, medical devices and heavy machinery, we help manufacturers build connected, intelligent and future-ready factories.",
       items: [
         it("Automotive", "automotive", "Connected Vehicles", "AI systems for connected vehicles, EV manufacturing and autonomous mobility programs.", "automotive"),
         it("Aerospace & Defense", "aerospace-defense", "Precision Systems", "Safety-critical AI, avionics and autonomy for aerospace and defense platforms.", "circuit"),
