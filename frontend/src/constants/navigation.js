@@ -27,7 +27,7 @@ export const INDUSTRIES_NAV = {
   groups: [
     {
       label: "Discrete Manufacturing",
-      slug: "discrete-manufacturing",
+      slug: "Intelligence for Precision, Production and Performance",
       tagline: "Discrete manufacturing transforms raw materials, components and assemblies into finished products through distinct, repeatable production processes.OJAS combines AI, Embodied AI, On-device AI, Industrial Automation, Robotics and advanced analytics to improve production efficiency, product quality, equipment reliability and manufacturing intelligence.From electronics and semiconductors to automotive, aerospace, medical devices and heavy machinery, we help manufacturers build connected, intelligent and future-ready factories.",
       items: [
         it("Automotive", "automotive", "Connected Vehicles", "AI systems for connected vehicles, EV manufacturing and autonomous mobility programs.", "automotive"),
@@ -43,8 +43,8 @@ export const INDUSTRIES_NAV = {
     },
     {
       label: "Process Manufacturing",
-      slug: "process-manufacturing",
-      tagline: "Continuous-process AI for batch, flow, chemistry and materials industries.",
+      slug: "Intelligence for Continuous and Complex Operations",
+      tagline: "Process manufacturing transforms raw materials into products through continuous, batch, or highly controlled production processes where quality, safety, energy efficiency and operational reliability are critical.OJAS combines AI, Edge Intelligence, Industrial Automation, IoT and advanced analytics to optimize processes, improve asset performance, enhance quality and reduce operational inefficiencies.From chemicals and pharmaceuticals to energy, metals and consumer products, we help process industries build connected, intelligent and resilient operations.",
       items: [
         it("Pharmaceuticals & Nutraceuticals", "pharmaceuticals-nutraceuticals", "Regulated Batch", "Vision, traceability and process AI for pharma and nutraceutical production.", "data"),
         it("Chemicals", "chemicals", "Process Chemistry", "Real-time analytics and control intelligence for chemical process operations.", "industrial"),
@@ -61,8 +61,8 @@ export const INDUSTRIES_NAV = {
     },
     {
       label: "Smart Cities",
-      slug: "smart-cities",
-      tagline: "Perception, autonomy and analytics for connected, resilient urban systems.",
+      slug: "Engineering Intelligent, Connected and Resilient Cities",
+      tagline: "Cities are becoming increasingly connected, data-driven and dependent on intelligent infrastructure. OJAS brings together AI, Edge Computing, Computer Vision, IoT, Robotics and real-time analytics to help cities improve services, safety, sustainability and quality of life. From intelligent infrastructure and utilities to mobility, healthcare, education and public safety, OJAS enables cities to turn real-time data into actionable intelligence.",
       items: [
         it("Smart Governance & Citizen Services", "smart-governance-citizen-services", "Governance", "AI-powered citizen services, workflows and civic operations for cities.", "data"),
         it("Smart Energy & Utilities", "smart-energy-utilities", "Energy Grids", "Real-time grid, utility and consumption intelligence for city networks.", "energy"),
@@ -78,8 +78,8 @@ export const INDUSTRIES_NAV = {
     },
     {
       label: "Technology & License Solutions",
-      slug: "technology-license-solutions",
-      tagline: "Certified integrations with the world's leading industrial technology platforms.",
+      slug: "Technology Platforms. Engineering Expertise. One Intelligent Ecosystem.",
+      tagline: "OJAS brings together leading technology platforms with deep engineering expertise to help organizations accelerate the adoption of AI, Edge Computing, Industrial IoT and Automation. From edge AI hardware and industrial connectivity to IoT and automation platforms, OJAS helps customers select, integrate, deploy and operationalize the right technologies for their business.",
       items: [
         it("NVIDIA Jetson", "nvidia-jetson", "Edge AI Hardware", "Deployment-grade solutions built on the NVIDIA Jetson edge AI platform.", "chip"),
         it("Kepware", "kepware", "Industrial Connectivity", "OPC-UA connectivity solutions powered by PTC Kepware for industrial data.", "data"),

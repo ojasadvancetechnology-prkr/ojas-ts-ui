@@ -1,7 +1,8 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ArrowRight, ArrowUpRight, BrainCircuit, Car, Cpu, Eye, Factory, Gauge, Network, Plane, Radio, ShieldCheck, Sparkles, Waypoints, Zap } from "lucide-react";
 import { Link } from "react-router-dom";
 import { TalkToOjasButton } from "@/components/ContactDialog";
+import ComingSoonModal from "@/components/ComingSoonModal";
 
 const industries = [
   { name: "Automotive", short: "AUTOMOTIVE", path: "/industries/discrete-manufacturing/automotive", icon: Car, description: "Robotics, vision and automation that lift production quality, process efficiency and equipment reliability." },
@@ -34,6 +35,23 @@ function SectionHeading({ eyebrow, title, description }) {
 
 export default function Home() {
   const [openFaq, setOpenFaq] = useState(0);
+  const [showComingSoon, setShowComingSoon] = useState(false);
+
+  useEffect(() => {
+    const hasSeenComingSoon = sessionStorage.getItem(
+      "ojas-coming-soon-seen"
+    );
+    console.log("hasSeenComingSoon:", hasSeenComingSoon);
+
+    if (!hasSeenComingSoon) {
+      setShowComingSoon(true);
+    }
+  }, []);
+
+  const closeComingSoon = () => {
+    setShowComingSoon(false);
+    sessionStorage.setItem("ojas-coming-soon-seen", "true");
+  };
   return <div className="home-content" data-testid="home-page">
     <section className="home-hero" data-testid="home-hero">
       <div className="hero-media" aria-hidden="true">
@@ -60,5 +78,8 @@ export default function Home() {
     <section className="home-section trust-section" data-testid="why-ojas-section"><SectionHeading eyebrow="Why OJAS" title="Designed to move from possibility to deployment." /><div className="trust-grid">{[[BrainCircuit, "Deep tech expertise", "World-class research in physical AI, robotics and autonomy."], [Radio, "Real-world impact", "Solving critical challenges across industrial environments."], [Network, "End-to-end systems", "From platform to deployment, we build, integrate and scale."], [Gauge, "Future ready", "Built for adaptability, reliability and continuous innovation."]].map(([Icon, title, description], index) => <div className="trust-item" key={title} data-testid={`trust-item-${index}`}><Icon size={28} /><h3>{title}</h3><p>{description}</p></div>)}</div></section>
 
     <section className="home-section faq-cta-section" data-testid="faq-section"><div className="faq-list"><SectionHeading eyebrow="Frequently asked" title="Start with a question." />{faqs.map(([question, answer], index) => <div className={`faq-item ${openFaq === index ? "open" : ""}`} key={question}><button onClick={() => setOpenFaq(openFaq === index ? -1 : index)} data-testid={`faq-toggle-${index}`} aria-expanded={openFaq === index}><span>{question}</span><span>{openFaq === index ? "−" : "+"}</span></button><div className="faq-answer-wrap" aria-hidden={openFaq !== index}><p data-testid={`faq-answer-${index}`}>{answer}</p></div></div>)}</div><div className="contact-cta" data-testid="homepage-contact-cta"><div className="eyebrow">Ready to transform your operations?</div><h2>Let’s build the<br /><span>future together.</span></h2><p>Bring us your hardest real-world challenge.</p><TalkToOjasButton className="button-primary" testId="homepage-final-contact-link">Talk to OJAS <ArrowRight size={17} /></TalkToOjasButton></div></section>
+    {showComingSoon && (
+      <ComingSoonModal onClose={closeComingSoon} />
+    )}
   </div>;
 }

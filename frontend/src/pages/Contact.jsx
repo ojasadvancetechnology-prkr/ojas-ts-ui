@@ -11,6 +11,7 @@ import {
 import { TalkToOjasButton } from "@/components/ContactDialog";
 import InterestSelect from "@/components/InterestSelect";
 import { contactFieldLimits, validateContactForm } from "@/lib/contactValidation";
+import PhoneInput from "@/components/PhoneInput";
 
 const LinkedinIcon = (props) => (
   <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true" {...props}>
@@ -63,8 +64,8 @@ const contactChannels = [
   {
     icon: MapPin,
     label: "Studio",
-    value: "Tirupati, Andhra Pradesh",
-    href: "https://www.google.com/maps/search/?api=1&query=Tirupati%2C%20Andhra%20Pradesh",
+    value: "10 Ubi Cresent, #07-52 Ubi Techpark, Singapore 408564",
+    href: "https://maps.app.goo.gl/y63nTnnGZuNVQE5q7",
     testid: "contact-location",
   },
 ];
@@ -77,14 +78,15 @@ const socialLinks = [
 ];
 
 const interestOptions = [
-  "Physical AI & Robotics",
-  "Smart Factory / Industry 4.0",
-  "AI Quality Inspection",
-  "Predictive Operations",
-  "Autonomous Material Movement",
-  "R&D Collaboration",
-  "Partnership / Investment",
-  "Something else",
+  "Discrete Manufacturing",
+  "Process Manufacturing",
+  "Smart Cities",
+  "Technology & License Solutions",
+  "Embodied (Physical AI) & Robotics",
+  "On-device AI (Edge AI)",
+  "Industrial Automation",
+  "AI-Powered Shopfloor",
+  "Semiconductor Engineering",
 ];
 
 const initialForm = {
@@ -142,18 +144,29 @@ export default function Contact() {
     <div className="contact-page" data-testid="contact-page">
       {/* INTRO */}
       <section className="contact-intro" data-testid="contact-intro">
-        <div className="eyebrow">Contact OJAS</div>
-        <h1>
-          Let&rsquo;s build <span>what comes next.</span>
-        </h1>
-        <p>
-          Companies, partners and innovators solving hard, real-world technology
-          challenges — we want to hear from you. Tell us what you&rsquo;re trying
-          to move, sense or make autonomous, and we&rsquo;ll bring the right
-          people to the conversation.
-        </p>
-      </section>
+  <div className="contact-intro-content">
+    <div className="eyebrow">Contact OJAS</div>
 
+    <h1>
+      Let&rsquo;s build <span>what comes next.</span>
+    </h1>
+
+    <p>
+      Companies, partners and innovators solving hard, real-world technology
+      challenges. We want to hear from you. Tell us what you&rsquo;re trying
+      to move, sense or make autonomous, and we&rsquo;ll bring the right people
+      to the conversation.
+    </p>
+  </div>
+
+  <div className="contact-intro-visual" aria-hidden="true">
+    <div className="contact-orbit contact-orbit-one" />
+    <div className="contact-orbit contact-orbit-two" />
+    <div className="contact-orbit-core">
+      <span>OJAS</span>
+    </div>
+  </div>
+</section>
       {/* CONTACT LAYOUT */}
       <section className="contact-layout" data-testid="contact-layout">
         {/* Left — info */}
@@ -264,16 +277,12 @@ export default function Contact() {
             </label>
             <label className={`contact-field${fieldErrors.phone ? " contact-field-invalid" : ""}`}>
               <span>Phone</span>
-              <input
-                type="tel"
+
+              <PhoneInput
                 value={form.phone}
-                onChange={handleChange("phone")}
-                placeholder="+91 98765 43210"
-                data-testid="contact-input-phone"
-                maxLength={contactFieldLimits.phone}
-                aria-invalid={Boolean(fieldErrors.phone)}
+                onChange={(value) => handleValueChange("phone", value)}
+                error={fieldErrors.phone}
               />
-              {fieldErrors.phone && <span className="contact-field-error">{fieldErrors.phone}</span>}
             </label>
             <label className={`contact-field contact-field-full${fieldErrors.subject ? " contact-field-invalid" : ""}`}>
               <span>Subject / Interest <b aria-hidden="true">*</b></span>
@@ -309,16 +318,10 @@ export default function Contact() {
               data-testid="contact-submit"
               disabled={isSubmitting}
             >
-              {isSubmitting ? "Sending…" : "Send Enquiry"} <ArrowRight size={16} />
+              {isSubmitting ? "Sending…" : "Send Enquiry"}{" "}
+              <ArrowRight size={16} />
             </button>
-            {false && submitted && (
-              <div className="contact-success" data-testid="contact-success">
-                <CheckCircle2 size={16} />
-                <span>Thanks — your enquiry is queued. We&rsquo;ll be in touch shortly.</span>
-              </div>
-            )}
-            {false && error && <div className="contact-error" role="alert">{error}</div>}
-            {error && <div className="contact-error" role="alert">{error}</div>}
+
             <p className="contact-form-note">
               By sending this enquiry you agree to be contacted by the OJAS team.
               We never share your details.
