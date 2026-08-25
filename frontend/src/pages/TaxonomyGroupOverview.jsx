@@ -31,7 +31,7 @@ export default function TaxonomyGroupOverview({ nav }) {
             </h1>
 
             <div className="eyebrow">
-              {group.slug}
+              {group.comment}
             </div>
 
             <p className="taxonomy-group-hero-description">

@@ -1,3 +1,129 @@
+import aerospaceCardImg from "@/assets/Industries/discrete-manufacturing/ojas-aerospace-card.jpg";
+import aerospaceSubImg from "@/assets/Industries/discrete-manufacturing/ojas-aerospace-sub.jpg";
+
+import applianceHeroImg from "@/assets/Industries/discrete-manufacturing/ojas-appln-hero.jpg";
+import applianceSubImg from "@/assets/Industries/discrete-manufacturing/ojas-appln-sub.jpg";
+
+import automotiveHeroImg from "@/assets/Industries/discrete-manufacturing/ojas-automative-hero.jpg";
+import automotiveSubImg from "@/assets/Industries/discrete-manufacturing/ojas-automative-sub.jpg";
+import automotiveCardImg from "@/assets/Industries/discrete-manufacturing/ojas-automotive-card.jpg";
+
+import cleanEnergyCardImg from "@/assets/Industries/discrete-manufacturing/ojas-cleanenergy-card.jpeg";
+import cleanEnergySubImg from "@/assets/Industries/discrete-manufacturing/ojas-cleanenergy-sub.jpg";
+
+import consumerAppliancesCardImg from "@/assets/Industries/discrete-manufacturing/ojas-consumerapplns-card.jpg";
+
+import fabricationSubImg from "@/assets/Industries/discrete-manufacturing/ojas-fabric-sub.jpg";
+import fabricationCardImg from "@/assets/Industries/discrete-manufacturing/ojas-fabrication-card.jpeg";
+
+import industrialCardImg from "@/assets/Industries/discrete-manufacturing/ojas-industrial-card.jpg";
+
+import industryHeroImg from "@/assets/Industries/discrete-manufacturing/ojas-industry-hero.jpg";
+
+import medicalCardImg from "@/assets/Industries/discrete-manufacturing/ojas-medical-card.jpg";
+import medicalSubImg from "@/assets/Industries/discrete-manufacturing/ojas-medical-sub.jpg";
+
+import semiconductorCardImg from "@/assets/Industries/discrete-manufacturing/ojas-semiconducter-card.jpg";
+import semiconductorHeroImg from "@/assets/Industries/discrete-manufacturing/ojas-semiconductor-hero.jpg";
+import semiconductorSubImg from "@/assets/Industries/discrete-manufacturing/ojas-semiconductor-sub.jpg";
+
+import shipbuildingCardImg from "@/assets/Industries/discrete-manufacturing/ojas-shipbuilding-card.jpg";
+import shipbuildingSubImg from "@/assets/Industries/discrete-manufacturing/ojas-shipbuilding-sub.jpg";
+
+import agriCardImg from "@/assets/Industries/process-manufacturing/ojas-agri-card.jpg";
+import agriHeroImg from "@/assets/Industries/process-manufacturing/ojas-agri-hero.jpg";
+import agriSubImg from "@/assets/Industries/process-manufacturing/ojas-agri-sub.jpg";
+
+import cementCardImg from "@/assets/Industries/process-manufacturing/ojas-cement-card.jpg";
+import cementHeroImg from "@/assets/Industries/process-manufacturing/ojas-cement-hero.jpg";
+import cementSubImg from "@/assets/Industries/process-manufacturing/ojas-cement-sub.jpg";
+
+import chemicalCardImg from "@/assets/Industries/process-manufacturing/ojas-chemical-card.jpg";
+import chemicalSubImg from "@/assets/Industries/process-manufacturing/ojas-chemical-sub.jpg";
+
+import cpgCardImg from "@/assets/Industries/process-manufacturing/ojas-cpg-card.jpg";
+import cpgSubImg from "@/assets/Industries/process-manufacturing/ojas-cpg-sub.jpg";
+
+import oilCardImg from "@/assets/Industries/process-manufacturing/ojas-oil-card.jpg";
+import oilHeroImg from "@/assets/Industries/process-manufacturing/ojas-oil-hero.jpg";
+
+import oisSubImg from "@/assets/Industries/process-manufacturing/ojas-ois-sub.jpg";
+
+import paperCardImg from "@/assets/Industries/process-manufacturing/ojas-paper-card.jpg";
+import paperSubImg from "@/assets/Industries/process-manufacturing/ojas-paper-sub.jpg";
+
+import pharmaCardImg from "@/assets/Industries/process-manufacturing/ojas-pharma-card.jpg";
+import pharmaSubImg from "@/assets/Industries/process-manufacturing/ojas-pharma-sub.jpg";
+
+import plasticCardImg from "@/assets/Industries/process-manufacturing/ojas-plastic-card.jpg";
+import plasticSubImg from "@/assets/Industries/process-manufacturing/ojas-plastic-sub.jpg";
+
+import smeltCardImg from "@/assets/Industries/process-manufacturing/ojas-smelt-card.jpg";
+import smeltHeroImg from "@/assets/Industries/process-manufacturing/ojas-smelt-hero.jpg";
+import smeltSubImg from "@/assets/Industries/process-manufacturing/ojas-smelt-sub.jpg";
+
+import solarCardImg from "@/assets/Industries/process-manufacturing/ojas-solar-card.jpg";
+import solarHeroImg from "@/assets/Industries/process-manufacturing/ojas-solar-hero.jpg";
+import solarSubImg from "@/assets/Industries/process-manufacturing/ojas-solar-sub.jpg";
+
+import textileCardImg from "@/assets/Industries/process-manufacturing/ojas-texttile-card.jpg";
+import textileSubImg from "@/assets/Industries/process-manufacturing/ojas-texttile-sub.jpg";
+
+
+import governCardImg from "@/assets/Industries/smart-cities/ojas-govern-card.jpg";
+import governHeroImg from "@/assets/Industries/smart-cities/ojas-govern-hero.jpg";
+import governSubImg from "@/assets/Industries/smart-cities/ojas-govern-sub.jpg";
+
+import smbuildCardImg from "@/assets/Industries/smart-cities/ojas-smbuild-card.jpg";
+import smbuildHeroImg from "@/assets/Industries/smart-cities/ojas-smbuild-hero.jpg";
+
+import smeduCardImg from "@/assets/Industries/smart-cities/ojas-smedu-card.jpg";
+import smeduSubImg from "@/assets/Industries/smart-cities/ojas-smedu-sub.jpg";
+
+import smenergyCardImg from "@/assets/Industries/smart-cities/ojas-smenergy-card.jpg";
+import smenergySubImg from "@/assets/Industries/smart-cities/ojas-smenergy-sub.jpg";
+
+import smretailCardImg from "@/assets/Industries/smart-cities/ojas-smretail-card.jpg";
+import smretailSubImg from "@/assets/Industries/smart-cities/ojas-smretail-sub.jpg";
+
+import smtransCardImg from "@/assets/Industries/smart-cities/ojas-smtrans-card.jpg";
+import smtransSubImg from "@/assets/Industries/smart-cities/ojas-smtrans-sub.jpg";
+
+import smwasteCardImg from "@/assets/Industries/smart-cities/ojas-smwaste-card.jpg";
+import smwasteSubImg from "@/assets/Industries/smart-cities/ojas-smwaste-sub.jpg";
+
+import smwaterHeroImg from "@/assets/Industries/smart-cities/ojas-smwater-hero.jpg";
+import smwaterSubImg from "@/assets/Industries/smart-cities/ojas-smwater-sub.jpg";
+
+import surveillanceCardImg from "@/assets/Industries/smart-cities/ojas-surveillance-card.jpg";
+import surveillanceSubImg from "@/assets/Industries/smart-cities/ojas-surveillance-sub.jpeg";
+// =========================
+// Technology — Cards
+// =========================
+import autoCardImg from "@/assets/Industries/tech-lisc/ojas-auto-card.jpg";
+import iotCardImg from "@/assets/Industries/tech-lisc/ojas-iot-card.jpg";
+import kepwareCardImg from "@/assets/Industries/tech-lisc/ojas-kepware-card.jpg";
+import litmusCardImg from "@/assets/Industries/tech-lisc/ojas-litmus-card.jpg";
+import nvidiaCardImg from "@/assets/Industries/tech-lisc/ojas-nvidia-card.jpg";
+import techindustryCardImg from "@/assets/Industries/tech-lisc/ojas-techindustry-card.jpg";
+
+// =========================
+// Technology — Hero / Sub
+// =========================
+import autoSubImg from "@/assets/Industries/tech-lisc/ojas-auto-sub.jpg";
+
+import iotHeroImg from "@/assets/Industries/tech-lisc/ojas-iot-hero.jpg";
+import iotSubImg from "@/assets/Industries/tech-lisc/ojas-iot-sub.jpg";
+
+import kepwareHeroImg from "@/assets/Industries/tech-lisc/ojas-kepware-hero.jpg";
+import kepwareSubImg from "@/assets/Industries/tech-lisc/ojas-kepware-sub.jpg";
+
+import litmusSubImg from "@/assets/Industries/tech-lisc/ojas-litmus-sub.jpg";
+
+import nvidiaSubImg from "@/assets/Industries/tech-lisc/ojas-nvidia-sub.jpg";
+
+import techindustryHeroImg from "@/assets/Industries/tech-lisc/ojas-techindustry-hero.jpg";
+
 // Centralized, route-driven content for the premium Industry Subsection detail
 // pages. ONE reusable template (IndustrySubsectionPage) + this data = every
 // Discrete Manufacturing industry page. Keyed by `${groupSlug}/${itemSlug}` so
@@ -40,7 +166,7 @@ export const INDUSTRY_SUBSECTIONS = {
       headline: "Precision manufacturing powered by intelligence.",
       description:
         "OJAS helps electronics and semiconductor manufacturers improve inspection, testing, production visibility and quality using AI, automation, computer vision and real-time analytics.",
-      image: heroU(IMG.chip),
+      image: semiconductorHeroImg,
     },
     focusAreas: [
       { label: "AI Quality Inspection", icon: "ScanSearch" },
@@ -54,7 +180,7 @@ export const INDUSTRY_SUBSECTIONS = {
       heading: "How OJAS applies its stack to electronics manufacturing.",
       description:
         "OJAS brings AI, automation, computer vision and real-time analytics together on the shopfloor — helping electronics and semiconductor manufacturers improve inspection, testing, production visibility and quality.",
-      image: cardU(IMG.circuit),
+      image: semiconductorSubImg,
       inputs: [
         { label: "AI", icon: "Cpu" },
         { label: "Automation", icon: "Cog" },
@@ -99,7 +225,7 @@ export const INDUSTRY_SUBSECTIONS = {
       headline: "Smarter manufacturing for the connected automotive era.",
       description:
         "OJAS combines robotics, AI, computer vision and industrial automation to help automotive manufacturers improve production quality, process efficiency and equipment reliability.",
-      image: AUTOMOTIVE_HERO,
+      image: automotiveHeroImg,
     },
     focusAreas: [
       { label: "Robotics & Automation", icon: "Bot" },
@@ -113,7 +239,7 @@ export const INDUSTRY_SUBSECTIONS = {
       heading: "How OJAS applies its stack to automotive manufacturing.",
       description:
         "OJAS brings robotics, AI, computer vision and industrial automation together on the shopfloor — translating them into measurable gains in production quality, process efficiency and equipment reliability.",
-      image: AUTOMOTIVE_FLOOR,
+      image: automotiveSubImg,
       inputs: [
         { label: "Robotics", icon: "Bot" },
         { label: "AI", icon: "Cpu" },
@@ -157,7 +283,7 @@ export const INDUSTRY_SUBSECTIONS = {
       headline: "Engineering intelligence for mission-critical manufacturing.",
       description:
         "Aerospace and defense manufacturing demands precision, traceability, quality and reliability. OJAS applies AI, automation and analytics to strengthen inspection, testing and production processes.",
-      image: heroU(IMG.circuit),
+      image: aerospaceCardImg,
     },
     focusAreas: [
       { label: "AI Inspection", icon: "ScanSearch" },
@@ -171,7 +297,7 @@ export const INDUSTRY_SUBSECTIONS = {
       heading: "How OJAS applies its stack to aerospace and defense manufacturing.",
       description:
         "OJAS applies AI, automation and analytics to strengthen inspection, testing and production processes for aerospace and defense manufacturing.",
-      image: cardU(IMG.industrial),
+      image: aerospaceSubImg,
       inputs: [
         { label: "AI", icon: "Cpu" },
         { label: "Automation", icon: "Cog" },
@@ -214,7 +340,7 @@ export const INDUSTRY_SUBSECTIONS = {
       headline: "Intelligent manufacturing for complex and high-value equipment.",
       description:
         "OJAS helps manufacturers of heavy machinery and industrial equipment improve production efficiency, quality and asset reliability through connected machines, AI and advanced automation.",
-      image: heroU(IMG.industrial),
+      image: industryHeroImg,
     },
     focusAreas: [
       { label: "Machine Intelligence", icon: "BrainCircuit" },
@@ -228,7 +354,7 @@ export const INDUSTRY_SUBSECTIONS = {
       heading: "How OJAS applies its stack to heavy machinery manufacturing.",
       description:
         "OJAS connects machines with AI and advanced automation — helping heavy machinery and industrial equipment manufacturers improve production efficiency, quality and asset reliability.",
-      image: cardU(IMG.warehouse),
+      image: industrialCardImg,
       inputs: [
         { label: "Connected Machines", icon: "Network" },
         { label: "AI", icon: "Cpu" },
@@ -271,7 +397,7 @@ export const INDUSTRY_SUBSECTIONS = {
       headline: "Smarter production for high-volume, high-mix manufacturing.",
       description:
         "OJAS enables appliance and consumer durable manufacturers to improve quality consistency, automate inspection and optimize production operations.",
-      image: heroU(IMG.warehouse),
+      image: applianceHeroImg,
     },
     focusAreas: [
       { label: "AI Quality Inspection", icon: "ScanSearch" },
@@ -285,7 +411,7 @@ export const INDUSTRY_SUBSECTIONS = {
       heading: "How OJAS applies its stack to appliance manufacturing.",
       description:
         "OJAS combines AI, automation, computer vision and analytics — helping appliance and consumer durable manufacturers improve quality consistency, automate inspection and optimize production operations.",
-      image: cardU(IMG.industrial),
+      image: applianceSubImg,
       inputs: [
         { label: "AI", icon: "Cpu" },
         { label: "Automation", icon: "Cog" },
@@ -329,7 +455,7 @@ export const INDUSTRY_SUBSECTIONS = {
       headline: "Precision manufacturing with quality at every step.",
       description:
         "Medical device manufacturing requires rigorous quality control, traceability and process consistency. OJAS helps manufacturers apply AI and automation to inspection, testing and production operations.",
-      image: heroU(IMG.data),
+      image: medicalCardImg,
     },
     focusAreas: [
       { label: "AI Inspection", icon: "ScanSearch" },
@@ -343,7 +469,7 @@ export const INDUSTRY_SUBSECTIONS = {
       heading: "How OJAS applies its stack to medical device manufacturing.",
       description:
         "OJAS helps medical device manufacturers apply AI and automation to inspection, testing and production operations — supporting rigorous quality control, traceability and process consistency.",
-      image: cardU(IMG.chip),
+      image: medicalSubImg,
       inputs: [
         { label: "AI", icon: "Cpu" },
         { label: "Automation", icon: "Cog" },
@@ -385,7 +511,7 @@ export const INDUSTRY_SUBSECTIONS = {
       headline: "High-precision fabrication powered by intelligent automation.",
       description:
         "OJAS helps component manufacturers improve fabrication quality, dimensional consistency and production efficiency using computer vision, robotics, sensors and real-time analytics.",
-      image: heroU(IMG.logistics),
+      image: fabricationCardImg,
     },
     focusAreas: [
       { label: "Vision Inspection", icon: "ScanSearch" },
@@ -399,7 +525,7 @@ export const INDUSTRY_SUBSECTIONS = {
       heading: "How OJAS applies its stack to metal fabrication.",
       description:
         "OJAS combines computer vision, robotics, sensors and real-time analytics — helping component manufacturers improve fabrication quality, dimensional consistency and production efficiency.",
-      image: cardU(IMG.industrial),
+      image: fabricationSubImg,
       inputs: [
         { label: "Computer Vision", icon: "Eye" },
         { label: "Robotics", icon: "Bot" },
@@ -443,7 +569,7 @@ export const INDUSTRY_SUBSECTIONS = {
       headline: "Intelligence for large-scale, complex manufacturing.",
       description:
         "Shipbuilding and rail manufacturing involve large assemblies, complex processes and demanding quality requirements. OJAS helps bring automation, digital monitoring and analytics into these environments.",
-      image: heroU(IMG.industrial),
+      image: shipbuildingCardImg,
     },
     focusAreas: [
       { label: "Digital Inspection", icon: "ScanLine" },
@@ -457,7 +583,7 @@ export const INDUSTRY_SUBSECTIONS = {
       heading: "How OJAS applies its stack to shipbuilding and rail manufacturing.",
       description:
         "OJAS brings automation, digital monitoring and analytics into shipbuilding and rail — supporting large assemblies, complex processes and demanding quality requirements.",
-      image: cardU(IMG.logistics),
+      image: shipbuildingSubImg,
       inputs: [
         { label: "Automation", icon: "Cog" },
         { label: "Digital Monitoring", icon: "Activity" },
@@ -500,7 +626,7 @@ export const INDUSTRY_SUBSECTIONS = {
       headline: "Intelligent manufacturing for the next generation of energy systems.",
       description:
         "As demand for batteries, solar equipment, power electronics and other clean-energy hardware grows, OJAS helps manufacturers improve production quality, automation and operational efficiency.",
-      image: heroU(IMG.energy),
+      image: cleanEnergyCardImg,
     },
     focusAreas: [
       { label: "AI Quality Inspection", icon: "ScanSearch" },
@@ -514,7 +640,7 @@ export const INDUSTRY_SUBSECTIONS = {
       heading: "How OJAS applies its stack to clean-energy hardware manufacturing.",
       description:
         "OJAS combines AI, automation, computer vision and edge intelligence — helping clean-energy hardware manufacturers improve production quality, automation and operational efficiency.",
-      image: cardU(IMG.chip),
+      image: cleanEnergySubImg,
       inputs: [
         { label: "AI", icon: "Cpu" },
         { label: "Automation", icon: "Cog" },
@@ -565,7 +691,7 @@ export const INDUSTRY_SUBSECTIONS = {
       headline: "Precision manufacturing with intelligence at every stage.",
       description:
         "AI-powered process monitoring, vision inspection and analytics help pharmaceutical manufacturers improve quality, traceability and production consistency.",
-      image: heroU(IMG.data),
+      image: pharmaCardImg,
     },
 
     focusAreas: [
@@ -581,7 +707,7 @@ export const INDUSTRY_SUBSECTIONS = {
       heading: "How OJAS applies its stack to pharmaceutical manufacturing.",
       description:
         "OJAS combines AI, Edge Intelligence, Industrial Automation, IoT and advanced analytics to support process monitoring, quality, traceability and production consistency.",
-      image: cardU(IMG.data),
+      image: [pharmaSubImg],
 
       inputs: [
         { label: "AI", icon: "Cpu" },
@@ -662,7 +788,7 @@ export const INDUSTRY_SUBSECTIONS = {
       headline: "Smarter process control for safer and more efficient production.",
       description:
         "OJAS helps chemical manufacturers monitor complex processes, optimize operating conditions and detect abnormalities before they impact production.",
-      image: heroU(IMG.industrial),
+      image: chemicalCardImg,
     },
 
     focusAreas: [
@@ -678,7 +804,7 @@ export const INDUSTRY_SUBSECTIONS = {
       heading: "How OJAS applies its stack to chemical manufacturing.",
       description:
         "OJAS combines AI, Edge Intelligence, Industrial Automation, IoT and advanced analytics to monitor processes, identify abnormalities and optimize operations.",
-      image: cardU(IMG.industrial),
+      image: chemicalSubImg,
 
       inputs: [
         { label: "AI", icon: "Cpu" },
@@ -759,7 +885,7 @@ export const INDUSTRY_SUBSECTIONS = {
       headline: "Turning complex operations into real-time intelligence.",
       description:
         "Connect assets, sensors and process systems to improve operational visibility, asset reliability, safety and energy efficiency across critical facilities.",
-      image: heroU(IMG.energy),
+      image: oilHeroImg ,
     },
 
     focusAreas: [
@@ -775,7 +901,7 @@ export const INDUSTRY_SUBSECTIONS = {
       heading: "How OJAS applies its stack to oil and gas operations.",
       description:
         "OJAS connects assets, sensors and process systems with AI, Edge Intelligence, Industrial IoT and analytics to improve operational visibility and reliability.",
-      image: cardU(IMG.energy),
+      image: oilHeroImg ,
 
       inputs: [
         { label: "Sensors", icon: "Radio" },
@@ -856,7 +982,7 @@ export const INDUSTRY_SUBSECTIONS = {
       headline: "Intelligent production for high-volume consumer products.",
       description:
         "AI and automation help CPG manufacturers improve production efficiency, quality consistency, packaging operations and supply-chain visibility.",
-      image: heroU(IMG.warehouse),
+      image: cpgCardImg ,
     },
 
     focusAreas: [
@@ -872,7 +998,7 @@ export const INDUSTRY_SUBSECTIONS = {
       heading: "How OJAS applies its stack to CPG manufacturing.",
       description:
         "OJAS combines AI, automation, computer vision and analytics to improve production efficiency, quality consistency and packaging operations.",
-      image: cardU(IMG.warehouse),
+      image: cpgSubImg ,
 
       inputs: [
         { label: "AI", icon: "Cpu" },
@@ -953,7 +1079,7 @@ export const INDUSTRY_SUBSECTIONS = {
       headline: "Optimizing every stage of continuous production.",
       description:
         "OJAS combines process data, sensors and AI analytics to improve machine performance, energy efficiency and production quality.",
-      image: heroU(IMG.industrial),
+      image: paperCardImg ,
     },
 
     focusAreas: [
@@ -969,7 +1095,7 @@ export const INDUSTRY_SUBSECTIONS = {
       heading: "How OJAS applies its stack to pulp and paper manufacturing.",
       description:
         "OJAS combines process data, sensors and AI analytics to improve machine performance, energy efficiency and production quality.",
-      image: cardU(IMG.industrial),
+      image: paperSubImg ,
 
       inputs: [
         { label: "Process Data", icon: "BarChart3" },
@@ -1048,7 +1174,7 @@ export const INDUSTRY_SUBSECTIONS = {
       headline: "Precision intelligence from fiber to finished fabric.",
       description:
         "AI-powered inspection and process analytics help textile manufacturers improve consistency, reduce defects and optimize resource-intensive processes.",
-      image: heroU(IMG.energy),
+      image: textileCardImg ,
     },
 
     focusAreas: [
@@ -1064,7 +1190,7 @@ export const INDUSTRY_SUBSECTIONS = {
       heading: "How OJAS applies its stack to textile manufacturing.",
       description:
         "OJAS combines AI-powered inspection, process analytics, automation and sensing to improve consistency, reduce defects and optimize resource-intensive processes.",
-      image: cardU(IMG.energy),
+      image: textileSubImg ,
 
       inputs: [
         { label: "AI", icon: "Cpu" },
@@ -1145,7 +1271,7 @@ export const INDUSTRY_SUBSECTIONS = {
       headline: "Intelligent control for high-volume polymer production.",
       description:
         "Real-time process intelligence helps manufacturers optimize production parameters, improve quality and identify equipment abnormalities.",
-      image: heroU(IMG.industrial),
+      image: plasticCardImg 
     },
 
     focusAreas: [
@@ -1161,7 +1287,7 @@ export const INDUSTRY_SUBSECTIONS = {
       heading: "How OJAS applies its stack to polymer production.",
       description:
         "OJAS combines real-time process intelligence, AI, Edge Intelligence, IoT and analytics to optimize production parameters and improve quality.",
-      image: cardU(IMG.industrial),
+      image: plasticSubImg ,
 
       inputs: [
         { label: "AI", icon: "Cpu" },
@@ -1242,7 +1368,7 @@ export const INDUSTRY_SUBSECTIONS = {
       headline: "Smarter intelligence for high-energy industrial operations.",
       description:
         "OJAS enables real-time monitoring and AI-driven optimization across demanding metal production environments.",
-      image: heroU(IMG.energy),
+      image: smeltHeroImg,
     },
 
     focusAreas: [
@@ -1258,7 +1384,7 @@ export const INDUSTRY_SUBSECTIONS = {
       heading: "How OJAS applies its stack to primary metals manufacturing.",
       description:
         "OJAS combines real-time monitoring, AI-driven optimization, Industrial IoT and advanced analytics for demanding metal production environments.",
-      image: cardU(IMG.energy),
+      image: smeltSubImg ,
 
       inputs: [
         { label: "Industrial IoT", icon: "Network" },
@@ -1339,7 +1465,7 @@ export const INDUSTRY_SUBSECTIONS = {
       headline: "AI-driven intelligence for energy-intensive production.",
       description:
         "Connect plant systems, equipment and process data to improve production efficiency, quality, energy utilization and equipment reliability.",
-      image: heroU(IMG.industrial),
+      image: cementHeroImg,
     },
 
     focusAreas: [
@@ -1355,7 +1481,7 @@ export const INDUSTRY_SUBSECTIONS = {
       heading: "How OJAS applies its stack to cement and building materials.",
       description:
         "OJAS connects plant systems, equipment and process data with AI, Edge Intelligence and analytics to improve production efficiency, quality and equipment reliability.",
-      image: cardU(IMG.industrial),
+      image: cementSubImg ,
 
       inputs: [
         { label: "Plant Systems", icon: "Network" },
@@ -1427,6 +1553,7 @@ export const INDUSTRY_SUBSECTIONS = {
 
   // 10 — ENERGY & UTILITIES
   "process-manufacturing/energy-utilities": {
+
     section: "Industries · Process Manufacturing",
 
     hero: {
@@ -1436,7 +1563,7 @@ export const INDUSTRY_SUBSECTIONS = {
       headline: "Building intelligent and resilient energy operations.",
       description:
         "OJAS helps energy organizations connect distributed assets, monitor infrastructure and use AI to improve reliability and operational efficiency.",
-      image: heroU(IMG.energy),
+      image:solarHeroImg  ,
     },
 
     focusAreas: [
@@ -1452,7 +1579,7 @@ export const INDUSTRY_SUBSECTIONS = {
       heading: "How OJAS applies its stack to energy and utilities.",
       description:
         "OJAS combines connected assets, Edge AI, IoT and analytics to monitor infrastructure and improve reliability and operational efficiency.",
-      image: cardU(IMG.energy),
+      image: solarSubImg  ,
 
       inputs: [
         { label: "Connected Assets", icon: "Network" },
@@ -1524,16 +1651,17 @@ export const INDUSTRY_SUBSECTIONS = {
 
   // 11 — AGRICULTURE INPUTS
   "process-manufacturing/agriculture-inputs": {
+
     section: "Industries · Process Manufacturing",
 
-    hero: {
+      hero: {
       index: "11",
       eyebrow: "Agriculture Inputs",
       title: "Agriculture Inputs",
       headline: "Intelligence for the production of essential agricultural inputs.",
       description:
         "AI, automation and analytics help manufacturers of fertilizers, crop nutrients and related products improve process consistency, asset reliability and operational efficiency.",
-      image: heroU(IMG.energy),
+      image: agriHeroImg ,
     },
 
     focusAreas: [
@@ -1549,7 +1677,7 @@ export const INDUSTRY_SUBSECTIONS = {
       heading: "How OJAS applies its stack to agriculture-input manufacturing.",
       description:
         "OJAS combines AI, automation and analytics to help manufacturers of fertilizers, crop nutrients and related products improve process consistency, asset reliability and operational efficiency.",
-      image: cardU(IMG.energy),
+      image: agriSubImg ,
 
       inputs: [
         { label: "AI", icon: "Cpu" },
@@ -1635,7 +1763,7 @@ export const INDUSTRY_SUBSECTIONS = {
       headline: "Making public services more responsive and intelligent.",
       description:
         "AI and digital technologies help governments streamline citizen services, improve operational visibility and make data-driven decisions.",
-      image: heroU(IMG.data),
+      image: governHeroImg ,
     },
 
     focusAreas: [
@@ -1651,7 +1779,7 @@ export const INDUSTRY_SUBSECTIONS = {
       heading: "How OJAS applies its stack to intelligent governance.",
       description:
         "OJAS combines AI, Edge Computing, IoT and real-time analytics to help governments improve citizen services, operational visibility and data-driven decision-making.",
-      image: cardU(IMG.data),
+      image: governSubImg ,
 
       inputs: [
         { label: "AI", icon: "Cpu" },
@@ -1733,7 +1861,7 @@ export const INDUSTRY_SUBSECTIONS = {
       headline: "Making energy infrastructure more intelligent and efficient.",
       description:
         "Monitor distributed energy assets and utilities in real time while using analytics to improve efficiency, reliability and resource utilization.",
-      image: heroU(IMG.energy),
+      image: smenergyCardImg ,
     },
 
     focusAreas: [
@@ -1749,7 +1877,7 @@ export const INDUSTRY_SUBSECTIONS = {
       heading: "How OJAS applies its stack to smart energy infrastructure.",
       description:
         "OJAS combines IoT, Edge Computing, AI and real-time analytics to monitor distributed energy assets and improve reliability, efficiency and resource utilization.",
-      image: cardU(IMG.energy),
+      image: smenergySubImg ,
 
       inputs: [
         { label: "IoT", icon: "Network" },
@@ -1831,7 +1959,7 @@ export const INDUSTRY_SUBSECTIONS = {
       headline: "Turning water infrastructure into an intelligent network.",
       description:
         "Monitor water distribution, consumption, quality and infrastructure conditions to improve efficiency and detect problems early.",
-      image: heroU(IMG.energy),
+      image: smwaterHeroImg ,
     },
 
     focusAreas: [
@@ -1847,7 +1975,7 @@ export const INDUSTRY_SUBSECTIONS = {
       heading: "How OJAS applies its stack to intelligent water networks.",
       description:
         "OJAS combines IoT, Edge Analytics, AI and connected sensors to monitor water infrastructure, consumption and quality while identifying anomalies early.",
-      image: cardU(IMG.energy),
+      image:smwaterSubImg  ,
 
       inputs: [
         { label: "IoT", icon: "Network" },
@@ -1929,7 +2057,7 @@ export const INDUSTRY_SUBSECTIONS = {
       headline: "Making waste collection smarter and more sustainable.",
       description:
         "AI and IoT can help optimize collection routes, monitor waste levels and improve resource utilization across urban environments.",
-      image: heroU(IMG.logistics),
+      image:smwasteCardImg ,
     },
 
     focusAreas: [
@@ -1945,7 +2073,7 @@ export const INDUSTRY_SUBSECTIONS = {
       heading: "How OJAS applies its stack to intelligent waste management.",
       description:
         "OJAS combines AI, IoT, connected sensors and analytics to monitor waste levels, optimize collection routes and improve resource utilization.",
-      image: cardU(IMG.logistics),
+      image: smwasteSubImg ,
 
       inputs: [
         { label: "IoT", icon: "Network" },
@@ -2027,7 +2155,7 @@ export const INDUSTRY_SUBSECTIONS = {
       headline: "Intelligent mobility for connected cities.",
       description:
         "Use AI, computer vision and real-time data to improve traffic flow, transportation efficiency, parking and urban mobility.",
-      image: heroU(IMG.logistics),
+      image: smtransCardImg ,
     },
 
     focusAreas: [
@@ -2043,7 +2171,7 @@ export const INDUSTRY_SUBSECTIONS = {
       heading: "How OJAS applies its stack to intelligent urban mobility.",
       description:
         "OJAS combines AI, computer vision, Edge Computing and real-time analytics to understand traffic, mobility patterns and transportation conditions.",
-      image: cardU(IMG.logistics),
+      image: smtransSubImg ,
 
       inputs: [
         { label: "Computer Vision", icon: "Eye" },
@@ -2125,7 +2253,7 @@ export const INDUSTRY_SUBSECTIONS = {
       headline: "Proactive intelligence for safer communities.",
       description:
         "AI-powered video analytics and edge intelligence enable real-time monitoring and faster identification of safety and security events.",
-      image: heroU(IMG.data),
+      image: surveillanceCardImg ,
     },
 
     focusAreas: [
@@ -2141,7 +2269,7 @@ export const INDUSTRY_SUBSECTIONS = {
       heading: "How OJAS applies its stack to intelligent public safety.",
       description:
         "OJAS combines Computer Vision, Edge AI, video analytics and real-time intelligence to monitor public environments and identify safety and security events.",
-      image: cardU(IMG.data),
+      image: surveillanceSubImg  ,
 
       inputs: [
         { label: "Computer Vision", icon: "Eye" },
@@ -2223,7 +2351,7 @@ export const INDUSTRY_SUBSECTIONS = {
       headline: "Connected intelligence for better healthcare delivery.",
       description:
         "Digital platforms, AI and connected infrastructure can improve access, resource utilization and operational visibility across healthcare facilities.",
-      image: heroU(IMG.data),
+      image:smenergyCardImg ,
     },
 
     focusAreas: [
@@ -2239,7 +2367,7 @@ export const INDUSTRY_SUBSECTIONS = {
       heading: "How OJAS applies its stack to connected healthcare environments.",
       description:
         "OJAS combines AI, connected infrastructure, IoT and analytics to improve healthcare operational visibility, resource utilization and connected service delivery.",
-      image: cardU(IMG.data),
+      image: smenergySubImg ,
 
       inputs: [
         { label: "AI", icon: "Cpu" },
@@ -2321,7 +2449,7 @@ export const INDUSTRY_SUBSECTIONS = {
       headline: "Creating intelligent learning and institutional environments.",
       description:
         "AI, connected infrastructure and analytics can help educational institutions improve safety, operations, resource utilization and learning experiences.",
-      image: heroU(IMG.data),
+      image: smeduCardImg ,
     },
 
     focusAreas: [
@@ -2337,7 +2465,7 @@ export const INDUSTRY_SUBSECTIONS = {
       heading: "How OJAS applies its stack to intelligent education environments.",
       description:
         "OJAS combines AI, connected infrastructure and analytics to improve educational safety, operations, resource utilization and learning environments.",
-      image: cardU(IMG.data),
+      image: smeduSubImg ,
 
       inputs: [
         { label: "AI", icon: "Cpu" },
@@ -2419,7 +2547,7 @@ export const INDUSTRY_SUBSECTIONS = {
       headline: "Making buildings intelligent from the inside out.",
       description:
         "Connect building systems, sensors and infrastructure to improve energy efficiency, safety, occupancy management and operational performance.",
-      image: heroU(IMG.industrial),
+      image: smbuildCardImg ,
     },
 
     focusAreas: [
@@ -2435,7 +2563,7 @@ export const INDUSTRY_SUBSECTIONS = {
       heading: "How OJAS applies its stack to intelligent buildings.",
       description:
         "OJAS connects building systems, sensors and infrastructure with IoT, Edge AI, automation and analytics to improve operational performance.",
-      image: cardU(IMG.industrial),
+      image: smbuildHeroImg ,
 
       inputs: [
         { label: "IoT", icon: "Network" },
@@ -2517,7 +2645,7 @@ export const INDUSTRY_SUBSECTIONS = {
       headline: "Creating intelligent experiences for visitors and consumers.",
       description:
         "AI-powered analytics, computer vision and connected infrastructure help retail and tourism environments understand activity, improve safety and enhance customer experiences.",
-      image: heroU(IMG.warehouse),
+      image: smretailCardImg ,
     },
 
     focusAreas: [
@@ -2533,7 +2661,7 @@ export const INDUSTRY_SUBSECTIONS = {
       heading: "How OJAS applies its stack to intelligent retail and tourism environments.",
       description:
         "OJAS combines AI, computer vision, IoT and connected infrastructure to understand activity, improve safety and enhance customer and visitor experiences.",
-      image: cardU(IMG.warehouse),
+      image: smretailSubImg ,
 
       inputs: [
         { label: "AI", icon: "Cpu" },
@@ -2614,7 +2742,7 @@ export const INDUSTRY_SUBSECTIONS = {
       headline: "Edge AI for intelligent machines and real-time applications.",
       description:
         "NVIDIA Jetson platforms enable high-performance AI inference at the edge for computer vision, robotics, autonomous systems and industrial applications.",
-      image: heroU(IMG.edge),
+      image: nvidiaCardImg ,
     },
 
     focusAreas: [
@@ -2629,7 +2757,7 @@ export const INDUSTRY_SUBSECTIONS = {
       heading: "High-performance intelligence at the edge.",
       description:
         "OJAS works with NVIDIA Jetson platforms to enable high-performance AI inference for computer vision, robotics, autonomous systems and industrial applications.",
-      image: cardU(IMG.edge),
+      image: nvidiaSubImg ,
 
       inputs: [
         { label: "AI Models", icon: "BrainCircuit" },
@@ -2707,7 +2835,7 @@ export const INDUSTRY_SUBSECTIONS = {
       headline: "Connect industrial assets to the data ecosystem.",
       description:
         "Kepware technologies enable reliable connectivity between industrial equipment, control systems and enterprise applications.",
-      image: heroU(IMG.industrial),
+      image: kepwareHeroImg  ,
     },
 
     focusAreas: [
@@ -2722,7 +2850,7 @@ export const INDUSTRY_SUBSECTIONS = {
       heading: "Connecting industrial systems and enterprise data.",
       description:
         "OJAS uses Kepware technologies to enable reliable connectivity between industrial equipment, control systems and enterprise applications.",
-      image: cardU(IMG.industrial),
+      image: kepwareSubImg ,
 
       inputs: [
         { label: "Industrial Equipment", icon: "Factory" },
@@ -2800,7 +2928,7 @@ export const INDUSTRY_SUBSECTIONS = {
       headline: "Turn industrial data into actionable intelligence.",
       description:
         "Litmus provides industrial edge and IoT capabilities for collecting, contextualizing and operationalizing data from machines and production environments.",
-      image: heroU(IMG.data),
+      image: litmusCardImg ,
     },
 
     focusAreas: [
@@ -2815,7 +2943,7 @@ export const INDUSTRY_SUBSECTIONS = {
       heading: "From industrial data to operational intelligence.",
       description:
         "OJAS works with Litmus capabilities to collect, contextualize and operationalize data from machines and production environments.",
-      image: cardU(IMG.data),
+      image: litmusSubImg ,
 
       inputs: [
         { label: "Machine Data", icon: "Factory" },
@@ -2893,7 +3021,7 @@ export const INDUSTRY_SUBSECTIONS = {
       headline: "Bring intelligence closer to the machine.",
       description:
         "Deploy analytics, AI applications and operational intelligence directly at the industrial edge for real-time decision-making.",
-      image: heroU(IMG.edge),
+      image: techindustryHeroImg ,
     },
 
     focusAreas: [
@@ -2908,7 +3036,7 @@ export const INDUSTRY_SUBSECTIONS = {
       heading: "Intelligence where decisions happen.",
       description:
         "OJAS enables analytics, AI applications and operational intelligence to run directly at the industrial edge for real-time decision-making.",
-      image: cardU(IMG.edge),
+      image: techindustryCardImg ,
 
       inputs: [
         { label: "Machine Data", icon: "Factory" },
@@ -2986,7 +3114,7 @@ export const INDUSTRY_SUBSECTIONS = {
       headline: "Connect assets. Contextualize data. Create intelligence.",
       description:
         "OJAS helps organizations build connected industrial ecosystems by integrating sensors, machines, systems and data platforms.",
-      image: heroU(IMG.data),
+      image: iotHeroImg ,
     },
 
     focusAreas: [
@@ -3001,7 +3129,7 @@ export const INDUSTRY_SUBSECTIONS = {
       heading: "Building connected industrial ecosystems.",
       description:
         "OJAS integrates sensors, machines, systems and data platforms to create connected industrial ecosystems.",
-      image: cardU(IMG.data),
+      image: iotSubImg ,
 
       inputs: [
         { label: "Sensors", icon: "Radio" },
@@ -3079,7 +3207,7 @@ export const INDUSTRY_SUBSECTIONS = {
       headline: "Connect automation with intelligent operations.",
       description:
         "Integrate automation systems with modern software platforms to create connected, visible and intelligent industrial operations.",
-      image: heroU(IMG.industrial),
+      image: autoCardImg ,
     },
 
     focusAreas: [
@@ -3095,7 +3223,7 @@ export const INDUSTRY_SUBSECTIONS = {
       heading: "Connecting automation with intelligent operations.",
       description:
         "OJAS integrates automation systems with modern software platforms to create connected, visible and intelligent industrial operations.",
-      image: cardU(IMG.industrial),
+      image: autoCardImg ,
 
       inputs: [
         { label: "MES", icon: "LayoutDashboard" },

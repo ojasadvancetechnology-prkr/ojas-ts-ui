@@ -1,3 +1,43 @@
+import aerospaceimg from "@/assets/Industries/discrete-manufacturing/ojas-aerospace-card.jpg";
+import automotiveimg from "@/assets/Industries/discrete-manufacturing/ojas-automotive-card.jpg";
+import cleanEnergyimg from "@/assets/Industries/discrete-manufacturing/ojas-cleanenergy-card.jpeg";
+import consumerAppliancesimg from "@/assets/Industries/discrete-manufacturing/ojas-consumerapplns-card.jpg";
+import fabricationimg from "@/assets/Industries/discrete-manufacturing/ojas-fabrication-card.jpeg";
+import industrialimg from "@/assets/Industries/discrete-manufacturing/ojas-industrial-card.jpg";
+import medicalimg from "@/assets/Industries/discrete-manufacturing/ojas-medical-card.jpg";
+import semiconductorimg from "@/assets/Industries/discrete-manufacturing/ojas-semiconducter-card.jpg";
+import shipbuildingimg from '@/assets/Industries/discrete-manufacturing/ojas-shipbuilding-card.jpg';
+
+import cpgCardImg from "@/assets/Industries/process-manufacturing/ojas-cpg-card.jpg";
+import chemicalCardImg from "@/assets/Industries/process-manufacturing/ojas-chemical-card.jpg";
+import oilCardImg from "@/assets/Industries/process-manufacturing/ojas-oil-card.jpg";
+import paperCardImg from "@/assets/Industries/process-manufacturing/ojas-paper-card.jpg";
+import pharmaCardImg from "@/assets/Industries/process-manufacturing/ojas-pharma-card.jpg";
+import plasticCardImg from "@/assets/Industries/process-manufacturing/ojas-plastic-card.jpg";
+import smeltCardImg from "@/assets/Industries/process-manufacturing/ojas-smelt-card.jpg";
+import solarCardImg from "@/assets/Industries/process-manufacturing/ojas-solar-card.jpg";
+import textileCardImg from "@/assets/Industries/process-manufacturing/ojas-texttile-card.jpg";
+import cementCardImg from "@/assets/Industries/process-manufacturing/ojas-cement-card.jpg";
+import agriCardImg from "@/assets/Industries/process-manufacturing/ojas-agri-card.jpg";
+
+import governCardImg from "@/assets/Industries/smart-cities/ojas-govern-card.jpg";
+import smbuildCardImg from "@/assets/Industries/smart-cities/ojas-smbuild-card.jpg";
+import smeduCardImg from "@/assets/Industries/smart-cities/ojas-smedu-card.jpg";
+import smenergyCardImg from "@/assets/Industries/smart-cities/ojas-smenergy-card.jpg";
+import smretailCardImg from "@/assets/Industries/smart-cities/ojas-smretail-card.jpg";
+import smtransCardImg from "@/assets/Industries/smart-cities/ojas-smtrans-card.jpg";
+import smwasteCardImg from "@/assets/Industries/smart-cities/ojas-smwaste-card.jpg";
+import surveillanceCardImg from "@/assets/Industries/smart-cities/ojas-surveillance-card.jpg";
+import smwaterHeroImg from "@/assets/Industries/smart-cities/ojas-smwater-hero.jpg";
+
+
+import autoCardImg from "@/assets/Industries/tech-lisc/ojas-auto-card.jpg";
+import iotCardImg from "@/assets/Industries/tech-lisc/ojas-iot-card.jpg";
+import kepwareCardImg from "@/assets/Industries/tech-lisc/ojas-kepware-card.jpg";
+import litmusCardImg from "@/assets/Industries/tech-lisc/ojas-litmus-card.jpg";
+import mvidiaCardImg from "@/assets/Industries/tech-lisc/ojas-nvidia-card.jpg";
+import techindustryCardImg from "@/assets/Industries/tech-lisc/ojas-techindustry-card.jpg";
+
 // Data-driven navigation taxonomy for OJAS.
 // Groups are UI-only inside the mega-dropdown accordion.
 // Leaves live at `/industries/{group}/{slug}` and `/technologies/{group}/{slug}`
@@ -6,16 +46,47 @@
 // Curated pool of verified Unsplash images, keyed by theme.
 const U = (id) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=1400&q=80`;
 const IMG = {
-  automotive:  U("1567789884554-0b844b597180"),
-  warehouse:   U("1581092160562-40aa08e78837"),
-  logistics:   U("1553413077-190dd305871c"),
-  industrial:  U("1581092160607-ee22621dd758"),
-  energy:      U("1509391366360-2e959784a276"),
+  automotive: automotiveimg,
+  aerospace:  aerospaceimg,
+  industry:   industrialimg,
+  semiconductor:    semiconductorimg,
+  applnces:  consumerAppliancesimg,
+  medical:        medicalimg,
+  fabricimg:   fabricationimg,
+  shipbuilding:  shipbuildingimg,
+  energy:      cleanEnergyimg,
+
+  cpg:          cpgCardImg,
+  oil:          oilCardImg,
+  paper:        paperCardImg,
+  pharma:       pharmaCardImg,
+  plastic:      plasticCardImg,
+  smelt:        smeltCardImg,
+  solar:        solarCardImg,
+  textile:      textileCardImg,
+  cement:       cementCardImg,
+  agri:         agriCardImg,
+  chemical:     chemicalCardImg,
+
+  govern:      governCardImg, 
+  smbuild:      smbuildCardImg,
+  smedu:        smeduCardImg,
+  smenergy:     smenergyCardImg,
+  smretail:     smretailCardImg,
+  smtrans:      smtransCardImg,
+  smwaste:      smwasteCardImg,
+  surveillance: surveillanceCardImg,
+  smwater:      smwaterHeroImg,
+
+  auto:         autoCardImg,
+  iot:          iotCardImg,
+  kepware:      kepwareCardImg,
+  litmus:       litmusCardImg,
+  mvidia:       mvidiaCardImg,
+  techindustry: techindustryCardImg,
+
   humanoid:    U("1535378917042-10a22c95931a"),
   humanoidF:   U("1620712943543-bcc4688e7485"),
-  data:        U("1551288049-bebda4e38f71"),
-  chip:        U("1591405351990-4726e331f141"),
-  circuit:     U("1518770660439-4636190af475"),
 };
 
 // Short helper to keep the data table readable.
@@ -27,66 +98,70 @@ export const INDUSTRIES_NAV = {
   groups: [
     {
       label: "Discrete Manufacturing",
-      slug: "Intelligence for Precision, Production and Performance",
+      slug: "discrete-manufacturing",
+      comment: "Technology Platforms. Engineering Expertise. One Intelligent Ecosystem.",
       tagline: "Discrete manufacturing transforms raw materials, components and assemblies into finished products through distinct, repeatable production processes.OJAS combines AI, Embodied AI, On-device AI, Industrial Automation, Robotics and advanced analytics to improve production efficiency, product quality, equipment reliability and manufacturing intelligence.From electronics and semiconductors to automotive, aerospace, medical devices and heavy machinery, we help manufacturers build connected, intelligent and future-ready factories.",
       items: [
         it("Automotive", "automotive", "Connected Vehicles", "AI systems for connected vehicles, EV manufacturing and autonomous mobility programs.", "automotive"),
-        it("Aerospace & Defense", "aerospace-defense", "Precision Systems", "Safety-critical AI, avionics and autonomy for aerospace and defense platforms.", "circuit"),
-        it("Industrial Equipment / Heavy Machinery", "industrial-equipment", "Heavy Machinery", "Predictive intelligence for turbines, cranes, presses and heavy equipment fleets.", "warehouse"),
-        it("Electronics & Semiconductors", "electronics-semiconductors", "Precision Electronics", "AI-powered inspection and yield analytics across electronics manufacturing lines.", "chip"),
-        it("Consumer Durables / Appliances", "consumer-durables", "Appliance Lines", "High-volume assembly, quality and defect intelligence for consumer durables.", "industrial"),
-        it("Medical Devices", "medical-devices", "Regulated Manufacturing", "Vision, traceability and validation systems for regulated medical device production.", "data"),
-        it("Fabricated Metal / Components", "fabricated-metal", "Metal Forming", "Adaptive control and quality AI for stamping, welding and precision metalwork.", "logistics"),
-        it("Shipbuilding & Rail", "shipbuilding-rail", "Large-Scale Assembly", "Autonomy, safety and inspection for shipyards and rail manufacturing sites.", "industrial"),
+        it("Aerospace & Defense", "aerospace-defense", "Precision Systems", "Safety-critical AI, avionics and autonomy for aerospace and defense platforms.", "aerospace"),
+        it("Industrial Equipment / Heavy Machinery", "industrial-equipment", "Heavy Machinery", "Predictive intelligence for turbines, cranes, presses and heavy equipment fleets.", "industry"),
+        it("Electronics & Semiconductors", "electronics-semiconductors", "Precision Electronics", "AI-powered inspection and yield analytics across electronics manufacturing lines.", "semiconductor"),
+        it("Consumer Durables / Appliances", "consumer-durables", "Appliance Lines", "High-volume assembly, quality and defect intelligence for consumer durables.", "applnces"),
+        it("Medical Devices", "medical-devices", "Regulated Manufacturing", "Vision, traceability and validation systems for regulated medical device production.", "medical"),
+        it("Fabricated Metal / Components", "fabricated-metal", "Metal Forming", "Adaptive control and quality AI for stamping, welding and precision metalwork.", "fabricimg"),
+        it("Shipbuilding & Rail", "shipbuilding-rail", "Large-Scale Assembly", "Autonomy, safety and inspection for shipyards and rail manufacturing sites.", "shipbuilding"),
         it("Clean Energy Hardware", "clean-energy-hardware", "Renewables Manufacturing", "Manufacturing intelligence for solar, wind, battery and clean-tech hardware.", "energy"),
       ],
     },
     {
       label: "Process Manufacturing",
-      slug: "Intelligence for Continuous and Complex Operations",
+      slug: "process-manufacturing",
+      comment: "Intelligence for Continuous and Complex Operations",
       tagline: "Process manufacturing transforms raw materials into products through continuous, batch, or highly controlled production processes where quality, safety, energy efficiency and operational reliability are critical.OJAS combines AI, Edge Intelligence, Industrial Automation, IoT and advanced analytics to optimize processes, improve asset performance, enhance quality and reduce operational inefficiencies.From chemicals and pharmaceuticals to energy, metals and consumer products, we help process industries build connected, intelligent and resilient operations.",
       items: [
-        it("Pharmaceuticals & Nutraceuticals", "pharmaceuticals-nutraceuticals", "Regulated Batch", "Vision, traceability and process AI for pharma and nutraceutical production.", "data"),
-        it("Chemicals", "chemicals", "Process Chemistry", "Real-time analytics and control intelligence for chemical process operations.", "industrial"),
-        it("Oil & Gas / Refining", "oil-gas-refining", "Downstream Ops", "Predictive maintenance, safety and asset intelligence for refineries and gas plants.", "warehouse"),
-        it("Consumer Packaged Goods", "consumer-packaged-goods", "High-Speed Lines", "Line efficiency, quality and packaging analytics for CPG manufacturers.", "automotive"),
-        it("Pulp & Paper", "pulp-paper", "Continuous Process", "Yield, quality and reliability intelligence for continuous pulp and paper mills.", "industrial"),
-        it("Textiles – Fiber & Dyeing", "textiles-fiber-dyeing", "Fiber & Color", "AI for fiber quality, dye consistency and finishing across textile operations.", "warehouse"),
-        it("Plastics & Polymers", "plastics-polymers", "Extrusion & Molding", "Precision control and defect detection for extrusion, molding and polymer lines.", "industrial"),
-        it("Metals – Primary", "metals-primary", "Primary Metals", "Real-time analytics for smelters, rolling mills and primary metals plants.", "logistics"),
-        it("Cement & Building Materials", "cement-building-materials", "Building Materials", "Kiln, mill and quality intelligence for cement and building materials producers.", "industrial"),
-        it("Energy & Utilities", "energy-utilities", "Grid & Assets", "Substations, solar arrays and battery assets on one telemetry plane.", "energy"),
-        it("Agriculture Inputs", "agriculture-inputs", "AgriTech", "Precision AI for fertilizer, seed and agri-input production and quality.", "humanoidF"),
+        it("Pharmaceuticals & Nutraceuticals", "pharmaceuticals-nutraceuticals", "Regulated Batch", "Vision, traceability and process AI for pharma and nutraceutical production.", "pharma"),
+        it("Chemicals", "chemicals", "Process Chemistry", "Real-time analytics and control intelligence for chemical process operations.", "chemical"),
+        it("Oil & Gas / Refining", "oil-gas-refining", "Downstream Ops", "Predictive maintenance, safety and asset intelligence for refineries and gas plants.", "oil"),
+        it("Consumer Packaged Goods", "consumer-packaged-goods", "High-Speed Lines", "Line efficiency, quality and packaging analytics for CPG manufacturers.", "cpg"),
+        it("Pulp & Paper", "pulp-paper", "Continuous Process", "Yield, quality and reliability intelligence for continuous pulp and paper mills.", "paper"),
+        it("Textiles – Fiber & Dyeing", "textiles-fiber-dyeing", "Fiber & Color", "AI for fiber quality, dye consistency and finishing across textile operations.", "textile"),
+        it("Plastics & Polymers", "plastics-polymers", "Extrusion & Molding", "Precision control and defect detection for extrusion, molding and polymer lines.", "plastic"),
+        it("Metals – Primary", "metals-primary", "Primary Metals", "Real-time analytics for smelters, rolling mills and primary metals plants.", "smelt"),
+        it("Cement & Building Materials", "cement-building-materials", "Building Materials", "Kiln, mill and quality intelligence for cement and building materials producers.", "cement"),
+        it("Energy & Utilities", "energy-utilities", "Grid & Assets", "Substations, solar arrays and battery assets on one telemetry plane.", "solar"),
+        it("Agriculture Inputs", "agriculture-inputs", "AgriTech", "Precision AI for fertilizer, seed and agri-input production and quality.", "agri"),
       ],
     },
     {
       label: "Smart Cities",
-      slug: "Engineering Intelligent, Connected and Resilient Cities",
+      slug: "smart-cities",
+      comment: "Engineering Intelligent, Connected and Resilient Cities",
       tagline: "Cities are becoming increasingly connected, data-driven and dependent on intelligent infrastructure. OJAS brings together AI, Edge Computing, Computer Vision, IoT, Robotics and real-time analytics to help cities improve services, safety, sustainability and quality of life. From intelligent infrastructure and utilities to mobility, healthcare, education and public safety, OJAS enables cities to turn real-time data into actionable intelligence.",
       items: [
-        it("Smart Governance & Citizen Services", "smart-governance-citizen-services", "Governance", "AI-powered citizen services, workflows and civic operations for cities.", "data"),
-        it("Smart Energy & Utilities", "smart-energy-utilities", "Energy Grids", "Real-time grid, utility and consumption intelligence for city networks.", "energy"),
-        it("Smart Water Management", "smart-water-management", "Water Systems", "Leak detection, quality analytics and asset intelligence for water networks.", "energy"),
-        it("Smart Waste Management", "smart-waste-management", "Waste Ops", "Route, bin and processing analytics for smarter urban waste management.", "logistics"),
+        it("Smart Governance & Citizen Services", "smart-governance-citizen-services", "Governance", "AI-powered citizen services, workflows and civic operations for cities.", "govern"),
+        it("Smart Energy & Utilities", "smart-energy-utilities", "Energy Grids", "Real-time grid, utility and consumption intelligence for city networks.", "smenergy"),
+        it("Smart Water Management", "smart-water-management", "Water Systems", "Leak detection, quality analytics and asset intelligence for water networks.", "smbuild"),
+        it("Smart Waste Management", "smart-waste-management", "Waste Ops", "Route, bin and processing analytics for smarter urban waste management.", "smwaste"),
         it("Smart Mobility & Transport", "smart-mobility-transport", "Urban Mobility", "Traffic, transit and autonomous mobility intelligence for connected cities.", "automotive"),
-        it("Smart Public Safety", "smart-public-safety", "Public Safety", "Vision and analytics for surveillance, emergency response and public safety.", "humanoid"),
-        it("Smart Healthcare", "smart-healthcare", "Health Systems", "Connected healthcare, telemetry and clinical operations intelligence.", "data"),
-        it("Smart Education", "smart-education", "EdTech", "AI, analytics and connected infrastructure for modern educational campuses.", "data"),
-        it("Smart Infrastructure & Buildings", "smart-infrastructure-buildings", "Built Environment", "Building automation, energy and occupancy intelligence for smart infrastructure.", "industrial"),
-        it("Retail & Tourism", "retail-tourism", "Retail & Hospitality", "Vision and analytics for smart retail, hospitality and tourism experiences.", "logistics"),
+        it("Smart Public Safety", "smart-public-safety", "Public Safety", "Vision and analytics for surveillance, emergency response and public safety.", "surveillance"),
+        it("Smart Healthcare", "smart-healthcare", "Health Systems", "Connected healthcare, telemetry and clinical operations intelligence.", "medical"),
+        it("Smart Education", "smart-education", "EdTech", "AI, analytics and connected infrastructure for modern educational campuses.", "smedu"),
+        it("Smart Infrastructure & Buildings", "smart-infrastructure-buildings", "Built Environment", "Building automation, energy and occupancy intelligence for smart infrastructure.", "smbuild"),
+        it("Retail & Tourism", "retail-tourism", "Retail & Hospitality", "Vision and analytics for smart retail, hospitality and tourism experiences.", "smretail"),
       ],
     },
     {
       label: "Technology & License Solutions",
-      slug: "Technology Platforms. Engineering Expertise. One Intelligent Ecosystem.",
+      slug: "technology-license-solutions",
+      comment: "Technology Platforms. Engineering Expertise. One Intelligent Ecosystem.",
       tagline: "OJAS brings together leading technology platforms with deep engineering expertise to help organizations accelerate the adoption of AI, Edge Computing, Industrial IoT and Automation. From edge AI hardware and industrial connectivity to IoT and automation platforms, OJAS helps customers select, integrate, deploy and operationalize the right technologies for their business.",
       items: [
-        it("NVIDIA Jetson", "nvidia-jetson", "Edge AI Hardware", "Deployment-grade solutions built on the NVIDIA Jetson edge AI platform.", "chip"),
-        it("Kepware", "kepware", "Industrial Connectivity", "OPC-UA connectivity solutions powered by PTC Kepware for industrial data.", "data"),
-        it("Litmus", "litmus", "Industrial DataOps", "Real-time industrial data platform integrations with Litmus Edge.", "circuit"),
-        it("Industrial Edge Platforms", "industrial-edge-platforms", "Edge Platforms", "Certified deployments on Siemens, Advantech and other edge platforms.", "chip"),
-        it("IoT Platforms", "iot-platforms", "IoT Stack", "Integrations with leading IoT platforms for scalable telemetry and control.", "circuit"),
-        it("Automation Software", "automation-software", "SCADA & MES", "Partnerships with automation software vendors across SCADA and MES.", "data"),
+        it("NVIDIA Jetson", "nvidia-jetson", "Edge AI Hardware", "Deployment-grade solutions built on the NVIDIA Jetson edge AI platform.", "mvidia"),
+        it("Kepware", "kepware", "Industrial Connectivity", "OPC-UA connectivity solutions powered by PTC Kepware for industrial data.", "kepware"),
+        it("Litmus", "litmus", "Industrial DataOps", "Real-time industrial data platform integrations with Litmus Edge.", "litmus"),
+        it("Industrial Edge Platforms", "industrial-edge-platforms", "Edge Platforms", "Certified deployments on Siemens, Advantech and other edge platforms.", "semiconductor"),
+        it("IoT Platforms", "iot-platforms", "IoT Stack", "Integrations with leading IoT platforms for scalable telemetry and control.", "iot"),
+        it("Automation Software", "automation-software", "SCADA & MES", "Partnerships with automation software vendors across SCADA and MES.", "techindustry"),
       ],
     },
   ],
@@ -103,7 +178,7 @@ export const TECHNOLOGIES_NAV = {
       items: [
         it("Embodied AI (Physical AI)", "embodied-ai", "Physical AI", "Foundational models that perceive, reason and act in physical environments.", "humanoid"),
         it("Robotics AI", "robotics-ai", "Robotics Stack", "AI for motion planning, manipulation and multi-robot coordination.", "humanoidF"),
-        it("Autonomous Systems", "autonomous-systems", "Autonomy", "End-to-end autonomy stacks for mobile, aerial and industrial machines.", "logistics"),
+        it("Autonomous Systems", "autonomous-systems", "Autonomy", "End-to-end autonomy stacks for mobile, aerial and industrial machines.", "fabricimg"),
         it("Intelligent Machines", "intelligent-machines", "Machine Intelligence", "AI that turns industrial machines into self-optimising, aware systems.", "industrial"),
         it("Collaborative Robotics", "collaborative-robotics", "Cobots", "Safe, adaptive cobots for shared human-robot workspaces.", "humanoid"),
       ],
@@ -113,11 +188,11 @@ export const TECHNOLOGIES_NAV = {
       slug: "on-device-ai-edge-ai",
       tagline: "Bringing intelligence closer to sensors, machines and people.",
       items: [
-        it("Edge Computing", "edge-computing", "Edge Infrastructure", "Deterministic compute at the edge for latency-sensitive workloads.", "chip"),
-        it("Edge Intelligence", "edge-intelligence", "Edge AI", "AI models trained and deployed directly on edge devices.", "circuit"),
-        it("Real-Time AI", "real-time-ai", "Real-Time Systems", "Sub-second AI pipelines for real-world control and inspection.", "data"),
-        it("Computer Vision", "computer-vision", "Vision AI", "Production-grade vision systems for detection, inspection and analytics.", "data"),
-        it("Edge Analytics", "edge-analytics", "Edge Analytics", "Analytics that run where the data is created — fast, private, resilient.", "chip"),
+        it("Edge Computing", "edge-computing", "Edge Infrastructure", "Deterministic compute at the edge for latency-sensitive workloads.", "semiconductor"),
+        it("Edge Intelligence", "edge-intelligence", "Edge AI", "AI models trained and deployed directly on edge devices.", "aerospace"),
+        it("Real-Time AI", "real-time-ai", "Real-Time Systems", "Sub-second AI pipelines for real-world control and inspection.", "medical"),
+        it("Computer Vision", "computer-vision", "Vision AI", "Production-grade vision systems for detection, inspection and analytics.", "medical"),
+        it("Edge Analytics", "edge-analytics", "Edge Analytics", "Analytics that run where the data is created — fast, private, resilient.", "semiconductor"),
       ],
     },
     {
@@ -126,12 +201,12 @@ export const TECHNOLOGIES_NAV = {
       tagline: "The proven backbone of modern factories — modernised with AI on top.",
       items: [
         it("MES", "mes", "Manufacturing Execution", "MES solutions that connect the shopfloor to enterprise operations.", "industrial"),
-        it("SCADA", "scada", "Supervisory Control", "Modern SCADA for real-time visibility and control across sites.", "data"),
-        it("PLC", "plc", "Control Logic", "PLC engineering and integration for reliable industrial control.", "circuit"),
-        it("Sensors & Instrumentation", "sensors-instrumentation", "Sensing Layer", "Industrial sensors, transducers and instrumentation for reliable data.", "chip"),
-        it("DCS", "dcs", "Distributed Control", "DCS engineering for process industries with continuous control needs.", "industrial"),
-        it("HMI", "hmi", "Operator Interfaces", "Modern HMIs that make complex plants operable and intuitive.", "data"),
-        it("Industrial Networking", "industrial-networking", "OT Networks", "Deterministic, secure industrial networking for the OT layer.", "circuit"),
+        it("SCADA", "scada", "Supervisory Control", "Modern SCADA for real-time visibility and control across sites.", "medical"),
+        it("PLC", "plc", "Control Logic", "PLC engineering and integration for reliable industrial control.", "aerospace"),
+        it("Sensors & Instrumentation", "sensors-instrumentation", "Sensing Layer", "Industrial sensors, transducers and instrumentation for reliable data.", "semiconductor"),
+        it("DCS", "dcs", "Distributed Control", "DCS engineering for process industries with continuous control needs.", "applnces"),
+        it("HMI", "hmi", "Operator Interfaces", "Modern HMIs that make complex plants operable and intuitive.", "medical"),
+        it("Industrial Networking", "industrial-networking", "OT Networks", "Deterministic, secure industrial networking for the OT layer.", "aerospace"),
         it("Robotics & Motion Control", "robotics-motion-control", "Motion Systems", "Robotics and motion control integrations across industrial cells.", "humanoidF"),
       ],
     },
@@ -140,13 +215,13 @@ export const TECHNOLOGIES_NAV = {
       slug: "ai-powered-shopfloor",
       tagline: "Every layer of shopfloor intelligence — vision, data, prediction and generative AI.",
       items: [
-        it("Vision Analytics", "vision-analytics", "Live Vision", "Real-time vision analytics for defect, safety and process detection.", "data"),
-        it("Data Analytics", "data-analytics", "Operational Data", "Turning shopfloor data streams into decisions teams can act on.", "data"),
-        it("Text Analytics", "text-analytics", "Text Intelligence", "AI over reports, logs and operator notes to surface hidden insight.", "industrial"),
-        it("Predictive Analytics", "predictive-analytics", "Prediction", "Predict failures, demand and shifts before they hit the plant.", "data"),
-        it("Anomaly Detection", "anomaly-detection", "Anomalies", "Continuous anomaly detection across sensors, images and processes.", "circuit"),
-        it("Digital Twins", "digital-twins", "Twin Simulation", "High-fidelity digital twins for planning, training and optimisation.", "circuit"),
-        it("Generative AI", "generative-ai", "Generative Systems", "Generative AI for industrial workflows, engineering and operations.", "chip"),
+        it("Vision Analytics", "vision-analytics", "Live Vision", "Real-time vision analytics for defect, safety and process detection.", "medical"),
+        it("Data Analytics", "data-analytics", "Operational Data", "Turning shopfloor data streams into decisions teams can act on.", "medical"),
+        it("Text Analytics", "text-analytics", "Text Intelligence", "AI over reports, logs and operator notes to surface hidden insight.", "applnces"),
+        it("Predictive Analytics", "predictive-analytics", "Prediction", "Predict failures, demand and shifts before they hit the plant.", "medical"),
+        it("Anomaly Detection", "anomaly-detection", "Anomalies", "Continuous anomaly detection across sensors, images and processes.", "aerospace"),
+        it("Digital Twins", "digital-twins", "Twin Simulation", "High-fidelity digital twins for planning, training and optimisation.", "aerospace"),
+        it("Generative AI", "generative-ai", "Generative Systems", "Generative AI for industrial workflows, engineering and operations.", "semiconductor"),
       ],
     },
     {
@@ -154,12 +229,12 @@ export const TECHNOLOGIES_NAV = {
       slug: "semiconductor-engineering",
       tagline: "AI-native engineering across the semiconductor design and manufacturing lifecycle.",
       items: [
-        it("Semiconductor Design", "semiconductor-design", "IC Design", "AI-assisted design and verification for advanced semiconductor products.", "chip"),
-        it("Test Engineering", "test-engineering", "Silicon Test", "Automated test engineering for silicon validation and characterization.", "circuit"),
-        it("Device Characterization", "device-characterization", "Characterization", "Precise characterization of devices under real-world operating conditions.", "chip"),
-        it("Validation & Verification", "validation-verification", "V&V", "AI accelerated validation and verification for complex silicon designs.", "circuit"),
-        it("Yield Analytics", "yield-analytics", "Yield & Reliability", "Yield analytics and reliability intelligence across fabs and lines.", "data"),
-        it("AI for Semiconductor Engineering", "ai-semiconductor-engineering", "AI-Native EDA", "AI-native tooling for the next generation of semiconductor engineering.", "chip"),
+        it("Semiconductor Design", "semiconductor-design", "IC Design", "AI-assisted design and verification for advanced semiconductor products.", "semiconductor"),
+        it("Test Engineering", "test-engineering", "Silicon Test", "Automated test engineering for silicon validation and characterization.", "aerospace"),
+        it("Device Characterization", "device-characterization", "Characterization", "Precise characterization of devices under real-world operating conditions.", "semiconductor"),
+        it("Validation & Verification", "validation-verification", "V&V", "AI accelerated validation and verification for complex silicon designs.", "aerospace"),
+        it("Yield Analytics", "yield-analytics", "Yield & Reliability", "Yield analytics and reliability intelligence across fabs and lines.", "medical"),
+        it("AI for Semiconductor Engineering", "ai-semiconductor-engineering", "AI-Native EDA", "AI-native tooling for the next generation of semiconductor engineering.", "semiconductor"),
       ],
     },
   ],
