@@ -1,17 +1,11 @@
-import { useState } from "react";
 import { Link } from "react-router-dom";
 import {
-  ArrowRight,
   Mail,
   Phone,
   MessageCircle,
   MapPin,
-  CheckCircle2,
 } from "lucide-react";
-import { TalkToOjasButton } from "@/components/ContactDialog";
-import InterestSelect from "@/components/InterestSelect";
-import { contactFieldLimits, validateContactForm } from "@/lib/contactValidation";
-import PhoneInput from "@/components/PhoneInput";
+import { EnquiryForm } from "@/components/ContactDialog";
 
 const LinkedinIcon = (props) => (
   <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true" {...props}>
@@ -77,69 +71,7 @@ const socialLinks = [
   { icon: InstagramIcon, label: "Instagram", href: "https://instagram.com", testid: "contact-instagram" },
 ];
 
-const interestOptions = [
-  "Discrete Manufacturing",
-  "Process Manufacturing",
-  "Smart Cities",
-  "Technology & License Solutions",
-  "Embodied (Physical AI) & Robotics",
-  "On-device AI (Edge AI)",
-  "Industrial Automation",
-  "AI-Powered Shopfloor",
-  "Semiconductor Engineering",
-];
-
-const initialForm = {
-  name: "",
-  company: "",
-  email: "",
-  phone: "",
-  subject: "",
-  message: "",
-};
-
 export default function Contact() {
-  const [form, setForm] = useState(initialForm);
-  const [submitted, setSubmitted] = useState(false);
-  const [error, setError] = useState("");
-  const [fieldErrors, setFieldErrors] = useState({});
-  const [isSubmitting, setIsSubmitting] = useState(false);
-
-  const handleChange = (field) => (event) => {
-    setForm((prev) => ({ ...prev, [field]: event.target.value }));
-    setFieldErrors((current) => ({ ...current, [field]: "" }));
-  };
-
-  const handleValueChange = (field, value) => {
-    setForm((prev) => ({ ...prev, [field]: value }));
-    setFieldErrors((current) => ({ ...current, [field]: "" }));
-  };
-
-  const handleSubmit = async (event) => {
-    event.preventDefault();
-    setError("");
-    const { errors, payload } = validateContactForm(form);
-    setFieldErrors(errors);
-    if (Object.keys(errors).length) {
-      // Show the first validation message in the top banner so users know why submit failed
-      const first = Object.values(errors).find(Boolean);
-      if (first) setError(first);
-      return;
-    }
-    setIsSubmitting(true);
-    try {
-      const response = await fetch(`${import.meta.env.VITE_API_BASE_URL || "http://localhost:8000"}/api/contact`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
-      if (!response.ok) throw new Error("Unable to send enquiry");
-      setSubmitted(true);
-      setForm(initialForm);
-      setTimeout(() => setSubmitted(false), 5000);
-    } catch {
-      setError("We couldn't send your enquiry right now. Please email contact@ojas-ts.com.");
-    } finally {
-      setIsSubmitting(false);
-    }
-  };
-
   return (
     <div className="contact-page" data-testid="contact-page">
       {/* INTRO */}
@@ -218,116 +150,7 @@ export default function Contact() {
         </aside>
 
         {/* Right — form */}
-        <form
-          className="contact-form"
-          onSubmit={handleSubmit}
-          data-testid="contact-form"
-          noValidate
-        >
-          <div className="contact-form-header">
-            <div className="eyebrow">Enquiry form</div>
-            <h3>Tell us about your challenge.</h3>
-            <p className="contact-required-note"><span aria-hidden="true">*</span> Required fields</p>
-          </div>
-
-          {error && <div className="contact-alert contact-error" role="alert">{error}</div>}
-          {submitted && <div className="contact-alert contact-success" data-testid="contact-success" role="status"><CheckCircle2 size={16} /><span>Thanks — your enquiry is queued. We&rsquo;ll be in touch shortly.</span></div>}
-
-          <div className="contact-form-grid">
-            <label className={`contact-field${fieldErrors.name ? " contact-field-invalid" : ""}`}>
-              <span>Name <b aria-hidden="true">*</b></span>
-              <input
-                type="text"
-                required
-                value={form.name}
-                onChange={handleChange("name")}
-                placeholder="Your full name"
-                data-testid="contact-input-name"
-                maxLength={contactFieldLimits.name}
-                aria-invalid={Boolean(fieldErrors.name)}
-              />
-              {fieldErrors.name && <span className="contact-field-error">{fieldErrors.name}</span>}
-            </label>
-            <label className={`contact-field${fieldErrors.company ? " contact-field-invalid" : ""}`}>
-              <span>Company</span>
-              <input
-                type="text"
-                value={form.company}
-                onChange={handleChange("company")}
-                placeholder="Company or organisation"
-                data-testid="contact-input-company"
-                maxLength={contactFieldLimits.company}
-                aria-invalid={Boolean(fieldErrors.company)}
-              />
-              {fieldErrors.company && <span className="contact-field-error">{fieldErrors.company}</span>}
-            </label>
-            <label className={`contact-field${fieldErrors.email ? " contact-field-invalid" : ""}`}>
-              <span>Email <b aria-hidden="true">*</b></span>
-              <input
-                type="email"
-                required
-                value={form.email}
-                onChange={handleChange("email")}
-                placeholder="you@company.com"
-                data-testid="contact-input-email"
-                maxLength={contactFieldLimits.email}
-                aria-invalid={Boolean(fieldErrors.email)}
-              />
-              {fieldErrors.email && <span className="contact-field-error">{fieldErrors.email}</span>}
-            </label>
-            <label className={`contact-field${fieldErrors.phone ? " contact-field-invalid" : ""}`}>
-              <span>Phone</span>
-
-              <PhoneInput
-                value={form.phone}
-                onChange={(value) => handleValueChange("phone", value)}
-                error={fieldErrors.phone}
-              />
-            </label>
-            <label className={`contact-field contact-field-full${fieldErrors.subject ? " contact-field-invalid" : ""}`}>
-              <span>Subject / Interest <b aria-hidden="true">*</b></span>
-              <InterestSelect
-                id="contact-input-subject"
-                value={form.subject}
-                onValueChange={(value) => handleValueChange("subject", value)}
-                options={interestOptions}
-                testId="contact-input-subject"
-                invalid={Boolean(fieldErrors.subject)}
-              />
-              {fieldErrors.subject && <span className="contact-field-error">{fieldErrors.subject}</span>}
-            </label>
-            <label className={`contact-field contact-field-full${fieldErrors.message ? " contact-field-invalid" : ""}`}>
-              <span>Message</span>
-              <textarea
-                rows={5}
-                value={form.message}
-                onChange={handleChange("message")}
-                placeholder="Briefly describe the challenge you&rsquo;re working on."
-                data-testid="contact-input-message"
-                maxLength={contactFieldLimits.message}
-                aria-invalid={Boolean(fieldErrors.message)}
-              />
-              {fieldErrors.message && <span className="contact-field-error">{fieldErrors.message}</span>}
-            </label>
-          </div>
-
-          <div className="contact-form-footer">
-            <button
-              type="submit"
-              className="button-primary"
-              data-testid="contact-submit"
-              disabled={isSubmitting}
-            >
-              {isSubmitting ? "Sending…" : "Send Enquiry"}{" "}
-              <ArrowRight size={16} />
-            </button>
-
-            <p className="contact-form-note">
-              By sending this enquiry you agree to be contacted by the OJAS team.
-              We never share your details.
-            </p>
-          </div>
-        </form>
+        <EnquiryForm testIdPrefix="contact" />
       </section>
 
       {/* FINAL CTA */}

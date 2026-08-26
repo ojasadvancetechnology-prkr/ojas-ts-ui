@@ -1,5 +1,5 @@
 import { Navigate } from "react-router-dom";
-import { ArrowUpRight, ChevronRight } from "lucide-react";
+import { ArrowUpRight, ArrowRight } from "lucide-react";
 import { TalkToOjasButton } from "@/components/ContactDialog";
 import { getTechnology } from "@/data/technologies";
 
@@ -14,7 +14,7 @@ export default function TechnologyDetail({ slug }) {
   const data = getTechnology(slug);
   if (!data) return <Navigate to="/technologies" replace />;
 
-  const { eyebrow, title, headline, description, image, example, provides, cta } = data;
+  const { index, eyebrow, title, headline, description, image, example, provides, cta } = data;
   const pipeline = Array.isArray(data.pipeline) && data.pipeline.length ? data.pipeline : DEFAULT_PIPELINE;
   const stages = provides && Array.isArray(provides.stages) ? provides.stages : [];
 
@@ -48,33 +48,34 @@ export default function TechnologyDetail({ slug }) {
 
       {/* 2. TECHNOLOGY OVERVIEW */}
       <section className="tech-overview" data-testid="tech-overview">
-        <div className="tech-overview-inner">
-          <div className="tech-overview-copy">
-            <div className="tech-section-label">Technology Overview</div>
-            <h2>{title}</h2>
-            <p>{description}</p>
-          </div>
-          <div className="tech-overview-side" aria-hidden="true">
-            <div className="tech-readout">
-              <span className="tech-readout-dot" />
-              <span>Physical-AI Pipeline</span>
-            </div>
+        <div className="tech-overview-head">
+          <div className="tech-section-label">Technology Overview</div>
+          <div className="tech-readout" aria-hidden="true">
+            <span className="tech-readout-dot" />
+            <span>{index} · R&amp;D Focus</span>
           </div>
         </div>
+        <div className="tech-overview-copy">
+          <h2>{title}</h2>
+          <p>{description}</p>
+        </div>
         <div className="tech-pipeline" data-testid="tech-pipeline">
-          {pipeline.map((node, i) => (
-            <div className="tech-pipeline-item" key={node}>
-              <div className="tech-pipeline-node">
-                <span className="tech-pipeline-index">{String(i + 1).padStart(2, "0")}</span>
-                <span className="tech-pipeline-label">{node}</span>
+          <div className="tech-pipeline-label-row">Capability Pipeline</div>
+          <div className="tech-pipeline-row">
+            {pipeline.map((node, i) => (
+              <div className="tech-pipeline-item" key={node}>
+                <div className="tech-pipeline-node">
+                  <span className="tech-pipeline-index">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="tech-pipeline-label">{node}</span>
+                </div>
+                {i < pipeline.length - 1 && (
+                  <span className="tech-pipeline-arrow" aria-hidden="true">
+                    <ArrowRight size={16} />
+                  </span>
+                )}
               </div>
-              {i < pipeline.length - 1 && (
-                <span className="tech-pipeline-arrow" aria-hidden="true">
-                  <ChevronRight size={18} />
-                </span>
-              )}
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
       </section>
 

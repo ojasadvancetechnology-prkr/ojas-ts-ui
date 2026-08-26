@@ -62,6 +62,9 @@ const REVEAL_SELECTORS = [
   ".case-study-card",
   ".case-detail-hero-content > *",
   ".case-detail-block",
+  ".case-detail-panel",
+  ".case-detail-impact-item",
+  ".case-detail-tech-panel",
 ];
 
 export default function Layout() {

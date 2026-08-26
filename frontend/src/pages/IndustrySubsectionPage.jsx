@@ -123,24 +123,31 @@ export default function IndustrySubsectionPage({ data }) {
                   <Fragment key={node.label}>
                     {i > 0 && (
                       <span className="cap-plus" aria-hidden="true">
-                        <Plus size={14} />
+                        <Plus size={13} />
                       </span>
                     )}
                     <span className="cap-node">
-                      <Icon name={node.icon} size={16} />
+                      <span className="cap-node-icon">
+                        <Icon name={node.icon} size={15} />
+                      </span>
                       {node.label}
                     </span>
                   </Fragment>
                 ))}
               </div>
               <div className="cap-arrow" aria-hidden="true">
-                <ArrowDown size={22} />
+                <span className="cap-arrow-line" />
+                <span className="cap-arrow-icon">
+                  <ArrowDown size={16} />
+                </span>
               </div>
               <div className="cap-flow-label">Outcomes</div>
               <div className="cap-row cap-row-outputs">
                 {capabilities.outputs.map((node) => (
                   <span className="cap-node cap-node-out" key={node.label}>
-                    <Icon name={node.icon} size={16} />
+                    <span className="cap-node-icon cap-node-icon-out">
+                      <Icon name={node.icon} size={15} />
+                    </span>
                     {node.label}
                   </span>
                 ))}
