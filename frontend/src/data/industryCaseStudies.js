@@ -6,6 +6,20 @@
 // list) and `technologies` (the full "Technology Stack" from the source copy
 // — distinct from the shorter `focus` tags shown on the card).
 
+import semiconductorimg from "@/assets/Industries/discrete-manufacturing/ojas-semiconducter-card.webp";
+import automotiveimg from "@/assets/Industries/discrete-manufacturing/ojas-automotive-card.webp";
+import aerospaceimg from "@/assets/Industries/discrete-manufacturing/ojas-aerospace-card.webp";
+
+import pmCs2 from "@/assets/Industries/process-manufacturing/ojas-pm-cs2.webp";
+import pmCs3 from "@/assets/Industries/process-manufacturing/ojas-ps-cs3.webp";
+import pmCs4 from "@/assets/Industries/process-manufacturing/ojas-ps-cs4.webp";
+
+import scCs1 from "@/assets/Industries/smart-cities/ojas-sc-cs1.webp";
+import scCs2 from "@/assets/Industries/smart-cities/ojas-sc-cs2.webp";
+import scCs3 from "@/assets/Industries/smart-cities/ojas-sc-cs3.webp";
+import scCs4 from "@/assets/Industries/smart-cities/ojas-sc-cs4.webp";
+
+
 const U = (id) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=1600&q=80`;
 
 export const INDUSTRY_CASE_STUDIES = {
@@ -20,7 +34,7 @@ export const INDUSTRY_CASE_STUDIES = {
         focus: ["Computer Vision", "Edge AI", "Quality Analytics"],
         description:
           "OJAS implemented an Edge AI-powered vision inspection system to detect defects in real time, improve production quality and support higher-yield manufacturing.",
-        image: U("1591405351990-4726e331f141"),
+        image: semiconductorimg,
         challenge:
           "A high-volume electronics manufacturing line relied heavily on manual visual inspection to identify assembly and component defects. Variations in inspection accuracy and delayed detection made it difficult to maintain consistent quality and respond quickly to production issues.",
         solution:
@@ -42,7 +56,7 @@ export const INDUSTRY_CASE_STUDIES = {
         focus: ["Robotics", "Vision AI", "Predictive Maintenance"],
         description:
           "AI-enabled manufacturing intelligence combining robotics, computer vision and production data to improve quality, automation and equipment reliability.",
-        image: U("1606206873764-fd15e242df52"),
+        image: automotiveimg,
         challenge:
           "An automotive production environment required higher automation and improved visibility into production quality and equipment performance. Manual quality checks and reactive equipment maintenance created opportunities for production delays and inconsistent output.",
         solution:
@@ -64,7 +78,7 @@ export const INDUSTRY_CASE_STUDIES = {
         focus: ["AI Inspection", "Digital Traceability", "Data Analytics"],
         description:
           "Connected inspection and traceability combining AI-assisted vision inspection with production and component data for improved quality and traceability.",
-        image: U("1518770660439-4636190af475"),
+        image: aerospaceimg,
         challenge:
           "Aerospace manufacturing requires extremely high levels of quality, traceability and process control. Managing inspection information across multiple production stages can become complex, particularly when component history, inspection results and process data are distributed across different systems.",
         solution:
@@ -114,7 +128,7 @@ export const INDUSTRY_CASE_STUDIES = {
         focus: ["Industrial IoT", "Edge Analytics", "Predictive Maintenance"],
         description:
           "Equipment sensors and operational data are analyzed continuously to identify abnormal behavior and potential equipment degradation.",
-        image: U("1509391366360-2e959784a276"),
+        image: pmCs2,
         challenge:
           "Critical rotating equipment operated continuously under demanding conditions. Traditional preventive maintenance schedules could not always identify emerging equipment problems before failure.",
         solution:
@@ -136,7 +150,7 @@ export const INDUSTRY_CASE_STUDIES = {
         focus: ["Computer Vision", "Edge AI", "Quality Analytics"],
         description:
           "AI-powered computer vision analyzes production imagery in real time to identify defects and provide immediate quality feedback.",
-        image: U("1581092160562-40aa08e78837"),
+        image: pmCs3,
         challenge:
           "Quality inspection across a high-volume production environment required continuous monitoring. Manual inspection made it difficult to detect every quality deviation consistently and in real time.",
         solution:
@@ -158,7 +172,7 @@ export const INDUSTRY_CASE_STUDIES = {
         focus: ["Energy Analytics", "Edge AI", "Process Optimization"],
         description:
           "Real-time production, equipment and energy data are connected to identify consumption patterns, process inefficiencies and optimization opportunities.",
-        image: U("1553413077-190dd305871c"),
+        image: pmCs4,
         challenge:
           "Energy-intensive production operations needed better visibility into energy consumption across equipment and process stages. Identifying inefficiencies manually was difficult because production and energy data were distributed across multiple systems.",
         solution:
@@ -186,7 +200,7 @@ export const INDUSTRY_CASE_STUDIES = {
         focus: ["Computer Vision", "Edge AI", "Video Analytics"],
         description:
           "Edge AI-powered video analytics continuously analyzes camera feeds to identify predefined events and anomalies in real time.",
-        image: U("1551288049-bebda4e38f71"),
+        image: scCs1,
         challenge:
           "Large public spaces generate enormous volumes of video data. Conventional surveillance requires continuous human monitoring, making it difficult to identify important events quickly.",
         solution:
@@ -208,7 +222,7 @@ export const INDUSTRY_CASE_STUDIES = {
         focus: ["IoT", "Edge Analytics", "Predictive Intelligence"],
         description:
           "Distributed sensors and meters are connected through IoT and Edge Analytics to identify abnormal consumption, potential leaks and infrastructure anomalies.",
-        image: U("1518770660439-4636190af475"),
+        image: scCs2,
         challenge:
           "Water distribution networks span large geographic areas and contain extensive infrastructure. Detecting leaks, abnormal consumption and infrastructure issues quickly can be difficult.",
         solution:
@@ -230,7 +244,7 @@ export const INDUSTRY_CASE_STUDIES = {
         focus: ["Computer Vision", "Edge AI", "Mobility Analytics"],
         description:
           "AI-powered traffic and video analytics monitor vehicle movement, congestion and traffic conditions in real time.",
-        image: U("1606206873764-fd15e242df52"),
+        image: scCs3,
         challenge:
           "Growing traffic volumes create congestion, safety issues and inefficient utilization of urban road infrastructure.",
         solution:
@@ -252,7 +266,7 @@ export const INDUSTRY_CASE_STUDIES = {
         focus: ["IoT", "Edge AI", "Digital Twins", "Energy Analytics"],
         description:
           "Building systems and sensor networks are connected into an intelligent operations platform for energy, occupancy and equipment intelligence.",
-        image: U("1581092160607-ee22621dd758"),
+        image: scCs4,
         challenge:
           "Large buildings contain multiple independent systems for HVAC, lighting, security, energy and occupancy. Lack of unified operational intelligence makes optimization difficult.",
         solution:

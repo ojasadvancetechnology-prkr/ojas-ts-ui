@@ -1,3 +1,4 @@
+import Img from "@/components/Img";
 import { Fragment } from "react";
 import { ArrowUpRight, ArrowDown, Plus } from "lucide-react";
 import {
@@ -56,12 +57,19 @@ function Icon({ name, size = 20 }) {
 export default function IndustrySubsectionPage({ data }) {
   const { section, hero, focusAreas, capabilities, applications, cta } = data;
 
+  // Focus areas laid out as satellites around a central hub.
+  const FOCUS_R = 35; // orbit radius, % of the square container
+  const focusNodes = focusAreas.map((fa, i) => {
+    const a = ((-90 + (360 / focusAreas.length) * i) * Math.PI) / 180;
+    return { fa, x: 50 + FOCUS_R * Math.cos(a), y: 50 + FOCUS_R * Math.sin(a) };
+  });
+
   return (
     <div className="subsection-page" data-testid="subsection-page">
       {/* 1. HERO */}
       <section className="subsection-hero" data-testid="subsection-hero">
         <div className="subsection-hero-media" aria-hidden="true">
-          <img src={hero.image} alt="" loading="eager" />
+          <Img src={hero.image} alt="" loading="eager" />
           <div className="subsection-hero-grid" />
           <div className="subsection-hero-shade" />
         </div>
@@ -72,11 +80,11 @@ export default function IndustrySubsectionPage({ data }) {
           <h1 data-testid="subsection-hero-title">{hero.title}</h1>
           <p className="subsection-hero-headline">{hero.headline}</p>
           <p className="subsection-hero-desc">{hero.description}</p>
-          <div className="subsection-hero-actions">
+          {/* <div className="subsection-hero-actions">
             <TalkToOjasButton className="button-primary" testId="subsection-hero-cta">
               Talk to OJAS <ArrowUpRight size={16} />
             </TalkToOjasButton>
-          </div>
+          </div> */}
         </div>
         <div className="subsection-hero-meta">
           <span>{section}</span>
@@ -90,18 +98,33 @@ export default function IndustrySubsectionPage({ data }) {
           <div className="eyebrow">Focus Areas</div>
           <h2>What we focus on.</h2>
         </div>
-        <div className="focus-area-grid">
-          {focusAreas.map((fa) => (
+        <div className="focus-orbit" data-testid="focus-orbit">
+          <div className="focus-orbit-ring" aria-hidden="true" />
+          <svg
+            className="focus-orbit-lines"
+            viewBox="0 0 100 100"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            {focusNodes.map(({ x, y }, i) => (
+              <line key={i} x1="50" y1="50" x2={x} y2={y} vectorEffect="non-scaling-stroke" />
+            ))}
+          </svg>
+          <div className="focus-orbit-core" aria-hidden="true">
+            <span>OJAS</span>
+            <small>FOCUS</small>
+          </div>
+          {focusNodes.map(({ fa, x, y }) => (
             <div
-              className="focus-area-card"
+              className="focus-orbit-node"
               key={fa.label}
+              style={{ "--fx": x, "--fy": y }}
               data-testid={`focus-area-${fa.label}`}
             >
-              <span className="focus-area-icon">
+              <span className="focus-orbit-dot">
                 <Icon name={fa.icon} size={22} />
               </span>
-              <h3>{fa.label}</h3>
-              <span className="focus-area-glow" aria-hidden="true" />
+              <span className="focus-orbit-label">{fa.label}</span>
             </div>
           ))}
         </div>
@@ -114,6 +137,7 @@ export default function IndustrySubsectionPage({ data }) {
             <div className="section-heading">
               <div className="eyebrow">{capabilities.eyebrow}</div>
               <h2>{capabilities.heading}</h2>
+              <span className="cap-rule" aria-hidden="true" />
               <p>{capabilities.description}</p>
             </div>
             <div className="cap-flow" data-testid="cap-flow">
@@ -153,9 +177,17 @@ export default function IndustrySubsectionPage({ data }) {
                 ))}
               </div>
             </div>
+            <div className="cap-caption" aria-hidden="true">
+              <span className="cap-caption-icon">
+                <Cpu size={18} />
+              </span>
+              <span className="cap-caption-text">
+                From connected machines to <span>intelligent</span> decisions.
+              </span>
+            </div>
           </div>
           <div className="subsection-cap-media">
-            <img src={capabilities.image} alt="" loading="lazy" />
+            <Img src={capabilities.image} alt="" loading="lazy" />
             <div className="subsection-cap-media-shade" />
           </div>
         </div>

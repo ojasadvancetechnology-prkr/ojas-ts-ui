@@ -1,5 +1,6 @@
+import Img from "@/components/Img";
 // import { useEffect, useState } from "react";
-// import ojasLogo from "@/assets/ojas-logo-header.png";
+// import ojasLogo from "@/assets/ojas-logo-header.webp";
 
 // export default function InitialLoader() {
 //   const [isLeaving, setIsLeaving] = useState(false);
@@ -46,7 +47,7 @@
 //       <div className="initial-loader-orbit" aria-hidden="true" />
 //       <div className="initial-loader-content">
 //         <div className="initial-loader-logo-wrap">
-//           <img className="initial-loader-logo" src={ojasLogo} alt="OJAS" />
+//           <Img className="initial-loader-logo" src={ojasLogo} alt="OJAS" />
 //         </div>
 //         <p className="initial-loader-tagline">Continuous innovation</p>
 //         <div className="initial-loader-progress" aria-hidden="true"><span /></div>
@@ -56,7 +57,7 @@
 //   );
 // }
 import { useEffect, useState } from "react";
-import ojasLogo from "@/assets/ojas-logo-header.png";
+import ojasLogo from "@/assets/ojas-logo-header.webp";
 
 export default function InitialLoader() {
   const [isLeaving, setIsLeaving] = useState(false);
@@ -131,7 +132,7 @@ return (
         <div className="initial-loader-core-glow" />
         <div className="initial-loader-core-ring" />
 
-        <img
+        <Img
           className="initial-loader-logo"
           src={ojasLogo}
           alt="OJAS"

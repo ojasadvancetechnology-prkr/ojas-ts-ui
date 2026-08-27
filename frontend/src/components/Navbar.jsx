@@ -1,8 +1,9 @@
+import Img from "@/components/Img";
 import { useEffect, useState } from "react";
 import { ChevronDown, Menu, X, ArrowUpRight } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 import { TalkToOjasButton } from "@/components/ContactDialog";
-import logo from "@/assets/ojas-logo-header.png";
+import logo from "@/assets/ojas-logo-header.webp";
 import { INDUSTRIES_NAV, TECHNOLOGIES_NAV } from "@/constants/navigation";
 
 // NOTE: Platforms / Solutions / R&D routes still exist in App.jsx and are
@@ -39,7 +40,7 @@ export default function Navbar() {
     <header className="site-header" data-testid="navbar-header">
       <div className="nav-inner">
         <Link to="/" className="brand" data-testid="navbar-logo-link" aria-label="OJAS home">
-          <img
+          <Img
             src={logo}
             alt="OJAS — Continuous Innovation"
             data-testid="ojas-logo"
@@ -142,7 +143,7 @@ export default function Navbar() {
             Contact
           </Link>
         </nav>
-        <TalkToOjasButton className="nav-cta" testId="navbar-cta-button">Talk to OJAS <ArrowUpRight size={16} /></TalkToOjasButton>
+        {/* <TalkToOjasButton className="nav-cta" testId="navbar-cta-button">Talk to OJAS <ArrowUpRight size={16} /></TalkToOjasButton> */}
         <button className="menu-button" onClick={() => setMobile(!mobile)} data-testid="mobile-menu-toggle" aria-label="Toggle navigation">{mobile ? <X /> : <Menu />}</button>
       </div>
 

@@ -1,3 +1,4 @@
+import Img from "@/components/Img";
 import { useEffect, useState } from "react";
 import { ArrowRight, ArrowUpRight, BrainCircuit, Car, Cpu, Eye, Factory, Gauge, Network, Plane, Radio, ShieldCheck, Sparkles, Waypoints, Zap } from "lucide-react";
 import { Link } from "react-router-dom";
@@ -55,14 +56,19 @@ export default function Home() {
   return <div className="home-content" data-testid="home-page">
     <section className="home-hero" data-testid="home-hero">
       <div className="hero-media" aria-hidden="true">
-        <img src="https://images.unsplash.com/photo-1567789884554-0b844b597180?auto=format&fit=crop&w=1920&q=85" alt="" />
-        <img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=1920&q=85" alt="" />
-        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1920&q=85" alt="" />
-        <img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1920&q=85" alt="" />
+        <Img src="https://images.unsplash.com/photo-1567789884554-0b844b597180?auto=format&fit=crop&w=1920&q=85" alt="" />
+        <Img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=1920&q=85" alt="" />
+        <Img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1920&q=85" alt="" />
+        <Img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1920&q=85" alt="" />
         <div className="hero-media-shade" />
       </div>
-      <div className="hero-content"><div className="eyebrow" data-testid="hero-eyebrow">Physical AI · Autonomous Systems · R&D</div><h1 data-testid="hero-title">Building the <span>physical AI future</span> that works in the real world.</h1><p data-testid="hero-description">Intelligent physical systems that perceive, decide and act — continuously.</p><div className="hero-actions"><Link to="/industries" className="button-primary" data-testid="hero-explore-solutions">Explore Industries <ArrowRight size={17} /></Link><TalkToOjasButton className="button-outline" testId="hero-talk-to-ojas">Talk to OJAS <ArrowUpRight size={17} /></TalkToOjasButton></div></div>
-      <div className="hero-index" data-testid="hero-index"><span>OJAS / CONTINUOUS INNOVATION</span></div>
+      <div className="hero-content"><div className="eyebrow" data-testid="hero-eyebrow">Physical AI · Autonomous Systems · R&D</div>
+      <h1 data-testid="hero-title">Building the <span>physical AI future</span> that works in the real world.</h1><p data-testid="hero-description">Intelligent physical systems that perceive, decide and act — continuously.</p>
+      {/* <div className="hero-actions"><Link to="/industries" className="button-primary" data-testid="hero-explore-solutions">Explore Industries <ArrowRight size={17} />
+      </Link><TalkToOjasButton className="button-outline" testId="hero-talk-to-ojas">Talk to OJAS <ArrowUpRight size={17} /></TalkToOjasButton></div> */}
+      </div>
+      <div className="hero-index" data-testid="hero-index"><span>OJAS / CONTINUOUS INNOVATION</span>
+      </div>
     </section>
 
     <section className="home-section platforms-section" data-testid="platforms-section"><SectionHeading eyebrow="Our industries" title="Physical AI across every industrial frontier." description="From discrete manufacturing to clean-energy hardware, OJAS brings perception, automation and analytics to complex operations." /><div className="platform-grid">{industries.map(({ name, short, path, icon: Icon, description }, index) => <Link to={path} className={`platform-card ${index === 0 ? "platform-card-featured" : ""}`} key={path} data-testid={`homepage-platform-card-${short.toLowerCase()}`}><div className="card-top"><span className="card-number">0{index + 1}</span><Icon size={23} /></div><h3>{name}</h3><p>{description}</p><span className="card-link">Explore industry <ArrowRight size={15} /></span></Link>)}</div><Link to="/industries" className="section-link" data-testid="homepage-all-platforms-link">Explore all industries <ArrowRight size={16} /></Link></section>

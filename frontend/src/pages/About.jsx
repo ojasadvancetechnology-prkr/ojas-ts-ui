@@ -1,3 +1,4 @@
+import Img from "@/components/Img";
 import { Link } from "react-router-dom";
 import { ArrowRight, Radio, BrainCircuit, Zap, Sparkles, CheckCircle2 } from "lucide-react";
 import { TalkToOjasButton } from "@/components/ContactDialog";
@@ -87,7 +88,7 @@ export default function About() {
       {/* WHO WE ARE */}
       <section className="about-who" data-testid="about-who">
         <div className="about-who-media">
-          <img
+          <Img
             src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1400&q=80"
             alt="OJAS industrial engineering team"
             loading="lazy"
@@ -186,7 +187,7 @@ export default function About() {
           {leadership.map(({ name, role, image, bio }, index) => (
             <article className="leader-card" key={name} data-testid={`leader-card-${index}`}>
               <div className="leader-media">
-                <img src={image} alt={`${name}, ${role}`} loading="lazy" />
+                <Img src={image} alt={`${name}, ${role}`} loading="lazy" />
                 <div className="leader-media-shade" />
               </div>
               <div className="leader-body">

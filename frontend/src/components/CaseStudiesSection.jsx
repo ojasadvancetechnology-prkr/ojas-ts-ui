@@ -1,3 +1,4 @@
+import Img from "@/components/Img";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { getCaseStudies } from "@/data/industryCaseStudies";
@@ -13,7 +14,7 @@ export function CaseStudyCard({ study, featured = false }) {
       data-testid={`case-study-card-${slug}`}
     >
       <div className="case-study-media">
-        <img src={study.image} alt="" loading="lazy" />
+        <Img src={study.image} alt="" loading="lazy" />
         <div className="case-study-shade" />
         <span className="case-study-number">{number}</span>
         <span className="case-study-sector">{sector}</span>

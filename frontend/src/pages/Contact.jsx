@@ -92,10 +92,25 @@ export default function Contact() {
   </div>
 
   <div className="contact-intro-visual" aria-hidden="true">
-    <div className="contact-orbit contact-orbit-one" />
-    <div className="contact-orbit contact-orbit-two" />
-    <div className="contact-orbit-core">
-      <span>OJAS</span>
+    <div className="taxonomy-group-hero-visual">
+      <div className="taxonomy-hero-grid" />
+
+      <div className="taxonomy-hero-orbit taxonomy-hero-orbit-one" />
+      <div className="taxonomy-hero-orbit taxonomy-hero-orbit-two" />
+
+      <div className="taxonomy-hero-core">
+        <span>OJAS</span>
+        <small>INTELLIGENCE IN MOTION</small>
+      </div>
+
+      <div className="taxonomy-hero-node taxonomy-hero-node-one" />
+      <div className="taxonomy-hero-node taxonomy-hero-node-two" />
+      <div className="taxonomy-hero-node taxonomy-hero-node-three" />
+
+      <div className="taxonomy-hero-status">
+        <span />
+        REAL-WORLD SYSTEMS
+      </div>
     </div>
   </div>
 </section>

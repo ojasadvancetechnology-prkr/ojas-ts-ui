@@ -1,7 +1,8 @@
+import Img from "@/components/Img";
 import { useEffect } from "react";
 import { createPortal } from "react-dom";
 import { X, ArrowUpRight } from "lucide-react";
-import comingSoonImage from "@/assets/coming-soon.jpeg";
+import comingSoonImage from "@/assets/coming-soon.webp";
 
 export default function ComingSoonModal({ onClose }) {
   useEffect(() => {
@@ -45,7 +46,7 @@ export default function ComingSoonModal({ onClose }) {
         </button>
 
         <div className="coming-soon-modal-image-wrap">
-          <img
+          <Img
             src={comingSoonImage}
             alt="OJAS upcoming technology areas"
             className="coming-soon-modal-image"

@@ -1,3 +1,4 @@
+import Img from "@/components/Img";
 import { Navigate } from "react-router-dom";
 import { ArrowUpRight, ArrowRight } from "lucide-react";
 import { TalkToOjasButton } from "@/components/ContactDialog";
@@ -23,7 +24,7 @@ export default function TechnologyDetail({ slug }) {
       {/* 1. HERO */}
       <section className="tech-hero" data-testid="tech-hero">
         <div className="tech-hero-media" aria-hidden="true">
-          <img src={image} alt="" loading="eager" />
+          <Img src={image} alt="" loading="eager" />
           <div className="tech-hero-grid" />
           <div className="tech-hero-scan" />
           <div className="tech-hero-shade" />
@@ -34,11 +35,11 @@ export default function TechnologyDetail({ slug }) {
           </div>
           <h1 data-testid="tech-hero-title">{headline}</h1>
           <p className="tech-hero-desc">{description}</p>
-          <div className="tech-hero-actions">
+          {/* <div className="tech-hero-actions">
             <TalkToOjasButton className="button-primary" testId="tech-hero-cta">
               Talk to OJAS <ArrowUpRight size={16} />
             </TalkToOjasButton>
-          </div>
+          </div> */}
         </div>
         <div className="tech-hero-meta">
           <span>TECHNOLOGY // {title}</span>
@@ -83,7 +84,7 @@ export default function TechnologyDetail({ slug }) {
       <section className="tech-example" data-testid="tech-example">
         <div className="tech-example-card">
           <div className="tech-example-media">
-            <img src={example.image} alt="" loading="lazy" />
+            <Img src={example.image} alt="" loading="lazy" />
             <div className="tech-example-media-shade" />
             <span className="tech-example-badge">R&amp;D · Proof of Concept</span>
           </div>

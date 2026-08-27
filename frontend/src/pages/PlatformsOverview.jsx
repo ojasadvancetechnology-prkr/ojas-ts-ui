@@ -1,3 +1,4 @@
+import Img from "@/components/Img";
 import { Link } from "react-router-dom";
 import { ArrowRight, ArrowUpRight, Network, Eye, Gauge, Sparkles, Waypoints, Zap, Truck, CheckCircle2 } from "lucide-react";
 import { TalkToOjasButton } from "@/components/ContactDialog";
@@ -99,7 +100,7 @@ export default function PlatformsOverview() {
               data-testid={`platform-card-${short.toLowerCase()}`}
             >
               <div className="platform-card-media">
-                <img src={image} alt={`${name} preview`} loading="lazy" />
+                <Img src={image} alt={`${name} preview`} loading="lazy" />
                 <div className="platform-card-media-shade" />
                 <span className="platform-card-index">0{index + 1}</span>
                 <span className="platform-card-icon">
@@ -121,7 +122,7 @@ export default function PlatformsOverview() {
 
       <section className="platforms-featured" data-testid="platforms-featured-vision">
         <div className="platforms-featured-media" aria-hidden="true">
-          <img
+          <Img
             src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1600&q=80"
             alt=""
           />

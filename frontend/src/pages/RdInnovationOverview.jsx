@@ -1,3 +1,4 @@
+import Img from "@/components/Img";
 import { Link } from "react-router-dom";
 import {
   ArrowRight,
@@ -106,7 +107,7 @@ export default function RdInnovationOverview() {
               data-testid={`rd-area-card-${index}`}
             >
               <div className="rd-area-media">
-                <img src={image} alt={`${name} preview`} loading="lazy" />
+                <Img src={image} alt={`${name} preview`} loading="lazy" />
                 <div className="rd-area-media-shade" />
                 <span className="rd-area-index">0{index + 1}</span>
                 <span className="rd-area-icon">

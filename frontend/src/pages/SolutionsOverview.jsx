@@ -1,3 +1,4 @@
+import Img from "@/components/Img";
 import { Link } from "react-router-dom";
 import { TalkToOjasButton } from "@/components/ContactDialog";
 import {
@@ -121,7 +122,7 @@ export default function SolutionsOverview() {
               data-testid={`solution-card-${index}`}
             >
               <div className="solution-card-media">
-                <img src={image} alt={`${name} preview`} loading="lazy" />
+                <Img src={image} alt={`${name} preview`} loading="lazy" />
                 <div className="solution-card-media-shade" />
                 <span className="solution-card-index">0{index + 1}</span>
                 <span className="solution-card-icon">

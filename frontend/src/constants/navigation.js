@@ -1,76 +1,76 @@
-import aerospaceimg from "@/assets/Industries/discrete-manufacturing/ojas-aerospace-card.jpg";
-import automotiveimg from "@/assets/Industries/discrete-manufacturing/ojas-automotive-card.jpg";
-import cleanEnergyimg from "@/assets/Industries/discrete-manufacturing/ojas-cleanenergy-card.jpeg";
-import consumerAppliancesimg from "@/assets/Industries/discrete-manufacturing/ojas-consumerapplns-card.jpg";
-import fabricationimg from "@/assets/Industries/discrete-manufacturing/ojas-fabrication-card.jpeg";
-import industrialimg from "@/assets/Industries/discrete-manufacturing/ojas-industrial-card.jpg";
-import medicalimg from "@/assets/Industries/discrete-manufacturing/ojas-medical-card.jpg";
-import semiconductorimg from "@/assets/Industries/discrete-manufacturing/ojas-semiconducter-card.jpg";
-import shipbuildingimg from '@/assets/Industries/discrete-manufacturing/ojas-shipbuilding-card.jpg';
+import aerospaceimg from "@/assets/Industries/discrete-manufacturing/ojas-aerospace-card.webp";
+import automotiveimg from "@/assets/Industries/discrete-manufacturing/ojas-automotive-card.webp";
+import cleanEnergyimg from "@/assets/Industries/discrete-manufacturing/ojas-cleanenergy-card.webp";
+import consumerAppliancesimg from "@/assets/Industries/discrete-manufacturing/ojas-consumerapplns-card.webp";
+import fabricationimg from "@/assets/Industries/discrete-manufacturing/ojas-fabrication-card.webp";
+import industrialimg from "@/assets/Industries/discrete-manufacturing/ojas-industrial-card.webp";
+import medicalimg from "@/assets/Industries/discrete-manufacturing/ojas-medical-card.webp";
+import semiconductorimg from "@/assets/Industries/discrete-manufacturing/ojas-semiconducter-card.webp";
+import shipbuildingimg from '@/assets/Industries/discrete-manufacturing/ojas-shipbuilding-card.webp';
 
-import cpgCardImg from "@/assets/Industries/process-manufacturing/ojas-cpg-card.jpg";
-import chemicalCardImg from "@/assets/Industries/process-manufacturing/ojas-chemical-card.jpg";
-import oilCardImg from "@/assets/Industries/process-manufacturing/ojas-oil-card.jpg";
-import paperCardImg from "@/assets/Industries/process-manufacturing/ojas-paper-card.jpg";
-import pharmaCardImg from "@/assets/Industries/process-manufacturing/ojas-pharma-card.jpg";
-import plasticCardImg from "@/assets/Industries/process-manufacturing/ojas-plastic-card.jpg";
-import smeltCardImg from "@/assets/Industries/process-manufacturing/ojas-smelt-card.jpg";
-import solarCardImg from "@/assets/Industries/process-manufacturing/ojas-solar-card.jpg";
-import textileCardImg from "@/assets/Industries/process-manufacturing/ojas-texttile-card.jpg";
-import cementCardImg from "@/assets/Industries/process-manufacturing/ojas-cement-card.jpg";
-import agriCardImg from "@/assets/Industries/process-manufacturing/ojas-agri-card.jpg";
+import cpgCardImg from "@/assets/Industries/process-manufacturing/ojas-cpg-card.webp";
+import chemicalCardImg from "@/assets/Industries/process-manufacturing/ojas-chemical-card.webp";
+import oilCardImg from "@/assets/Industries/process-manufacturing/ojas-oil-card.webp";
+import paperCardImg from "@/assets/Industries/process-manufacturing/ojas-paper-card.webp";
+import pharmaCardImg from "@/assets/Industries/process-manufacturing/ojas-pharma-card.webp";
+import plasticCardImg from "@/assets/Industries/process-manufacturing/ojas-plastic-card.webp";
+import smeltCardImg from "@/assets/Industries/process-manufacturing/ojas-smelt-card.webp";
+import solarCardImg from "@/assets/Industries/process-manufacturing/ojas-solar-card.webp";
+import textileCardImg from "@/assets/Industries/process-manufacturing/ojas-texttile-card.webp";
+import cementCardImg from "@/assets/Industries/process-manufacturing/ojas-cement-card.webp";
+import agriCardImg from "@/assets/Industries/process-manufacturing/ojas-agri-card.webp";
 
-import governCardImg from "@/assets/Industries/smart-cities/ojas-govern-card.jpg";
-import smbuildCardImg from "@/assets/Industries/smart-cities/ojas-smbuild-card.jpg";
-import smeduCardImg from "@/assets/Industries/smart-cities/ojas-smedu-card.jpg";
-import smenergyCardImg from "@/assets/Industries/smart-cities/ojas-smenergy-card.jpg";
-import smretailCardImg from "@/assets/Industries/smart-cities/ojas-smretail-card.jpg";
-import smtransCardImg from "@/assets/Industries/smart-cities/ojas-smtrans-card.jpg";
-import smwasteCardImg from "@/assets/Industries/smart-cities/ojas-smwaste-card.jpg";
-import surveillanceCardImg from "@/assets/Industries/smart-cities/ojas-surveillance-card.jpg";
-import smwaterHeroImg from "@/assets/Industries/smart-cities/ojas-smwater-hero.jpg";
-
-
-import autoCardImg from "@/assets/Industries/tech-lisc/ojas-auto-card.jpg";
-import iotCardImg from "@/assets/Industries/tech-lisc/ojas-iot-card.jpg";
-import kepwareCardImg from "@/assets/Industries/tech-lisc/ojas-kepware-card.jpg";
-import litmusCardImg from "@/assets/Industries/tech-lisc/ojas-litmus-card.jpg";
-import mvidiaCardImg from "@/assets/Industries/tech-lisc/ojas-nvidia-card.jpg";
-import techindustryCardImg from "@/assets/Industries/tech-lisc/ojas-techindustry-card.jpg";
-
-import autosysCardImg from "@/assets/technologies/physical-ai/ojas-autosys-card.jpg";
-import cobotCardImg from "@/assets/technologies/physical-ai/ojas-colbot-card.jpg";
-import embodiCardImg from "@/assets/technologies/physical-ai/ojas-embodai-card.jpg";
-import intelmacCardImg from "@/assets/technologies/physical-ai/ojas-intelmac-card.jpg";
-import roboticCardImg from "@/assets/technologies/physical-ai/ojas-robotic-card.jpg";
-
-import analyCardImg from "@/assets/technologies/ondevice-ai/ojas-analy-card.jpg";
-import compCardImg from "@/assets/technologies/ondevice-ai/ojas-comp-card.jpg";
-import edgecompCardImg from "@/assets/technologies/ondevice-ai/ojas-edgecomp-card.jpg";
-import edgeintelCardImg from "@/assets/technologies/ondevice-ai/ojas-edgeintel-card.jpg";
-import realCardImg from "@/assets/technologies/ondevice-ai/ojas-real-card.jpg";
-
-import aisemCardImg from "@/assets/technologies/semicon-engineering/ojas-aisem-card.jpg";
-import devcharCardImg from "@/assets/technologies/semicon-engineering/ojas-devchar-card.jpg";
-import testCardImg from "@/assets/technologies/semicon-engineering/ojas-test-card.jpg";
-import validCardImg from "@/assets/technologies/semicon-engineering/ojas-valid-card.jpg";
-import yieldCardImg from "@/assets/technologies/semicon-engineering/ojas-yield-card.jpg";
+import governCardImg from "@/assets/Industries/smart-cities/ojas-govern-card.webp";
+import smbuildCardImg from "@/assets/Industries/smart-cities/ojas-smbuild-card.webp";
+import smeduCardImg from "@/assets/Industries/smart-cities/ojas-smedu-card.webp";
+import smenergyCardImg from "@/assets/Industries/smart-cities/ojas-smenergy-card.webp";
+import smretailCardImg from "@/assets/Industries/smart-cities/ojas-smretail-card.webp";
+import smtransCardImg from "@/assets/Industries/smart-cities/ojas-smtrans-card.webp";
+import smwasteCardImg from "@/assets/Industries/smart-cities/ojas-smwaste-card.webp";
+import surveillanceCardImg from "@/assets/Industries/smart-cities/ojas-surveillance-card.webp";
+import smwaterHeroImg from "@/assets/Industries/smart-cities/ojas-smwater-hero.webp";
 
 
-import hmiCardImg from "@/assets/technologies/industrial-automation/ojas-hmi-card.jpg";
-import indusCardImg from "@/assets/technologies/industrial-automation/ojas-indus-card.jpg";
-import mesCardImg from "@/assets/technologies/industrial-automation/ojas-mes-card.jpg";
-import plcCardImg from "@/assets/technologies/industrial-automation/ojas-plc-card.jpg";
-import sensCardImg from "@/assets/technologies/industrial-automation/ojas-sens-card.jpg";
-import visbotCardImg from "@/assets/technologies/industrial-automation/ojas-visbot-card.jpg";
+import autoCardImg from "@/assets/Industries/tech-lisc/ojas-auto-card.webp";
+import iotCardImg from "@/assets/Industries/tech-lisc/ojas-iot-card.webp";
+import kepwareCardImg from "@/assets/Industries/tech-lisc/ojas-kepware-card.webp";
+import litmusCardImg from "@/assets/Industries/tech-lisc/ojas-litmus-card.webp";
+import mvidiaCardImg from "@/assets/Industries/tech-lisc/ojas-nvidia-card.webp";
+import techindustryCardImg from "@/assets/Industries/tech-lisc/ojas-techindustry-card.webp";
 
-import anomalyCardImg from "@/assets/technologies/ai-powered/ojas-anamoly-card.jpg";
-import dataanlsCardImg from "@/assets/technologies/ai-powered/ojas-dataanls-card.jpg";
-import genaiCardImg from "@/assets/technologies/ai-powered/ojas-genai-card.jpg";
-import predCardImg from "@/assets/technologies/ai-powered/ojas-pred-card.jpg";
-import textCardImg from "@/assets/technologies/ai-powered/ojas-text-card.jpg";
-import twinCardImg from "@/assets/technologies/ai-powered/ojas-twin-card.jpg";
-import visCardImg from "@/assets/technologies/ai-powered/ojas-vis-card.jpg";
+import autosysCardImg from "@/assets/technologies/physical-ai/ojas-autosys-card.webp";
+import cobotCardImg from "@/assets/technologies/physical-ai/ojas-colbot-card.webp";
+import embodiCardImg from "@/assets/technologies/physical-ai/ojas-embodai-card.webp";
+import intelmacCardImg from "@/assets/technologies/physical-ai/ojas-intelmac-card.webp";
+import roboticCardImg from "@/assets/technologies/physical-ai/ojas-robotic-card.webp";
+
+import analyCardImg from "@/assets/technologies/ondevice-ai/ojas-analy-card.webp";
+import compCardImg from "@/assets/technologies/ondevice-ai/ojas-comp-card.webp";
+import edgecompCardImg from "@/assets/technologies/ondevice-ai/ojas-edgecomp-card.webp";
+import edgeintelCardImg from "@/assets/technologies/ondevice-ai/ojas-edgeintel-card.webp";
+import realCardImg from "@/assets/technologies/ondevice-ai/ojas-real-card.webp";
+
+import aisemCardImg from "@/assets/technologies/semicon-engineering/ojas-aisem-card.webp";
+import devcharCardImg from "@/assets/technologies/semicon-engineering/ojas-devchar-card.webp";
+import testCardImg from "@/assets/technologies/semicon-engineering/ojas-test-card.webp";
+import validCardImg from "@/assets/technologies/semicon-engineering/ojas-valid-card.webp";
+import yieldCardImg from "@/assets/technologies/semicon-engineering/ojas-yield-card.webp";
+
+
+import hmiCardImg from "@/assets/technologies/industrial-automation/ojas-hmi-card.webp";
+import indusCardImg from "@/assets/technologies/industrial-automation/ojas-indus-card.webp";
+import mesCardImg from "@/assets/technologies/industrial-automation/ojas-mes-card.webp";
+import plcCardImg from "@/assets/technologies/industrial-automation/ojas-plc-card.webp";
+import sensCardImg from "@/assets/technologies/industrial-automation/ojas-sens-card.webp";
+import visbotCardImg from "@/assets/technologies/industrial-automation/ojas-visbot-card.webp";
+
+import anomalyCardImg from "@/assets/technologies/ai-powered/ojas-anamoly-card.webp";
+import dataanlsCardImg from "@/assets/technologies/ai-powered/ojas-dataanls-card.webp";
+import genaiCardImg from "@/assets/technologies/ai-powered/ojas-genai-card.webp";
+import predCardImg from "@/assets/technologies/ai-powered/ojas-pred-card.webp";
+import textCardImg from "@/assets/technologies/ai-powered/ojas-text-card.webp";
+import twinCardImg from "@/assets/technologies/ai-powered/ojas-twin-card.webp";
+import visCardImg from "@/assets/technologies/ai-powered/ojas-vis-card.webp";
 
 
 // Data-driven navigation taxonomy for OJAS.

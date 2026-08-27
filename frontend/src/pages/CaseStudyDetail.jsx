@@ -1,3 +1,4 @@
+import Img from "@/components/Img";
 import { Link, Navigate, useParams } from "react-router-dom";
 import { ArrowUpRight, ArrowLeft, AlertTriangle, Lightbulb, CheckCircle2, Cpu } from "lucide-react";
 import { TalkToOjasButton } from "@/components/ContactDialog";
@@ -25,7 +26,7 @@ export default function CaseStudyDetail() {
       {/* HERO */}
       <section className="case-detail-hero" data-testid="case-detail-hero">
         <div className="case-detail-hero-media" aria-hidden="true">
-          <img src={study.image} alt="" loading="eager" />
+          <Img src={study.image} alt="" loading="eager" />
           <div className="case-detail-hero-grid" />
           <div className="case-detail-hero-shade" />
         </div>

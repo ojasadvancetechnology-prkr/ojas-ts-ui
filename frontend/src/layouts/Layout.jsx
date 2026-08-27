@@ -70,6 +70,12 @@ const REVEAL_SELECTORS = [
 export default function Layout() {
   const location = useLocation();
 
+  // Reset scroll to the top on every route change (ignore in-page hash links).
+  useEffect(() => {
+    if (typeof window === "undefined" || location.hash) return;
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  }, [location.pathname, location.hash]);
+
   useEffect(() => {
     if (typeof window === "undefined") return;
     const reduce =

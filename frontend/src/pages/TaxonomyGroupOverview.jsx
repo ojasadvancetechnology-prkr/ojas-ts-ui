@@ -1,3 +1,4 @@
+import Img from "@/components/Img";
 import { Link, Navigate, useParams } from "react-router-dom";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import CaseStudiesSection from "@/components/CaseStudiesSection";
@@ -16,49 +17,36 @@ export default function TaxonomyGroupOverview({ nav }) {
       data-testid="taxonomy-group-page"
     >
       {/* =====================================================
-          HERO
+          HERO — Home-style full-bleed image hero
           ===================================================== */}
       <section
-        className="taxonomy-group-hero"
+        className="home-hero taxonomy-group-hero"
         data-testid="taxonomy-group-intro"
       >
-        <div className="taxonomy-group-hero-inner">
-          <div className="taxonomy-group-hero-copy">
-        
-            <h1 data-testid="taxonomy-group-title">
-              {group.label}
-              <span>.</span>
-            </h1>
+        <div className="hero-media" aria-hidden="true">
+          {group.items.slice(0, 4).map((item) => (
+            <Img key={item.slug} src={item.image} alt="" />
+          ))}
+          <div className="hero-media-shade" />
+        </div>
 
-            <div className="eyebrow">
-              {group.comment}
-            </div>
-
-            <p className="taxonomy-group-hero-description">
-              {group.tagline}
-            </p>
+        <div className="hero-content">
+          <div className="eyebrow" data-testid="taxonomy-group-eyebrow">
+            {group.comment || nav.section}
           </div>
 
-          <div className="taxonomy-group-hero-visual" aria-hidden="true">
-            <div className="taxonomy-hero-grid" />
+          <h1 data-testid="taxonomy-group-title">
+            {group.label}
+            <span>.</span>
+          </h1>
 
-            <div className="taxonomy-hero-orbit taxonomy-hero-orbit-one" />
-            <div className="taxonomy-hero-orbit taxonomy-hero-orbit-two" />
+          <p data-testid="taxonomy-group-description">
+            {group.tagline}
+          </p>
+        </div>
 
-            <div className="taxonomy-hero-core">
-              <span>OJAS</span>
-              <small>INTELLIGENCE IN MOTION</small>
-            </div>
-
-            <div className="taxonomy-hero-node taxonomy-hero-node-one" />
-            <div className="taxonomy-hero-node taxonomy-hero-node-two" />
-            <div className="taxonomy-hero-node taxonomy-hero-node-three" />
-
-            <div className="taxonomy-hero-status">
-              <span />
-              REAL-WORLD SYSTEMS
-            </div>
-          </div>
+        <div className="hero-index" data-testid="taxonomy-group-hero-index">
+          <span>OJAS / {(nav.section || "Continuous Innovation").toUpperCase()}</span>
         </div>
       </section>
 
@@ -94,7 +82,7 @@ export default function TaxonomyGroupOverview({ nav }) {
               data-testid={`taxonomy-card-${item.slug}`}
             >
               <div className="taxonomy-image-card-media">
-                <img
+                <Img
                   src={item.image}
                   alt=""
                   loading="lazy"

@@ -1,3 +1,4 @@
+import Img from "@/components/Img";
 import { Link } from "react-router-dom";
 import {
   ArrowRight,
@@ -86,7 +87,7 @@ export default function PlatformConnect() {
       {/* HERO */}
       <section className="connect-hero" data-testid="connect-hero">
         <div className="connect-hero-media" aria-hidden="true">
-          <img
+          <Img
             src="https://images.unsplash.com/photo-1518709268805-4e9042af2176?auto=format&fit=crop&w=1800&q=80"
             alt=""
           />
@@ -130,7 +131,7 @@ export default function PlatformConnect() {
       {/* OVERVIEW */}
       <section className="connect-overview" data-testid="connect-overview">
         <div className="connect-overview-media">
-          <img
+          <Img
             src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1400&q=80"
             alt="OJAS Connect industrial infrastructure"
             loading="lazy"
@@ -211,7 +212,7 @@ export default function PlatformConnect() {
               data-testid={`connect-use-case-${index}`}
             >
               <div className="use-case-media">
-                <img src={image} alt={title} loading="lazy" />
+                <Img src={image} alt={title} loading="lazy" />
                 <div className="use-case-media-shade" />
                 <span className="use-case-tag">
                   <Icon size={14} /> {label}

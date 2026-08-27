@@ -1,128 +1,128 @@
-import aerospaceCardImg from "@/assets/Industries/discrete-manufacturing/ojas-aerospace-card.jpg";
-import aerospaceSubImg from "@/assets/Industries/discrete-manufacturing/ojas-aerospace-sub.jpg";
+import aerospaceCardImg from "@/assets/Industries/discrete-manufacturing/ojas-aerospace-card.webp";
+import aerospaceSubImg from "@/assets/Industries/discrete-manufacturing/ojas-aerospace-sub.webp";
 
-import applianceHeroImg from "@/assets/Industries/discrete-manufacturing/ojas-appln-hero.jpg";
-import applianceSubImg from "@/assets/Industries/discrete-manufacturing/ojas-appln-sub.jpg";
+import applianceHeroImg from "@/assets/Industries/discrete-manufacturing/ojas-appln-hero.webp";
+import applianceSubImg from "@/assets/Industries/discrete-manufacturing/ojas-appln-sub.webp";
 
-import automotiveHeroImg from "@/assets/Industries/discrete-manufacturing/ojas-automative-hero.jpg";
-import automotiveSubImg from "@/assets/Industries/discrete-manufacturing/ojas-automative-sub.jpg";
-import automotiveCardImg from "@/assets/Industries/discrete-manufacturing/ojas-automotive-card.jpg";
+import automotiveHeroImg from "@/assets/Industries/discrete-manufacturing/ojas-automative-hero.webp";
+import automotiveSubImg from "@/assets/Industries/discrete-manufacturing/ojas-automative-sub.webp";
+import automotiveCardImg from "@/assets/Industries/discrete-manufacturing/ojas-automotive-card.webp";
 
-import cleanEnergyCardImg from "@/assets/Industries/discrete-manufacturing/ojas-cleanenergy-card.jpeg";
-import cleanEnergySubImg from "@/assets/Industries/discrete-manufacturing/ojas-cleanenergy-sub.jpg";
+import cleanEnergyCardImg from "@/assets/Industries/discrete-manufacturing/ojas-cleanenergy-card.webp";
+import cleanEnergySubImg from "@/assets/Industries/discrete-manufacturing/ojas-cleanenergy-sub.webp";
 
-import consumerAppliancesCardImg from "@/assets/Industries/discrete-manufacturing/ojas-consumerapplns-card.jpg";
+import consumerAppliancesCardImg from "@/assets/Industries/discrete-manufacturing/ojas-consumerapplns-card.webp";
 
-import fabricationSubImg from "@/assets/Industries/discrete-manufacturing/ojas-fabric-sub.jpg";
-import fabricationCardImg from "@/assets/Industries/discrete-manufacturing/ojas-fabrication-card.jpeg";
+import fabricationSubImg from "@/assets/Industries/discrete-manufacturing/ojas-fabric-sub.webp";
+import fabricationCardImg from "@/assets/Industries/discrete-manufacturing/ojas-fabrication-card.webp";
 
-import industrialCardImg from "@/assets/Industries/discrete-manufacturing/ojas-industrial-card.jpg";
+import industrialCardImg from "@/assets/Industries/discrete-manufacturing/ojas-industrial-card.webp";
 
-import industryHeroImg from "@/assets/Industries/discrete-manufacturing/ojas-industry-hero.jpg";
+import industryHeroImg from "@/assets/Industries/discrete-manufacturing/ojas-industry-hero.webp";
 
-import medicalCardImg from "@/assets/Industries/discrete-manufacturing/ojas-medical-card.jpg";
-import medicalSubImg from "@/assets/Industries/discrete-manufacturing/ojas-medical-sub.jpg";
+import medicalCardImg from "@/assets/Industries/discrete-manufacturing/ojas-medical-card.webp";
+import medicalSubImg from "@/assets/Industries/discrete-manufacturing/ojas-medical-sub.webp";
 
-import semiconductorCardImg from "@/assets/Industries/discrete-manufacturing/ojas-semiconducter-card.jpg";
-import semiconductorHeroImg from "@/assets/Industries/discrete-manufacturing/ojas-semiconductor-hero.jpg";
-import semiconductorSubImg from "@/assets/Industries/discrete-manufacturing/ojas-semiconductor-sub.jpg";
+import semiconductorCardImg from "@/assets/Industries/discrete-manufacturing/ojas-semiconducter-card.webp";
+import semiconductorHeroImg from "@/assets/Industries/discrete-manufacturing/ojas-semiconductor-hero.webp";
+import semiconductorSubImg from "@/assets/Industries/discrete-manufacturing/ojas-semiconductor-sub.webp";
 
-import shipbuildingCardImg from "@/assets/Industries/discrete-manufacturing/ojas-shipbuilding-card.jpg";
-import shipbuildingSubImg from "@/assets/Industries/discrete-manufacturing/ojas-shipbuilding-sub.jpg";
+import shipbuildingCardImg from "@/assets/Industries/discrete-manufacturing/ojas-shipbuilding-card.webp";
+import shipbuildingSubImg from "@/assets/Industries/discrete-manufacturing/ojas-shipbuilding-sub.webp";
 
-import agriCardImg from "@/assets/Industries/process-manufacturing/ojas-agri-card.jpg";
-import agriHeroImg from "@/assets/Industries/process-manufacturing/ojas-agri-hero.jpg";
-import agriSubImg from "@/assets/Industries/process-manufacturing/ojas-agri-sub.jpg";
+import agriCardImg from "@/assets/Industries/process-manufacturing/ojas-agri-card.webp";
+import agriHeroImg from "@/assets/Industries/process-manufacturing/ojas-agri-hero.webp";
+import agriSubImg from "@/assets/Industries/process-manufacturing/ojas-agri-sub.webp";
 
-import cementCardImg from "@/assets/Industries/process-manufacturing/ojas-cement-card.jpg";
-import cementHeroImg from "@/assets/Industries/process-manufacturing/ojas-cement-hero.jpg";
-import cementSubImg from "@/assets/Industries/process-manufacturing/ojas-cement-sub.jpg";
+import cementCardImg from "@/assets/Industries/process-manufacturing/ojas-cement-card.webp";
+import cementHeroImg from "@/assets/Industries/process-manufacturing/ojas-cement-hero.webp";
+import cementSubImg from "@/assets/Industries/process-manufacturing/ojas-cement-sub.webp";
 
-import chemicalCardImg from "@/assets/Industries/process-manufacturing/ojas-chemical-card.jpg";
-import chemicalSubImg from "@/assets/Industries/process-manufacturing/ojas-chemical-sub.jpg";
+import chemicalCardImg from "@/assets/Industries/process-manufacturing/ojas-chemical-card.webp";
+import chemicalSubImg from "@/assets/Industries/process-manufacturing/ojas-chemical-sub.webp";
 
-import cpgCardImg from "@/assets/Industries/process-manufacturing/ojas-cpg-card.jpg";
-import cpgSubImg from "@/assets/Industries/process-manufacturing/ojas-cpg-sub.jpg";
+import cpgCardImg from "@/assets/Industries/process-manufacturing/ojas-cpg-card.webp";
+import cpgSubImg from "@/assets/Industries/process-manufacturing/ojas-cpg-sub.webp";
 
-import oilCardImg from "@/assets/Industries/process-manufacturing/ojas-oil-card.jpg";
-import oilHeroImg from "@/assets/Industries/process-manufacturing/ojas-oil-hero.jpg";
+import oilCardImg from "@/assets/Industries/process-manufacturing/ojas-oil-card.webp";
+import oilHeroImg from "@/assets/Industries/process-manufacturing/ojas-oil-hero.webp";
 
-import oisSubImg from "@/assets/Industries/process-manufacturing/ojas-ois-sub.jpg";
+import oisSubImg from "@/assets/Industries/process-manufacturing/ojas-ois-sub.webp";
 
-import paperCardImg from "@/assets/Industries/process-manufacturing/ojas-paper-card.jpg";
-import paperSubImg from "@/assets/Industries/process-manufacturing/ojas-paper-sub.jpg";
+import paperCardImg from "@/assets/Industries/process-manufacturing/ojas-paper-card.webp";
+import paperSubImg from "@/assets/Industries/process-manufacturing/ojas-paper-sub.webp";
 
-import pharmaCardImg from "@/assets/Industries/process-manufacturing/ojas-pharma-card.jpg";
-import pharmaSubImg from "@/assets/Industries/process-manufacturing/ojas-pharma-sub.jpg";
+import pharmaCardImg from "@/assets/Industries/process-manufacturing/ojas-pharma-card.webp";
+import pharmaSubImg from "@/assets/Industries/process-manufacturing/ojas-pharma-sub.webp";
 
-import plasticCardImg from "@/assets/Industries/process-manufacturing/ojas-plastic-card.jpg";
-import plasticSubImg from "@/assets/Industries/process-manufacturing/ojas-plastic-sub.jpg";
+import plasticCardImg from "@/assets/Industries/process-manufacturing/ojas-plastic-card.webp";
+import plasticSubImg from "@/assets/Industries/process-manufacturing/ojas-plastic-sub.webp";
 
-import smeltCardImg from "@/assets/Industries/process-manufacturing/ojas-smelt-card.jpg";
-import smeltHeroImg from "@/assets/Industries/process-manufacturing/ojas-smelt-hero.jpg";
-import smeltSubImg from "@/assets/Industries/process-manufacturing/ojas-smelt-sub.jpg";
+import smeltCardImg from "@/assets/Industries/process-manufacturing/ojas-smelt-card.webp";
+import smeltHeroImg from "@/assets/Industries/process-manufacturing/ojas-smelt-hero.webp";
+import smeltSubImg from "@/assets/Industries/process-manufacturing/ojas-smelt-sub.webp";
 
-import solarCardImg from "@/assets/Industries/process-manufacturing/ojas-solar-card.jpg";
-import solarHeroImg from "@/assets/Industries/process-manufacturing/ojas-solar-hero.jpg";
-import solarSubImg from "@/assets/Industries/process-manufacturing/ojas-solar-sub.jpg";
+import solarCardImg from "@/assets/Industries/process-manufacturing/ojas-solar-card.webp";
+import solarHeroImg from "@/assets/Industries/process-manufacturing/ojas-solar-hero.webp";
+import solarSubImg from "@/assets/Industries/process-manufacturing/ojas-solar-sub.webp";
 
-import textileCardImg from "@/assets/Industries/process-manufacturing/ojas-texttile-card.jpg";
-import textileSubImg from "@/assets/Industries/process-manufacturing/ojas-texttile-sub.jpg";
+import textileCardImg from "@/assets/Industries/process-manufacturing/ojas-texttile-card.webp";
+import textileSubImg from "@/assets/Industries/process-manufacturing/ojas-texttile-sub.webp";
 
 
-import governCardImg from "@/assets/Industries/smart-cities/ojas-govern-card.jpg";
-import governHeroImg from "@/assets/Industries/smart-cities/ojas-govern-hero.jpg";
-import governSubImg from "@/assets/Industries/smart-cities/ojas-govern-sub.jpg";
+import governCardImg from "@/assets/Industries/smart-cities/ojas-govern-card.webp";
+import governHeroImg from "@/assets/Industries/smart-cities/ojas-govern-hero.webp";
+import governSubImg from "@/assets/Industries/smart-cities/ojas-govern-sub.webp";
 
-import smbuildCardImg from "@/assets/Industries/smart-cities/ojas-smbuild-card.jpg";
-import smbuildHeroImg from "@/assets/Industries/smart-cities/ojas-smbuild-hero.jpg";
+import smbuildCardImg from "@/assets/Industries/smart-cities/ojas-smbuild-card.webp";
+import smbuildHeroImg from "@/assets/Industries/smart-cities/ojas-smbuild-hero.webp";
 
-import smeduCardImg from "@/assets/Industries/smart-cities/ojas-smedu-card.jpg";
-import smeduSubImg from "@/assets/Industries/smart-cities/ojas-smedu-sub.jpg";
+import smeduCardImg from "@/assets/Industries/smart-cities/ojas-smedu-card.webp";
+import smeduSubImg from "@/assets/Industries/smart-cities/ojas-smedu-sub.webp";
 
-import smenergyCardImg from "@/assets/Industries/smart-cities/ojas-smenergy-card.jpg";
-import smenergySubImg from "@/assets/Industries/smart-cities/ojas-smenergy-sub.jpg";
+import smenergyCardImg from "@/assets/Industries/smart-cities/ojas-smenergy-card.webp";
+import smenergySubImg from "@/assets/Industries/smart-cities/ojas-smenergy-sub.webp";
 
-import smretailCardImg from "@/assets/Industries/smart-cities/ojas-smretail-card.jpg";
-import smretailSubImg from "@/assets/Industries/smart-cities/ojas-smretail-sub.jpg";
+import smretailCardImg from "@/assets/Industries/smart-cities/ojas-smretail-card.webp";
+import smretailSubImg from "@/assets/Industries/smart-cities/ojas-smretail-sub.webp";
 
-import smtransCardImg from "@/assets/Industries/smart-cities/ojas-smtrans-card.jpg";
-import smtransSubImg from "@/assets/Industries/smart-cities/ojas-smtrans-sub.jpg";
+import smtransCardImg from "@/assets/Industries/smart-cities/ojas-smtrans-card.webp";
+import smtransSubImg from "@/assets/Industries/smart-cities/ojas-smtrans-sub.webp";
 
-import smwasteCardImg from "@/assets/Industries/smart-cities/ojas-smwaste-card.jpg";
-import smwasteSubImg from "@/assets/Industries/smart-cities/ojas-smwaste-sub.jpg";
+import smwasteCardImg from "@/assets/Industries/smart-cities/ojas-smwaste-card.webp";
+import smwasteSubImg from "@/assets/Industries/smart-cities/ojas-smwaste-sub.webp";
 
-import smwaterHeroImg from "@/assets/Industries/smart-cities/ojas-smwater-hero.jpg";
-import smwaterSubImg from "@/assets/Industries/smart-cities/ojas-smwater-sub.jpg";
+import smwaterHeroImg from "@/assets/Industries/smart-cities/ojas-smwater-hero.webp";
+import smwaterSubImg from "@/assets/Industries/smart-cities/ojas-smwater-sub.webp";
 
-import surveillanceCardImg from "@/assets/Industries/smart-cities/ojas-surveillance-card.jpg";
-import surveillanceSubImg from "@/assets/Industries/smart-cities/ojas-surveillance-sub.jpeg";
+import surveillanceCardImg from "@/assets/Industries/smart-cities/ojas-surveillance-card.webp";
+import surveillanceSubImg from "@/assets/Industries/smart-cities/ojas-surveillance-sub.webp";
 // =========================
 // Technology — Cards
 // =========================
-import autoCardImg from "@/assets/Industries/tech-lisc/ojas-auto-card.jpg";
-import iotCardImg from "@/assets/Industries/tech-lisc/ojas-iot-card.jpg";
-import kepwareCardImg from "@/assets/Industries/tech-lisc/ojas-kepware-card.jpg";
-import litmusCardImg from "@/assets/Industries/tech-lisc/ojas-litmus-card.jpg";
-import nvidiaCardImg from "@/assets/Industries/tech-lisc/ojas-nvidia-card.jpg";
-import techindustryCardImg from "@/assets/Industries/tech-lisc/ojas-techindustry-card.jpg";
+import autoCardImg from "@/assets/Industries/tech-lisc/ojas-auto-card.webp";
+import iotCardImg from "@/assets/Industries/tech-lisc/ojas-iot-card.webp";
+import kepwareCardImg from "@/assets/Industries/tech-lisc/ojas-kepware-card.webp";
+import litmusCardImg from "@/assets/Industries/tech-lisc/ojas-litmus-card.webp";
+import nvidiaCardImg from "@/assets/Industries/tech-lisc/ojas-nvidia-card.webp";
+import techindustryCardImg from "@/assets/Industries/tech-lisc/ojas-techindustry-card.webp";
 
 // =========================
 // Technology — Hero / Sub
 // =========================
-import autoSubImg from "@/assets/Industries/tech-lisc/ojas-auto-sub.jpg";
+import autoSubImg from "@/assets/Industries/tech-lisc/ojas-auto-sub.webp";
 
-import iotHeroImg from "@/assets/Industries/tech-lisc/ojas-iot-hero.jpg";
-import iotSubImg from "@/assets/Industries/tech-lisc/ojas-iot-sub.jpg";
+import iotHeroImg from "@/assets/Industries/tech-lisc/ojas-iot-hero.webp";
+import iotSubImg from "@/assets/Industries/tech-lisc/ojas-iot-sub.webp";
 
-import kepwareHeroImg from "@/assets/Industries/tech-lisc/ojas-kepware-hero.jpg";
-import kepwareSubImg from "@/assets/Industries/tech-lisc/ojas-kepware-sub.jpg";
+import kepwareHeroImg from "@/assets/Industries/tech-lisc/ojas-kepware-hero.webp";
+import kepwareSubImg from "@/assets/Industries/tech-lisc/ojas-kepware-sub.webp";
 
-import litmusSubImg from "@/assets/Industries/tech-lisc/ojas-litmus-sub.jpg";
+import litmusSubImg from "@/assets/Industries/tech-lisc/ojas-litmus-sub.webp";
 
-import nvidiaSubImg from "@/assets/Industries/tech-lisc/ojas-nvidia-sub.jpg";
+import nvidiaSubImg from "@/assets/Industries/tech-lisc/ojas-nvidia-sub.webp";
 
-import techindustryHeroImg from "@/assets/Industries/tech-lisc/ojas-techindustry-hero.jpg";
+import techindustryHeroImg from "@/assets/Industries/tech-lisc/ojas-techindustry-hero.webp";
 
 // Centralized, route-driven content for the premium Industry Subsection detail
 // pages. ONE reusable template (IndustrySubsectionPage) + this data = every
