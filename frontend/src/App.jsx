@@ -2,30 +2,18 @@ import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import "@/App.css";
 import Layout from "@/layouts/Layout";
 import Home from "@/pages/Home";
-import PlaceholderPage from "@/pages/PlaceholderPage";
-import PlatformsOverview from "@/pages/PlatformsOverview";
-import PlatformConnect from "@/pages/PlatformConnect";
 import Contact from "@/pages/Contact";
 import About from "@/pages/About";
-import SolutionsOverview from "@/pages/SolutionsOverview";
-import RdInnovationOverview from "@/pages/RdInnovationOverview";
 import { ContactDialogProvider } from "@/components/ContactDialog";
 import InitialLoader from "@/components/InitialLoader";
 import TaxonomyLeaf from "@/pages/TaxonomyLeaf";
 import TaxonomyGroupOverview from "@/pages/TaxonomyGroupOverview";
 import CaseStudyDetail from "@/pages/CaseStudyDetail";
+import LaaSPage from "@/pages/LaaSPage";
+import EcosystemOverview from "@/pages/EcosystemOverview";
+import EcosystemDetail from "@/pages/EcosystemDetail";
+import { LAAS_PATH } from "@/data/laas";
 import { INDUSTRIES_NAV, TECHNOLOGIES_NAV } from "@/constants/navigation";
-
-// Preserved sub-routes for the older sitemap (Platforms / Solutions / R&D).
-// They are hidden from the navbar but the URLs still resolve.
-const platformRoutes = ["connect", "vision", "insight", "predict", "twin", "edge", "fleet"];
-const solutionRoutes = [
-  "physical-ai", "smart-factory", "ai-quality-inspection", "predictive-operations",
-  "worker-safety", "autonomous-material-movement", "energy-intelligence",
-];
-const researchRoutes = [
-  "physical-ai", "humanoid-training", "drone-analytics", "agv-amr", "autonomous-robotics", "emerging-technologies",
-];
 
 function App() {
   return (
@@ -40,6 +28,8 @@ function App() {
               The bare /industries and /technologies overview pages are intentionally
               hidden — they redirect to their first group so the overview is never shown. */}
           <Route path="/industries" element={<Navigate to={`/industries/${INDUSTRIES_NAV.groups[0].slug}`} replace />} />
+          {/* LaaS – Lab as a Service, nested under Electronics & Semiconductors */}
+          <Route path={LAAS_PATH} element={<LaaSPage />} />
           <Route path="/industries/:groupSlug" element={<TaxonomyGroupOverview nav={INDUSTRIES_NAV} />} />
           <Route path="/industries/:groupSlug/:itemSlug" element={<TaxonomyLeaf nav={INDUSTRIES_NAV} />} />
 
@@ -50,24 +40,17 @@ function App() {
           {/* Reusable data-driven case-study detail template */}
           <Route path="/case-studies/:slug" element={<CaseStudyDetail />} />
 
+          {/* Technology Partners & Industrial Ecosystem */}
+          <Route path="/ecosystem" element={<EcosystemOverview />} />
+          <Route path="/ecosystem/:slug" element={<EcosystemDetail />} />
+
           <Route path="/about" element={<About />} />
           <Route path="/contact" element={<Contact />} />
 
-          {/* Preserved older routes (hidden from navbar) */}
-          <Route path="/platforms" element={<PlatformsOverview />} />
-          {platformRoutes.map((item) => (
-            item === "connect"
-              ? <Route key={item} path={`/platforms/${item}`} element={<PlatformConnect />} />
-              : <Route key={item} path={`/platforms/${item}`} element={<PlaceholderPage section="Platforms" title={item} />} />
-          ))}
-          <Route path="/solutions" element={<SolutionsOverview />} />
-          {solutionRoutes.map((item) => (
-            <Route key={item} path={`/solutions/${item}`} element={<PlaceholderPage section="Solutions" title={item} />} />
-          ))}
-          <Route path="/rd-innovation" element={<RdInnovationOverview />} />
-          {researchRoutes.map((item) => (
-            <Route key={item} path={`/rd-innovation/${item}`} element={<PlaceholderPage section="R&D / Innovation" title={item} />} />
-          ))}
+          {/* Legacy URLs: redirect to the live sections so no placeholder pages remain */}
+          <Route path="/platforms/*" element={<Navigate to="/technologies" replace />} />
+          <Route path="/solutions/*" element={<Navigate to="/technologies" replace />} />
+          <Route path="/rd-innovation/*" element={<Navigate to="/technologies" replace />} />
 
           <Route path="*" element={<Navigate to="/" replace />} />
         </Route>

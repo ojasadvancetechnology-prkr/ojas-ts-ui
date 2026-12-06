@@ -1,77 +1,36 @@
-import { Link } from "react-router-dom";
-import {
-  Mail,
-  Phone,
-  MessageCircle,
-  MapPin,
-} from "lucide-react";
+import { Mail, MapPin } from "lucide-react";
 import { EnquiryForm } from "@/components/ContactDialog";
+import usePageTitle from "@/lib/usePageTitle";
+import { CONTACT, PLACEHOLDERS } from "@/constants/contact";
 
-const LinkedinIcon = (props) => (
-  <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true" {...props}>
-    <path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.22 8h4.56v14H.22V8zm7.4 0h4.37v1.92h.06c.61-1.15 2.1-2.37 4.32-2.37 4.62 0 5.47 3.04 5.47 7v7.45h-4.55v-6.6c0-1.57-.03-3.6-2.2-3.6-2.2 0-2.54 1.72-2.54 3.5V22H7.62V8z" />
-  </svg>
-);
+import { LinkedinIcon, TwitterIcon, GithubIcon, InstagramIcon } from "@/components/SocialIcons";
 
-const TwitterIcon = (props) => (
-  <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true" {...props}>
-    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.451-6.231zm-1.161 17.52h1.833L7.084 4.126H5.117L17.083 19.77z" />
-  </svg>
-);
-
-const GithubIcon = (props) => (
-  <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true" {...props}>
-    <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2.17c-3.2.7-3.87-1.37-3.87-1.37-.52-1.32-1.28-1.67-1.28-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.18 1.75 1.18 1.03 1.76 2.7 1.25 3.35.95.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.18-3.1-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.16 1.19.92-.26 1.9-.39 2.88-.39.98 0 1.96.13 2.88.39 2.2-1.5 3.16-1.19 3.16-1.19.62 1.59.23 2.76.11 3.05.73.81 1.18 1.84 1.18 3.1 0 4.43-2.69 5.4-5.25 5.69.41.36.78 1.05.78 2.12v3.14c0 .31.21.67.8.55C20.22 21.39 23.5 17.07 23.5 12 23.5 5.65 18.35.5 12 .5z" />
-  </svg>
-);
-
-const InstagramIcon = (props) => (
-  <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>
-    <rect x="3" y="3" width="18" height="18" rx="5" />
-    <circle cx="12" cy="12" r="4" />
-    <circle cx="17.5" cy="6.5" r=".7" fill="currentColor" stroke="none" />
-  </svg>
-);
-
-const contactChannels = [
-  {
-    icon: Mail,
-    label: "Email",
-    value: "contact@ojas-ts.com",
-    href: null,
-    testid: "contact-email",
-  },
-  {
-    icon: Phone,
-    label: "Phone",
-    value: "+91 95532 13579",
-    href: "tel:+919553213579",
-    testid: "contact-phone",
-  },
-  {
-    icon: MessageCircle,
-    label: "WhatsApp",
-    value: "+91 95532 13579",
-    href: "https://wa.me/919553213579?text=Hello%20OJAS%20team%2C%20I%E2%80%99m%20interested%20in%20learning%20more%20about%20your%20Physical%20AI%20and%20autonomous%20systems%20solutions.",
-    testid: "contact-whatsapp",
-  },
-  {
+const buildChannels = () => [
+  { icon: Mail, label: "Email", value: CONTACT.email || PLACEHOLDERS.email, href: CONTACT.email ? `mailto:${CONTACT.email}` : null, testid: "contact-email", placeholder: !CONTACT.email },
+  ...CONTACT.addresses.map((address) => ({
     icon: MapPin,
-    label: "Studio",
-    value: "10 Ubi Cresent, #07-52 Ubi Techpark, Singapore 408564",
-    href: "https://maps.app.goo.gl/y63nTnnGZuNVQE5q7",
-    testid: "contact-location",
-  },
+    label: address.label,
+    flagImage: address.flagImage,
+    flagAlt: address.flagAlt,
+    value: address.value,
+    href: address.mapUrl || null,
+    testid: `contact-location-${address.id}`,
+    placeholder: false,
+  })),
 ];
 
-const socialLinks = [
-  { icon: LinkedinIcon, label: "LinkedIn", href: "https://linkedin.com", testid: "contact-linkedin" },
-  { icon: TwitterIcon, label: "Twitter / X", href: "https://twitter.com", testid: "contact-twitter" },
-  { icon: GithubIcon, label: "GitHub", href: "https://github.com", testid: "contact-github" },
-  { icon: InstagramIcon, label: "Instagram", href: "https://instagram.com", testid: "contact-instagram" },
-];
+const buildSocials = () =>
+  [
+    { icon: LinkedinIcon, label: "LinkedIn", href: CONTACT.social.linkedin, testid: "contact-linkedin" },
+    { icon: TwitterIcon, label: "X (Twitter)", href: CONTACT.social.x, testid: "contact-twitter" },
+    { icon: GithubIcon, label: "GitHub", href: CONTACT.social.github, testid: "contact-github" },
+    { icon: InstagramIcon, label: "Instagram", href: CONTACT.social.instagram, testid: "contact-instagram" },
+  ].filter((item) => item.href || item.label === "LinkedIn" || item.label === "Instagram");
 
 export default function Contact() {
+  usePageTitle("Contact", "Contact OJAS for industrial automation, AI, edge computing, robotics and semiconductor Lab as a Service enquiries.");
+  const contactChannels = buildChannels();
+  const socialLinks = buildSocials();
   return (
     <div className="contact-page" data-testid="contact-page">
       {/* INTRO */}
@@ -128,17 +87,20 @@ export default function Contact() {
           </p>
 
           <ul className="contact-channels">
-            {contactChannels.map(({ icon: Icon, label, value, href, testid }) => (
+            {contactChannels.map(({ icon: Icon, label, flagImage, flagAlt, value, href, testid, placeholder }) => (
               <li key={label} data-testid={testid}>
                 <span className="contact-channel-icon">
                   <Icon size={17} />
                 </span>
                 <div className="contact-channel-body">
-                  <span className="contact-channel-label">{label}</span>
-                  {href ? (
-                    <a href={href}>{value}</a>
+                  <span className="contact-channel-label">
+                    {flagImage && <img className="contact-address-flag" src={flagImage} alt={flagAlt} />}
+                    {label}
+                  </span>
+                  {href && !placeholder ? (
+                    <a href={href} {...(href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{value}</a>
                   ) : (
-                    <span className="contact-channel-value">{value}</span>
+                    <span className={`contact-channel-value${placeholder ? " contact-placeholder" : ""}`}>{value}</span>
                   )}
                 </div>
               </li>
@@ -149,16 +111,15 @@ export default function Contact() {
             <span className="contact-socials-label">Follow OJAS</span>
             <div className="contact-socials-list">
               {socialLinks.map(({ icon: Icon, label, href, testid }) => (
-                <a
-                  key={label}
-                  href={href}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label={label}
-                  data-testid={testid}
-                >
-                  <Icon />
-                </a>
+                href ? (
+                  <a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={label} title={label} data-testid={testid}>
+                    <Icon />
+                  </a>
+                ) : (
+                  <span key={label} className="social-icon-pending" aria-label={label} aria-disabled="true" title={`${label} — link pending`} data-testid={testid}>
+                    <Icon />
+                  </span>
+                )
               ))}
             </div>
           </div>
@@ -166,6 +127,31 @@ export default function Contact() {
 
         {/* Right — form */}
         <EnquiryForm testIdPrefix="contact" />
+      </section>
+
+      {/* MAP */}
+      <section className="contact-map" data-testid="contact-map" aria-label="Company location">
+        {CONTACT.mapEmbedUrl ? (
+          <iframe
+            title="OJAS location on Google Maps"
+            src={CONTACT.mapEmbedUrl}
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            allowFullScreen
+          />
+        ) : (
+          <div className="contact-map-placeholder">
+            <MapPin size={26} />
+            <strong>OJAS India Location</strong>
+            {CONTACT.mapUrl ? (
+              <a className="contact-map-link" href={CONTACT.mapUrl} target="_blank" rel="noopener noreferrer" data-testid="contact-map-link">
+                View on Google Maps
+              </a>
+            ) : (
+              <span className="contact-placeholder">[Map location – to be provided]</span>
+            )}
+          </div>
+        )}
       </section>
 
       {/* FINAL CTA */}
