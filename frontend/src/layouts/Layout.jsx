@@ -2,6 +2,8 @@ import { useEffect } from "react";
 import { Outlet, useLocation } from "react-router-dom";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import Img from "@/components/Img";
+import banner from "@/assets/ojas-banner.webp";
 
 const REVEAL_SELECTORS = [
   ".hero-content .eyebrow",
@@ -134,6 +136,9 @@ export default function Layout() {
       <main className="page-main" data-testid="page-main" key={location.pathname}>
         <Outlet />
       </main>
+      <div className="closing-banner" data-testid="closing-banner">
+        <Img src={banner} alt="OJAS humanoid robot leading an AI-powered smart factory" loading="lazy" />
+      </div>
       <Footer />
     </div>
   );
