@@ -117,34 +117,11 @@ export default function Navbar() {
                                   </Link>
                                 </li>
                               ))}
-                              {group.partners?.map((partner) => (
-                                <li key={partner.path}>
-                                  <Link
-                                    to={partner.path}
-                                    data-testid={`dropdown-partner-${partner.path.split("/").pop()}`}
-                                  >
-                                    {partner.label}
-                                  </Link>
-                                </li>
-                              ))}
                             </ul>
                           </div>
                         </div>
                       );
                     })}
-                    {data.extraLinks?.map((link) => (
-                      <div className="mega-group" key={link.path}>
-                        <div className="mega-group-row">
-                          <Link
-                            to={link.path}
-                            className="mega-group-link"
-                            data-testid={`dropdown-extra-${link.label.toLowerCase()}`}
-                          >
-                            {link.label}
-                          </Link>
-                        </div>
-                      </div>
-                    ))}
                   </div>
                 </div>
               )}
@@ -219,33 +196,11 @@ export default function Navbar() {
                               {item.label}
                             </Link>
                           ))}
-                          {group.partners?.map((partner) => (
-                            <Link
-                              key={partner.path}
-                              to={partner.path}
-                              data-testid={`mobile-partner-${partner.path.split("/").pop()}`}
-                            >
-                              {partner.label}
-                            </Link>
-                          ))}
                         </div>
                       </div>
                     </div>
                   );
                 })}
-                {data.extraLinks?.map((link) => (
-                  <div className="mobile-group" key={link.path}>
-                    <div className="mobile-group-row">
-                      <Link
-                        to={link.path}
-                        className="mobile-group-link"
-                        data-testid={`mobile-extra-${link.label.toLowerCase()}`}
-                      >
-                        {link.label}
-                      </Link>
-                    </div>
-                  </div>
-                ))}
               </div>
             </div>
           ))}

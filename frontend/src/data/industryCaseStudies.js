@@ -14,6 +14,12 @@ import pmCs2 from "@/assets/Industries/process-manufacturing/ojas-pm-cs2.webp";
 import pmCs3 from "@/assets/Industries/process-manufacturing/ojas-ps-cs3.webp";
 import pmCs4 from "@/assets/Industries/process-manufacturing/ojas-ps-cs4.webp";
 
+import scCs1 from "@/assets/Industries/smart-cities/ojas-sc-cs1.webp";
+import scCs2 from "@/assets/Industries/smart-cities/ojas-sc-cs2.webp";
+import scCs3 from "@/assets/Industries/smart-cities/ojas-sc-cs3.webp";
+import scCs4 from "@/assets/Industries/smart-cities/ojas-sc-cs4.webp";
+
+
 const U = (id) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=1600&q=80`;
 
 export const INDUSTRY_CASE_STUDIES = {
@@ -183,6 +189,99 @@ export const INDUSTRY_CASE_STUDIES = {
     ],
   },
 
+  "smart-cities": {
+    groupLabel: "Smart Cities",
+    items: [
+      {
+        slug: "smart-public-safety",
+        number: "01",
+        sector: "Smart Public Safety",
+        title: "AI-Powered Smart Public Safety",
+        focus: ["Computer Vision", "Edge AI", "Video Analytics"],
+        description:
+          "Edge AI-powered video analytics continuously analyzes camera feeds to identify predefined events and anomalies in real time.",
+        image: scCs1,
+        challenge:
+          "Large public spaces generate enormous volumes of video data. Conventional surveillance requires continuous human monitoring, making it difficult to identify important events quickly.",
+        solution:
+          "OJAS deploys Edge AI-powered video analytics that continuously analyzes camera feeds and identifies predefined events or anomalies in real time. The system enables security teams to focus on events requiring attention rather than continuously monitoring every camera.",
+        impact: [
+          "Real-time event detection",
+          "Reduced dependence on manual monitoring",
+          "Faster incident response",
+          "Intelligent surveillance",
+          "Improved public safety visibility",
+        ],
+        technologies: ["Computer Vision", "Edge AI", "Video Analytics", "AI"],
+      },
+      {
+        slug: "smart-water-network-monitoring",
+        number: "02",
+        sector: "Smart Water Management",
+        title: "Smart Water Network Monitoring",
+        focus: ["IoT", "Edge Analytics", "Predictive Intelligence"],
+        description:
+          "Distributed sensors and meters are connected through IoT and Edge Analytics to identify abnormal consumption, potential leaks and infrastructure anomalies.",
+        image: scCs2,
+        challenge:
+          "Water distribution networks span large geographic areas and contain extensive infrastructure. Detecting leaks, abnormal consumption and infrastructure issues quickly can be difficult.",
+        solution:
+          "OJAS connects distributed sensors and meters through an IoT and Edge Analytics platform. Real-time data is analyzed to identify abnormal consumption patterns, potential leaks and infrastructure anomalies.",
+        impact: [
+          "Faster anomaly detection",
+          "Improved network visibility",
+          "Reduced water loss",
+          "Better infrastructure monitoring",
+          "Data-driven maintenance",
+        ],
+        technologies: ["IoT", "Edge Computing", "Analytics", "AI"],
+      },
+      {
+        slug: "intelligent-traffic-mobility-analytics",
+        number: "03",
+        sector: "Smart Mobility & Transport",
+        title: "Intelligent Traffic & Mobility Analytics",
+        focus: ["Computer Vision", "Edge AI", "Mobility Analytics"],
+        description:
+          "AI-powered traffic and video analytics monitor vehicle movement, congestion and traffic conditions in real time.",
+        image: scCs3,
+        challenge:
+          "Growing traffic volumes create congestion, safety issues and inefficient utilization of urban road infrastructure.",
+        solution:
+          "OJAS uses AI-powered traffic and video analytics to monitor vehicle movement, congestion patterns and traffic conditions in real time. Edge-based processing enables rapid analysis without requiring all video data to be transferred to a centralized platform.",
+        impact: [
+          "Real-time traffic visibility",
+          "Improved congestion monitoring",
+          "Better road utilization insights",
+          "Faster identification of incidents",
+          "Data-driven mobility planning",
+        ],
+        technologies: ["Computer Vision", "Edge AI", "Traffic Analytics", "IoT"],
+      },
+      {
+        slug: "smart-building-intelligence",
+        number: "04",
+        sector: "Smart Infrastructure & Buildings",
+        title: "Smart Building Intelligence",
+        focus: ["IoT", "Edge AI", "Digital Twins", "Energy Analytics"],
+        description:
+          "Building systems and sensor networks are connected into an intelligent operations platform for energy, occupancy and equipment intelligence.",
+        image: scCs4,
+        challenge:
+          "Large buildings contain multiple independent systems for HVAC, lighting, security, energy and occupancy. Lack of unified operational intelligence makes optimization difficult.",
+        solution:
+          "OJAS connects building systems and sensor networks into an intelligent building operations platform. Real-time occupancy, energy and equipment data are analyzed to optimize building performance and identify abnormal conditions.",
+        impact: [
+          "Improved building visibility",
+          "Energy optimization",
+          "Predictive maintenance",
+          "Better occupancy utilization",
+          "Enhanced operational efficiency",
+        ],
+        technologies: ["IoT", "Edge AI", "Digital Twins", "Building Automation", "Analytics"],
+      },
+    ],
+  },
 };
 
 export const getCaseStudies = (groupSlug) => INDUSTRY_CASE_STUDIES[groupSlug] || null;

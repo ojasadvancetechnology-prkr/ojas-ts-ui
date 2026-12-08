@@ -2,11 +2,6 @@ import Img from "@/components/Img";
 import { Link } from "react-router-dom";
 import { ArrowRight, Radio, BrainCircuit, Zap, Sparkles, CheckCircle2 } from "lucide-react";
 import { TalkToOjasButton } from "@/components/ContactDialog";
-import founderImage from "@/assets/team/ojas-co-founder-md-square.webp";
-import technologyHeadImage from "@/assets/team/basavaraj-jacket-filled.webp";
-import advisorImage from "@/assets/team/sriram-natural-shoulders.webp";
-import deliveryHeadImage from "@/assets/team/dhananjay-natural-shoulders.webp";
-import allianceHeadImage from "@/assets/team/ojas-head-alliance.webp";
 
 const philosophy = [
   {
@@ -43,34 +38,32 @@ const whoWeAreHighlights = [
 
 const leadership = [
   {
-    name: "Sudarsan",
-    role: "Co-Founder & MD",
-    image: founderImage,
-    bio: "Co-founder and Managing Director of OJAS, guiding strategy, operations and customer partnerships across industrial automation, edge AI and semiconductors.",
+    name: "Dr. Aarav Menon",
+    role: "Founder & Chief Executive",
+    image:
+      "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=800&q=80",
+    bio: "Two decades bridging industrial robotics, autonomy and applied research. Sets the direction for how OJAS turns science into deployed systems.",
   },
   {
-    name: "Basavaraj",
-    role: "Head-Technology",
-    image: technologyHeadImage,
-    bio: "Over 20+ years of experience in Numerical technology, Model based engineering, Product development, Predictive maintenance, Industry 4.0 & Digital twin technologies",
+    name: "Ishani Rao",
+    role: "Chief Technology Officer",
+    image:
+      "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=800&q=80",
+    bio: "Architect of the OJAS platform stack. Leads engineering across perception, edge compute and autonomous fleet coordination.",
   },
   {
-    name: "Sriram Thota",
-    role: "Strategic Advisor",
-    image: advisorImage,
-    bio: "Guides OJAS on long-term strategy, market direction and industrial partnerships. Advises the leadership team on technology roadmap, go-to-market and scale-up decisions, bringing an independent, experienced perspective.",
+    name: "Rohan Iyer",
+    role: "Head of Research",
+    image:
+      "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=80",
+    bio: "Drives the R&D agenda across humanoid training, drone analytics and emerging autonomy. Keeps frontier ideas grounded in usefulness.",
   },
   {
-    name: "Dhananjay",
-    role: "Head-Delivery",
-    image: deliveryHeadImage,
-    bio: "Over 22+ years of experience in Numerical technology, Model based engineering, Product development, Predictive maintenance, Industry 4.0 & Digital twin technologies",
-  },
-  {
-    name: "Kumar",
-    role: "Head-Alliance",
-    image: allianceHeadImage,
-    bio: "Leads strategic alliances and technology partnerships, building collaborations that help customers adopt and scale OJAS solutions across industrial ecosystems.",
+    name: "Neha Sharma",
+    role: "Head of Deployment",
+    image:
+      "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=800&q=80",
+    bio: "Takes OJAS platforms from prototype to production. Owns the partnership, integration and scale-up motion with industrial customers.",
   },
 ];
 
@@ -193,7 +186,7 @@ export default function About() {
         <div className="leadership-grid">
           {leadership.map(({ name, role, image, bio }, index) => (
             <article className="leader-card" key={name} data-testid={`leader-card-${index}`}>
-              <div className={`leader-media${name === "Sriram Thota" ? " leader-media-portrait" : ""}`}>
+              <div className="leader-media">
                 <Img src={image} alt={`${name}, ${role}`} loading="lazy" />
                 <div className="leader-media-shade" />
               </div>

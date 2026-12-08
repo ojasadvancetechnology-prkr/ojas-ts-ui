@@ -1,4 +1,3 @@
-import { IMAGES } from "@/data/imageLibrary";
 import aerospaceCardImg from "@/assets/Industries/discrete-manufacturing/ojas-aerospace-card.webp";
 import aerospaceSubImg from "@/assets/Industries/discrete-manufacturing/ojas-aerospace-sub.webp";
 
@@ -71,14 +70,33 @@ import textileCardImg from "@/assets/Industries/process-manufacturing/ojas-textt
 import textileSubImg from "@/assets/Industries/process-manufacturing/ojas-texttile-sub.webp";
 
 
+import governCardImg from "@/assets/Industries/smart-cities/ojas-govern-card.webp";
+import governHeroImg from "@/assets/Industries/smart-cities/ojas-govern-hero.webp";
+import governSubImg from "@/assets/Industries/smart-cities/ojas-govern-sub.webp";
 
+import smbuildCardImg from "@/assets/Industries/smart-cities/ojas-smbuild-card.webp";
+import smbuildHeroImg from "@/assets/Industries/smart-cities/ojas-smbuild-hero.webp";
 
+import smeduCardImg from "@/assets/Industries/smart-cities/ojas-smedu-card.webp";
+import smeduSubImg from "@/assets/Industries/smart-cities/ojas-smedu-sub.webp";
 
+import smenergyCardImg from "@/assets/Industries/smart-cities/ojas-smenergy-card.webp";
+import smenergySubImg from "@/assets/Industries/smart-cities/ojas-smenergy-sub.webp";
 
+import smretailCardImg from "@/assets/Industries/smart-cities/ojas-smretail-card.webp";
+import smretailSubImg from "@/assets/Industries/smart-cities/ojas-smretail-sub.webp";
 
+import smtransCardImg from "@/assets/Industries/smart-cities/ojas-smtrans-card.webp";
+import smtransSubImg from "@/assets/Industries/smart-cities/ojas-smtrans-sub.webp";
 
+import smwasteCardImg from "@/assets/Industries/smart-cities/ojas-smwaste-card.webp";
+import smwasteSubImg from "@/assets/Industries/smart-cities/ojas-smwaste-sub.webp";
 
+import smwaterHeroImg from "@/assets/Industries/smart-cities/ojas-smwater-hero.webp";
+import smwaterSubImg from "@/assets/Industries/smart-cities/ojas-smwater-sub.webp";
 
+import surveillanceCardImg from "@/assets/Industries/smart-cities/ojas-surveillance-card.webp";
+import surveillanceSubImg from "@/assets/Industries/smart-cities/ojas-surveillance-sub.webp";
 // =========================
 // Technology — Cards
 // =========================
@@ -189,21 +207,6 @@ export const INDUSTRY_SUBSECTIONS = {
         { icon: "LineChart", tag: "Yield Analytics", title: "Yield Visibility", description: "Analytics that surface yield trends and process signals across production." },
       ],
     },
-    feature: {
-      eyebrow: "New · Semiconductor Lab as a Service",
-      title: "LaaS – Lab as a Service",
-      description:
-        "Remote, cloud-connected semiconductor laboratories for R&D, prototyping, testing and validation, so teams can access professional lab capability without building their own.",
-      bullets: [
-        "R&D, testing and validation facilities",
-        "FPGA, SoC, IC and embedded systems testing",
-        "Remote access, lab automation and AI-based analytics",
-      ],
-      cta: "Explore LaaS",
-      to: "/industries/discrete-manufacturing/electronics-semiconductors/laas",
-      image: IMAGES.testSub,
-    },
-
     cta: {
       eyebrow: "Let’s build",
       title: "Build Smarter Electronics Operations.",
@@ -969,7 +972,7 @@ export const INDUSTRY_SUBSECTIONS = {
   },
 
   // 04 — CONSUMER PACKAGED GOODS
-  "process-manufacturing/consumer-packaged-goods": {
+  "process-manufacturing/cpg": {
     section: "Industries · Process Manufacturing",
 
     hero: {
@@ -1750,160 +1753,1072 @@ export const INDUSTRY_SUBSECTIONS = {
   // ============================================================
 
   // 01 — SMART GOVERNANCE & CITIZEN SERVICES
-  "technology-license-solutions/compute-in-industries": {
-    section: TECHNOLOGY_SECTION,
+  "smart-cities/smart-governance-citizen-services": {
+    section: "Industries · Smart Cities",
 
     hero: {
       index: "01",
-      eyebrow: "Compute in Industries",
-      title: "Compute in Industries",
-      headline: "The computing foundation of modern, intelligent factories.",
+      eyebrow: "Smart Governance & Citizen Services",
+      title: "Smart Governance",
+      headline: "Making public services more responsive and intelligent.",
       description:
-        "From industrial PCs and embedded controllers to edge, GPU and high-performance computing, OJAS helps industrial teams choose, integrate and operate the compute that runs AI, vision, control and analytics where the work happens.",
-      image: IMAGES.techHero,
+        "AI and digital technologies help governments streamline citizen services, improve operational visibility and make data-driven decisions.",
+      image: governHeroImg ,
     },
 
     focusAreas: [
-      { label: "Industrial Computing", icon: "Cog" },
-      { label: "Edge Computing", icon: "Network" },
-      { label: "AI Computing", icon: "BrainCircuit" },
-      { label: "GPU Computing", icon: "Gauge" },
-      { label: "Embedded Systems", icon: "Cpu" },
-      { label: "Industrial PCs", icon: "Activity" },
-      { label: "High-Performance Computing", icon: "Radio" },
+      { label: "Citizen Analytics", icon: "Users" },
+      { label: "Digital Services", icon: "Globe" },
+      { label: "AI Assistants", icon: "Bot" },
+      { label: "Service Monitoring", icon: "Activity" },
+      { label: "Command Centers", icon: "Monitor" },
     ],
 
     capabilities: {
-      eyebrow: "OJAS Technology Capability",
-      heading: "Right-sized compute, from sensor to data centre.",
+      eyebrow: "OJAS Capabilities",
+      heading: "How OJAS applies its stack to intelligent governance.",
       description:
-        "Industrial workloads span deterministic control, real-time vision, AI inference and heavy simulation. OJAS matches each workload to the right compute tier and integrates it with your automation, data and security architecture.",
-      image: IMAGES.edgecompSub,
+        "OJAS combines AI, Edge Computing, IoT and real-time analytics to help governments improve citizen services, operational visibility and data-driven decision-making.",
+      image: governSubImg ,
+
       inputs: [
-        { label: "Sensors & Machines", icon: "Radio" },
-        { label: "Industrial Data", icon: "Activity" },
-        { label: "AI Models", icon: "BrainCircuit" },
-        { label: "Vision & Video", icon: "Eye" },
+        { label: "AI", icon: "Cpu" },
+        { label: "IoT", icon: "Network" },
+        { label: "Digital Services", icon: "Globe" },
+        { label: "Real-Time Analytics", icon: "BarChart3" },
       ],
+
       outputs: [
-        { label: "Real-Time Control", icon: "Cog" },
-        { label: "Edge AI Inference", icon: "Cpu" },
-        { label: "Analytics & Insight", icon: "BarChart3" },
-        { label: "Simulation & Training", icon: "Gauge" },
-      ],
-    },
-
-    pillars: {
-      eyebrow: "Compute Domains",
-      heading: "Seven ways compute powers industry.",
-      description: "Select a domain to see its technical features, applications and benefits.",
-      items: [
-        {
-          slug: "industrial-computing", icon: "Factory", title: "Industrial Computing", image: IMAGES.techCard,
-          summary: "Ruggedised, long-lifecycle computing designed for factory and plant conditions.",
-          details: "Industrial computing covers computers and controllers built to run continuously in harsh environments, with wide temperature tolerance, vibration resistance, industrial I/O and long product availability.",
-          features: ["Fanless and ruggedised designs", "Wide operating temperature ranges", "Industrial I/O and fieldbus connectivity", "Long product lifecycle and support"],
-          applications: ["Machine control and HMI", "Line and cell controllers", "Data collection gateways"],
-          benefits: ["High reliability", "Stable long-term platform", "Fits existing plant infrastructure"],
-        },
-        {
-          slug: "edge-computing", icon: "Network", title: "Edge Computing", image: IMAGES.edgecompSub,
-          summary: "Compute placed next to machines for low latency, resilience and data privacy.",
-          details: "Edge computing processes data close to where it is created, reducing latency and bandwidth use and keeping operations running even when cloud connectivity is limited.",
-          features: ["Local data processing and buffering", "Containerised application deployment", "Remote fleet management", "Secure connection to cloud and enterprise systems"],
-          applications: ["Real-time monitoring", "Protocol translation and data normalisation", "Local analytics and alerting"],
-          benefits: ["Lower latency", "Reduced data transfer", "Operation during network outages"],
-        },
-        {
-          slug: "ai-computing", icon: "BrainCircuit", title: "AI Computing", image: IMAGES.edgeintelSub,
-          summary: "Compute platforms optimised to run machine-learning models in production.",
-          details: "AI computing combines accelerators, optimised runtimes and model deployment pipelines so that trained models run reliably on factory floors, in machines and at the edge.",
-          features: ["Inference accelerators and runtimes", "Model optimisation and quantisation", "Over-the-air model updates", "Monitoring of model performance"],
-          applications: ["Defect and anomaly detection", "Predictive maintenance models", "Operator assistance"],
-          benefits: ["Production-grade AI", "Faster inference", "Maintainable model lifecycle"],
-        },
-        {
-          slug: "gpu-computing", icon: "Gauge", title: "GPU Computing", image: IMAGES.nvidiaSub,
-          summary: "Parallel GPU acceleration for vision, simulation and deep-learning workloads.",
-          details: "GPUs execute thousands of operations in parallel, making them well suited to computer vision, deep learning training and inference, and physics-based simulation used in digital twins and robotics.",
-          features: ["CUDA-based acceleration", "Multi-camera video analytics", "Training and inference workflows", "Simulation and rendering"],
-          applications: ["Vision inspection", "Robot perception and simulation", "Digital twin visualisation"],
-          benefits: ["Large speed-ups for parallel workloads", "Scales from edge modules to servers", "Mature software ecosystem"],
-        },
-        {
-          slug: "embedded-systems", icon: "Cpu", title: "Embedded Systems", image: IMAGES.semiCard,
-          summary: "Purpose-built processors and boards integrated directly into machines and devices.",
-          details: "Embedded systems pair microcontrollers, SoCs and custom boards with firmware to deliver dedicated functions inside machines, sensors and instruments at low power and cost.",
-          features: ["Microcontroller, SoC and module-based designs", "Real-time operating systems and Linux", "Custom firmware and drivers", "Low-power operation"],
-          applications: ["Smart sensors and instruments", "Machine-embedded controllers", "Custom industrial devices"],
-          benefits: ["Compact and efficient", "Tailored to the product", "Deterministic behaviour"],
-        },
-        {
-          slug: "industrial-pcs", icon: "Server", title: "Industrial PCs", image: IMAGES.techHero,
-          summary: "Open, PC-based platforms for control, vision, visualisation and gateways.",
-          details: "Industrial PCs bring standard PC architecture into automation, running SCADA, vision, data and control software on hardware designed for continuous plant operation.",
-          features: ["Panel, box and rack form factors", "Support for industrial OS and virtualisation", "Expansion for cameras, I/O and accelerators", "Remote management options"],
-          applications: ["SCADA and HMI stations", "Machine vision computers", "Edge and gateway nodes"],
-          benefits: ["Flexible and upgradeable", "Wide software compatibility", "Consolidates workloads"],
-        },
-        {
-          slug: "high-performance-computing", icon: "Boxes", title: "High-Performance Computing", image: IMAGES.nvidiaCard,
-          summary: "Clusters and servers for large-scale simulation, training and data analysis.",
-          details: "High-performance computing aggregates many processors and accelerators to handle workloads too large for a single machine, such as engineering simulation, large model training and plant-wide analytics.",
-          features: ["Multi-node CPU/GPU clusters", "High-speed interconnect and storage", "Job scheduling and orchestration", "On-premises and cloud deployment"],
-          applications: ["Engineering and process simulation", "AI model training", "Large-scale data analytics"],
-          benefits: ["Handles very large workloads", "Shorter time to results", "Supports advanced R&D"],
-        },
-      ],
-    },
-
-    specs: {
-      eyebrow: "Technical Overview",
-      heading: "Choosing the right compute tier.",
-      description: "A typical way industrial workloads map to compute tiers. Final sizing depends on the application.",
-      columns: ["Tier", "Where it runs", "Typical role"],
-      rows: [
-        ["Embedded / controller", "Inside the machine or device", "Deterministic control, sensing, firmware functions"],
-        ["Industrial PC", "Machine, cell or line", "HMI, SCADA, vision, local control software"],
-        ["Edge AI node", "Near the process", "AI inference, data normalisation, local analytics"],
-        ["GPU workstation / server", "Plant or site server room", "Multi-camera vision, training, simulation"],
-        ["HPC cluster / cloud", "Data centre or cloud", "Large-scale simulation, model training, enterprise analytics"],
+        { label: "Citizen Analytics", icon: "Users" },
+        { label: "Service Monitoring", icon: "Activity" },
+        { label: "Digital Services", icon: "Globe" },
+        { label: "Command Centers", icon: "Monitor" },
       ],
     },
 
     applications: {
-      eyebrow: "Industrial Applications",
-      heading: "Where compute makes the difference.",
-      description: "Typical industrial uses of the compute technologies above.",
-      items: [
-        { icon: "Eye", tag: "Vision", title: "AI Quality Inspection", description: "GPU or edge-AI compute running camera-based inspection models inline at production speed." },
-        { icon: "Activity", tag: "Maintenance", title: "Predictive Maintenance", description: "Edge compute analysing vibration, temperature and current data to flag developing faults." },
-        { icon: "Bot", tag: "Robotics", title: "Robot Perception & Autonomy", description: "On-board AI computing for navigation, manipulation and safety perception in mobile and fixed robots." },
-        { icon: "Gauge", tag: "Digital Twin", title: "Simulation & Digital Twins", description: "GPU and HPC resources for physics simulation, virtual commissioning and factory twins." },
-        { icon: "Network", tag: "Connectivity", title: "Edge Data Platforms", description: "Industrial PCs and gateways that collect, contextualise and route machine data to enterprise and cloud." },
-        { icon: "Cpu", tag: "Embedded", title: "Smart Machines & Devices", description: "Embedded processors that add intelligence and connectivity directly into machines and instruments." },
-      ],
-    },
+      eyebrow: "Application Areas",
+      heading: "Where it works across public services.",
+      description:
+        "Practical smart governance and citizen-service applications mapped directly to the OJAS focus areas.",
 
-    related: {
-      eyebrow: "Related",
-      heading: "Explore connected topics.",
-      links: [
-        { label: "Edge Computing technology", to: "/technologies/on-device-ai-edge-ai/edge-computing" },
-        { label: "Edge Intelligence", to: "/technologies/on-device-ai-edge-ai/edge-intelligence" },
-        { label: "NVIDIA in the industrial ecosystem", to: "/ecosystem/nvidia" },
-        { label: "Industrial Edge Platforms", to: "/industries/technology-license-solutions/industrial-edge-platforms" },
+      items: [
+        {
+          icon: "Users",
+          tag: "Citizen Analytics",
+          title: "Citizen Analytics",
+          description:
+            "Analytics that help governments understand citizen activity and service requirements.",
+        },
+        {
+          icon: "Globe",
+          tag: "Digital Services",
+          title: "Digital Public Services",
+          description:
+            "Connected digital services designed to make public interactions more responsive.",
+        },
+        {
+          icon: "Bot",
+          tag: "AI Assistants",
+          title: "AI Assistants",
+          description:
+            "AI-powered assistants that support citizen interactions and service delivery.",
+        },
+        {
+          icon: "Activity",
+          tag: "Service Monitoring",
+          title: "Service Monitoring",
+          description:
+            "Real-time monitoring for improved visibility into public-service operations.",
+        },
+        {
+          icon: "Monitor",
+          tag: "Command Centers",
+          title: "Intelligent Command Centers",
+          description:
+            "Centralized operational intelligence for monitoring services and making data-driven decisions.",
+        },
       ],
     },
 
     cta: {
       eyebrow: "Let’s build",
-      title: "Build the Right Compute Foundation.",
+      title: "Build More Intelligent Public Services.",
       description:
-        "Talk to OJAS about industrial, edge, GPU, embedded and high-performance computing for your automation, AI and robotics requirements.",
+        "Tell us about the governance or citizen-service challenge you’re working on — our team will help shape the right AI, IoT and analytics approach.",
     },
   },
 
+
+  // 02 — SMART ENERGY & UTILITIES
+  "smart-cities/smart-energy-utilities": {
+    section: "Industries · Smart Cities",
+
+    hero: {
+      index: "02",
+      eyebrow: "Smart Energy & Utilities",
+      title: "Smart Energy & Utilities",
+      headline: "Making energy infrastructure more intelligent and efficient.",
+      description:
+        "Monitor distributed energy assets and utilities in real time while using analytics to improve efficiency, reliability and resource utilization.",
+      image: smenergyCardImg ,
+    },
+
+    focusAreas: [
+      { label: "Energy Monitoring", icon: "Activity" },
+      { label: "Smart Grids", icon: "Network" },
+      { label: "Renewable Energy", icon: "Sun" },
+      { label: "Asset Analytics", icon: "BarChart3" },
+      { label: "Energy Optimization", icon: "Zap" },
+    ],
+
+    capabilities: {
+      eyebrow: "OJAS Capabilities",
+      heading: "How OJAS applies its stack to smart energy infrastructure.",
+      description:
+        "OJAS combines IoT, Edge Computing, AI and real-time analytics to monitor distributed energy assets and improve reliability, efficiency and resource utilization.",
+      image: smenergySubImg ,
+
+      inputs: [
+        { label: "IoT", icon: "Network" },
+        { label: "Edge AI", icon: "Cpu" },
+        { label: "Energy Data", icon: "Zap" },
+        { label: "Asset Data", icon: "Activity" },
+      ],
+
+      outputs: [
+        { label: "Energy Monitoring", icon: "Activity" },
+        { label: "Smart Grids", icon: "Network" },
+        { label: "Asset Analytics", icon: "BarChart3" },
+        { label: "Energy Optimization", icon: "TrendingUp" },
+      ],
+    },
+
+    applications: {
+      eyebrow: "Application Areas",
+      heading: "Where it works across energy infrastructure.",
+      description:
+        "Practical smart energy and utility applications mapped directly to the OJAS focus areas.",
+
+      items: [
+        {
+          icon: "Activity",
+          tag: "Energy Monitoring",
+          title: "Real-Time Energy Monitoring",
+          description:
+            "Monitor distributed energy assets and utilities in real time.",
+        },
+        {
+          icon: "Network",
+          tag: "Smart Grids",
+          title: "Smart Grid Intelligence",
+          description:
+            "Connected intelligence for improved visibility across energy infrastructure.",
+        },
+        {
+          icon: "Sun",
+          tag: "Renewable Energy",
+          title: "Renewable Energy Intelligence",
+          description:
+            "Analytics and monitoring for connected renewable-energy assets.",
+        },
+        {
+          icon: "BarChart3",
+          tag: "Asset Analytics",
+          title: "Asset Analytics",
+          description:
+            "Analytics that transform distributed asset data into operational insight.",
+        },
+        {
+          icon: "Zap",
+          tag: "Energy Optimization",
+          title: "Energy Optimization",
+          description:
+            "Identify consumption patterns and opportunities to improve resource utilization.",
+        },
+      ],
+    },
+
+    cta: {
+      eyebrow: "Let’s build",
+      title: "Build Smarter Energy Infrastructure.",
+      description:
+        "Tell us about your energy or utility challenge — our team will help shape the right IoT, Edge AI and analytics approach.",
+    },
+  },
+
+
+  // 03 — SMART WATER MANAGEMENT
+  "smart-cities/smart-water-management": {
+    section: "Industries · Smart Cities",
+
+    hero: {
+      index: "03",
+      eyebrow: "Smart Water Management",
+      title: "Smart Water Management",
+      headline: "Turning water infrastructure into an intelligent network.",
+      description:
+        "Monitor water distribution, consumption, quality and infrastructure conditions to improve efficiency and detect problems early.",
+      image: smwaterHeroImg ,
+    },
+
+    focusAreas: [
+      { label: "Leak Detection", icon: "Droplets" },
+      { label: "Water Quality", icon: "ShieldCheck" },
+      { label: "Smart Metering", icon: "Gauge" },
+      { label: "Distribution Analytics", icon: "BarChart3" },
+      { label: "Predictive Maintenance", icon: "Wrench" },
+    ],
+
+    capabilities: {
+      eyebrow: "OJAS Capabilities",
+      heading: "How OJAS applies its stack to intelligent water networks.",
+      description:
+        "OJAS combines IoT, Edge Analytics, AI and connected sensors to monitor water infrastructure, consumption and quality while identifying anomalies early.",
+      image:smwaterSubImg  ,
+
+      inputs: [
+        { label: "IoT", icon: "Network" },
+        { label: "Sensors", icon: "Radio" },
+        { label: "Edge Analytics", icon: "Cpu" },
+        { label: "Smart Meters", icon: "Gauge" },
+      ],
+
+      outputs: [
+        { label: "Leak Detection", icon: "Droplets" },
+        { label: "Water Quality", icon: "ShieldCheck" },
+        { label: "Distribution Analytics", icon: "BarChart3" },
+        { label: "Predictive Maintenance", icon: "Wrench" },
+      ],
+    },
+
+    applications: {
+      eyebrow: "Application Areas",
+      heading: "Where it works across water infrastructure.",
+      description:
+        "Practical smart water management applications mapped directly to the OJAS focus areas.",
+
+      items: [
+        {
+          icon: "Droplets",
+          tag: "Leak Detection",
+          title: "Intelligent Leak Detection",
+          description:
+            "Connected monitoring to identify potential leaks and abnormal water behavior.",
+        },
+        {
+          icon: "ShieldCheck",
+          tag: "Water Quality",
+          title: "Water Quality Monitoring",
+          description:
+            "Monitoring and analytics for water quality and infrastructure conditions.",
+        },
+        {
+          icon: "Gauge",
+          tag: "Smart Metering",
+          title: "Smart Metering",
+          description:
+            "Connected metering for improved visibility into water consumption.",
+        },
+        {
+          icon: "BarChart3",
+          tag: "Distribution Analytics",
+          title: "Distribution Analytics",
+          description:
+            "Analytics that provide visibility across water distribution networks.",
+        },
+        {
+          icon: "Wrench",
+          tag: "Predictive Maintenance",
+          title: "Infrastructure Monitoring",
+          description:
+            "Predictive intelligence for water infrastructure and critical assets.",
+        },
+      ],
+    },
+
+    cta: {
+      eyebrow: "Let’s build",
+      title: "Build Smarter Water Networks.",
+      description:
+        "Tell us about your water infrastructure challenge — our team will help shape the right IoT, Edge Analytics and predictive-intelligence approach.",
+    },
+  },
+
+
+  // 04 — SMART WASTE MANAGEMENT
+  "smart-cities/smart-waste-management": {
+    section: "Industries · Smart Cities",
+
+    hero: {
+      index: "04",
+      eyebrow: "Smart Waste Management",
+      title: "Smart Waste Management",
+      headline: "Making waste collection smarter and more sustainable.",
+      description:
+        "AI and IoT can help optimize collection routes, monitor waste levels and improve resource utilization across urban environments.",
+      image:smwasteCardImg ,
+    },
+
+    focusAreas: [
+      { label: "Smart Bins", icon: "Trash2" },
+      { label: "Route Optimization", icon: "Route" },
+      { label: "Waste Analytics", icon: "BarChart3" },
+      { label: "Fleet Monitoring", icon: "Truck" },
+      { label: "Recycling Intelligence", icon: "Recycle" },
+    ],
+
+    capabilities: {
+      eyebrow: "OJAS Capabilities",
+      heading: "How OJAS applies its stack to intelligent waste management.",
+      description:
+        "OJAS combines AI, IoT, connected sensors and analytics to monitor waste levels, optimize collection routes and improve resource utilization.",
+      image: smwasteSubImg ,
+
+      inputs: [
+        { label: "IoT", icon: "Network" },
+        { label: "AI", icon: "Cpu" },
+        { label: "Fleet Data", icon: "Truck" },
+        { label: "Waste Data", icon: "Trash2" },
+      ],
+
+      outputs: [
+        { label: "Smart Bins", icon: "Trash2" },
+        { label: "Route Optimization", icon: "Route" },
+        { label: "Fleet Monitoring", icon: "Truck" },
+        { label: "Waste Analytics", icon: "BarChart3" },
+      ],
+    },
+
+    applications: {
+      eyebrow: "Application Areas",
+      heading: "Where it works across waste operations.",
+      description:
+        "Practical smart waste management applications mapped directly to the OJAS focus areas.",
+
+      items: [
+        {
+          icon: "Trash2",
+          tag: "Smart Bins",
+          title: "Smart Bin Monitoring",
+          description:
+            "Connected monitoring of waste levels across urban collection points.",
+        },
+        {
+          icon: "Route",
+          tag: "Route Optimization",
+          title: "Collection Route Optimization",
+          description:
+            "Analytics that help optimize collection routes and resource utilization.",
+        },
+        {
+          icon: "BarChart3",
+          tag: "Waste Analytics",
+          title: "Waste Analytics",
+          description:
+            "Data-driven visibility into waste collection and urban waste patterns.",
+        },
+        {
+          icon: "Truck",
+          tag: "Fleet Monitoring",
+          title: "Collection Fleet Intelligence",
+          description:
+            "Monitoring of collection fleets and operational activity.",
+        },
+        {
+          icon: "Recycle",
+          tag: "Recycling Intelligence",
+          title: "Recycling Intelligence",
+          description:
+            "Intelligent analytics to support improved resource and recycling operations.",
+        },
+      ],
+    },
+
+    cta: {
+      eyebrow: "Let’s build",
+      title: "Build Smarter Waste Operations.",
+      description:
+        "Tell us about your waste-management challenge — our team will help shape the right AI, IoT and analytics approach.",
+    },
+  },
+
+
+  // 05 — SMART MOBILITY & TRANSPORT
+  "smart-cities/smart-mobility-transport": {
+    section: "Industries · Smart Cities",
+
+    hero: {
+      index: "05",
+      eyebrow: "Smart Mobility & Transport",
+      title: "Smart Mobility",
+      headline: "Intelligent mobility for connected cities.",
+      description:
+        "Use AI, computer vision and real-time data to improve traffic flow, transportation efficiency, parking and urban mobility.",
+      image: smtransCardImg ,
+    },
+
+    focusAreas: [
+      { label: "Traffic Analytics", icon: "Car" },
+      { label: "Smart Parking", icon: "ParkingCircle" },
+      { label: "Fleet Intelligence", icon: "Truck" },
+      { label: "Public Transport", icon: "Bus" },
+      { label: "Road Safety", icon: "ShieldCheck" },
+    ],
+
+    capabilities: {
+      eyebrow: "OJAS Capabilities",
+      heading: "How OJAS applies its stack to intelligent urban mobility.",
+      description:
+        "OJAS combines AI, computer vision, Edge Computing and real-time analytics to understand traffic, mobility patterns and transportation conditions.",
+      image: smtransSubImg ,
+
+      inputs: [
+        { label: "Computer Vision", icon: "Eye" },
+        { label: "AI", icon: "Cpu" },
+        { label: "Real-Time Data", icon: "Activity" },
+        { label: "IoT", icon: "Network" },
+      ],
+
+      outputs: [
+        { label: "Traffic Analytics", icon: "BarChart3" },
+        { label: "Smart Parking", icon: "ParkingCircle" },
+        { label: "Fleet Intelligence", icon: "Truck" },
+        { label: "Road Safety", icon: "ShieldCheck" },
+      ],
+    },
+
+    applications: {
+      eyebrow: "Application Areas",
+      heading: "Where it works across urban mobility.",
+      description:
+        "Practical smart mobility and transport applications mapped directly to the OJAS focus areas.",
+
+      items: [
+        {
+          icon: "Car",
+          tag: "Traffic Analytics",
+          title: "Traffic Analytics",
+          description:
+            "AI-powered traffic analytics for real-time visibility into vehicle movement and congestion.",
+        },
+        {
+          icon: "ParkingCircle",
+          tag: "Smart Parking",
+          title: "Smart Parking",
+          description:
+            "Connected intelligence for monitoring parking activity and improving utilization.",
+        },
+        {
+          icon: "Truck",
+          tag: "Fleet Intelligence",
+          title: "Fleet Intelligence",
+          description:
+            "Real-time fleet data and analytics for improved transportation visibility.",
+        },
+        {
+          icon: "Bus",
+          tag: "Public Transport",
+          title: "Public Transport Intelligence",
+          description:
+            "Analytics that support improved visibility into public transportation operations.",
+        },
+        {
+          icon: "ShieldCheck",
+          tag: "Road Safety",
+          title: "Road Safety Analytics",
+          description:
+            "Computer vision and real-time intelligence for identifying traffic and safety events.",
+        },
+      ],
+    },
+
+    cta: {
+      eyebrow: "Let’s build",
+      title: "Build Smarter Urban Mobility.",
+      description:
+        "Tell us about your mobility challenge — our team will help shape the right computer vision, Edge AI and analytics approach.",
+    },
+  },
+
+
+  // 06 — SMART PUBLIC SAFETY
+  "smart-cities/smart-public-safety": {
+    section: "Industries · Smart Cities",
+
+    hero: {
+      index: "06",
+      eyebrow: "Smart Public Safety",
+      title: "Smart Public Safety",
+      headline: "Proactive intelligence for safer communities.",
+      description:
+        "AI-powered video analytics and edge intelligence enable real-time monitoring and faster identification of safety and security events.",
+      image: surveillanceCardImg ,
+    },
+
+    focusAreas: [
+      { label: "Video Analytics", icon: "Video" },
+      { label: "Threat Detection", icon: "ShieldAlert" },
+      { label: "Crowd Monitoring", icon: "Users" },
+      { label: "Emergency Response", icon: "Siren" },
+      { label: "Public Surveillance", icon: "Eye" },
+    ],
+
+    capabilities: {
+      eyebrow: "OJAS Capabilities",
+      heading: "How OJAS applies its stack to intelligent public safety.",
+      description:
+        "OJAS combines Computer Vision, Edge AI, video analytics and real-time intelligence to monitor public environments and identify safety and security events.",
+      image: surveillanceSubImg  ,
+
+      inputs: [
+        { label: "Computer Vision", icon: "Eye" },
+        { label: "Edge AI", icon: "Cpu" },
+        { label: "Video Analytics", icon: "Video" },
+        { label: "IoT", icon: "Network" },
+      ],
+
+      outputs: [
+        { label: "Event Detection", icon: "Radar" },
+        { label: "Threat Detection", icon: "ShieldAlert" },
+        { label: "Crowd Monitoring", icon: "Users" },
+        { label: "Emergency Response", icon: "Siren" },
+      ],
+    },
+
+    applications: {
+      eyebrow: "Application Areas",
+      heading: "Where it works across public environments.",
+      description:
+        "Practical smart public safety applications mapped directly to the OJAS focus areas.",
+
+      items: [
+        {
+          icon: "Video",
+          tag: "Video Analytics",
+          title: "AI Video Analytics",
+          description:
+            "Continuous analysis of camera feeds to identify predefined events and anomalies in real time.",
+        },
+        {
+          icon: "ShieldAlert",
+          tag: "Threat Detection",
+          title: "Threat Detection",
+          description:
+            "Edge intelligence that helps identify potential safety and security events.",
+        },
+        {
+          icon: "Users",
+          tag: "Crowd Monitoring",
+          title: "Crowd Monitoring",
+          description:
+            "Real-time intelligence for understanding activity in large public spaces.",
+        },
+        {
+          icon: "Siren",
+          tag: "Emergency Response",
+          title: "Emergency Response Intelligence",
+          description:
+            "Faster identification of events requiring attention and response.",
+        },
+        {
+          icon: "Eye",
+          tag: "Public Surveillance",
+          title: "Intelligent Surveillance",
+          description:
+            "AI-powered surveillance that reduces dependence on continuous manual monitoring.",
+        },
+      ],
+    },
+
+    cta: {
+      eyebrow: "Let’s build",
+      title: "Build Safer, More Intelligent Cities.",
+      description:
+        "Tell us about your public-safety challenge — our team will help shape the right computer vision, Edge AI and video-analytics approach.",
+    },
+  },
+
+
+  // 07 — SMART HEALTHCARE
+  "smart-cities/smart-healthcare": {
+    section: "Industries · Smart Cities",
+
+    hero: {
+      index: "07",
+      eyebrow: "Smart Healthcare",
+      title: "Smart Healthcare",
+      headline: "Connected intelligence for better healthcare delivery.",
+      description:
+        "Digital platforms, AI and connected infrastructure can improve access, resource utilization and operational visibility across healthcare facilities.",
+      image:smenergyCardImg ,
+    },
+
+    focusAreas: [
+      { label: "Patient Flow", icon: "Users" },
+      { label: "Smart Hospitals", icon: "Building2" },
+      { label: "Remote Monitoring", icon: "Activity" },
+      { label: "Resource Analytics", icon: "BarChart3" },
+      { label: "AI Assistants", icon: "Bot" },
+    ],
+
+    capabilities: {
+      eyebrow: "OJAS Capabilities",
+      heading: "How OJAS applies its stack to connected healthcare environments.",
+      description:
+        "OJAS combines AI, connected infrastructure, IoT and analytics to improve healthcare operational visibility, resource utilization and connected service delivery.",
+      image: smenergySubImg ,
+
+      inputs: [
+        { label: "AI", icon: "Cpu" },
+        { label: "IoT", icon: "Network" },
+        { label: "Connected Infrastructure", icon: "Building2" },
+        { label: "Analytics", icon: "BarChart3" },
+      ],
+
+      outputs: [
+        { label: "Patient Flow", icon: "Users" },
+        { label: "Remote Monitoring", icon: "Activity" },
+        { label: "Resource Analytics", icon: "BarChart3" },
+        { label: "AI Assistants", icon: "Bot" },
+      ],
+    },
+
+    applications: {
+      eyebrow: "Application Areas",
+      heading: "Where it works across healthcare environments.",
+      description:
+        "Practical smart healthcare applications mapped directly to the OJAS focus areas.",
+
+      items: [
+        {
+          icon: "Users",
+          tag: "Patient Flow",
+          title: "Patient Flow Intelligence",
+          description:
+            "Analytics that improve visibility into patient movement and healthcare operations.",
+        },
+        {
+          icon: "Building2",
+          tag: "Smart Hospitals",
+          title: "Smart Hospital Operations",
+          description:
+            "Connected infrastructure and intelligence for improved hospital operations.",
+        },
+        {
+          icon: "Activity",
+          tag: "Remote Monitoring",
+          title: "Remote Monitoring",
+          description:
+            "Connected monitoring capabilities for healthcare environments and operations.",
+        },
+        {
+          icon: "BarChart3",
+          tag: "Resource Analytics",
+          title: "Resource Analytics",
+          description:
+            "Analytics that help healthcare facilities understand and optimize resource utilization.",
+        },
+        {
+          icon: "Bot",
+          tag: "AI Assistants",
+          title: "AI Assistants",
+          description:
+            "AI-powered assistance for connected healthcare service environments.",
+        },
+      ],
+    },
+
+    cta: {
+      eyebrow: "Let’s build",
+      title: "Build More Intelligent Healthcare Operations.",
+      description:
+        "Tell us about your healthcare challenge — our team will help shape the right AI, IoT and analytics approach.",
+    },
+  },
+
+
+  // 08 — SMART EDUCATION
+  "smart-cities/smart-education": {
+    section: "Industries · Smart Cities",
+
+    hero: {
+      index: "08",
+      eyebrow: "Smart Education",
+      title: "Smart Education",
+      headline: "Creating intelligent learning and institutional environments.",
+      description:
+        "AI, connected infrastructure and analytics can help educational institutions improve safety, operations, resource utilization and learning experiences.",
+      image: smeduCardImg ,
+    },
+
+    focusAreas: [
+      { label: "Smart Classrooms", icon: "Presentation" },
+      { label: "Campus Safety", icon: "ShieldCheck" },
+      { label: "AI Learning", icon: "BrainCircuit" },
+      { label: "Asset Management", icon: "Package" },
+      { label: "Analytics", icon: "BarChart3" },
+    ],
+
+    capabilities: {
+      eyebrow: "OJAS Capabilities",
+      heading: "How OJAS applies its stack to intelligent education environments.",
+      description:
+        "OJAS combines AI, connected infrastructure and analytics to improve educational safety, operations, resource utilization and learning environments.",
+      image: smeduSubImg ,
+
+      inputs: [
+        { label: "AI", icon: "Cpu" },
+        { label: "Connected Infrastructure", icon: "Network" },
+        { label: "IoT", icon: "Radio" },
+        { label: "Analytics", icon: "BarChart3" },
+      ],
+
+      outputs: [
+        { label: "Smart Classrooms", icon: "Presentation" },
+        { label: "Campus Safety", icon: "ShieldCheck" },
+        { label: "Asset Management", icon: "Package" },
+        { label: "Analytics", icon: "BarChart3" },
+      ],
+    },
+
+    applications: {
+      eyebrow: "Application Areas",
+      heading: "Where it works across education environments.",
+      description:
+        "Practical smart education applications mapped directly to the OJAS focus areas.",
+
+      items: [
+        {
+          icon: "Presentation",
+          tag: "Smart Classrooms",
+          title: "Smart Classrooms",
+          description:
+            "Connected classroom environments supported by intelligent infrastructure.",
+        },
+        {
+          icon: "ShieldCheck",
+          tag: "Campus Safety",
+          title: "Campus Safety",
+          description:
+            "AI and connected infrastructure supporting safer educational environments.",
+        },
+        {
+          icon: "BrainCircuit",
+          tag: "AI Learning",
+          title: "AI Learning",
+          description:
+            "AI-powered capabilities that support intelligent learning environments.",
+        },
+        {
+          icon: "Package",
+          tag: "Asset Management",
+          title: "Asset Management",
+          description:
+            "Connected asset visibility for educational institutions and campuses.",
+        },
+        {
+          icon: "BarChart3",
+          tag: "Analytics",
+          title: "Institutional Analytics",
+          description:
+            "Analytics for operational visibility and resource utilization.",
+        },
+      ],
+    },
+
+    cta: {
+      eyebrow: "Let’s build",
+      title: "Build Smarter Learning Environments.",
+      description:
+        "Tell us about your education challenge — our team will help shape the right AI, connected-infrastructure and analytics approach.",
+    },
+  },
+
+
+  // 09 — SMART INFRASTRUCTURE & BUILDINGS
+  "smart-cities/smart-infrastructure-buildings": {
+    section: "Industries · Smart Cities",
+
+    hero: {
+      index: "09",
+      eyebrow: "Smart Infrastructure & Buildings",
+      title: "Smart Infrastructure & Buildings",
+      headline: "Making buildings intelligent from the inside out.",
+      description:
+        "Connect building systems, sensors and infrastructure to improve energy efficiency, safety, occupancy management and operational performance.",
+      image: smbuildCardImg ,
+    },
+
+    focusAreas: [
+      { label: "Building Automation", icon: "Building2" },
+      { label: "Energy Management", icon: "Zap" },
+      { label: "Predictive Maintenance", icon: "Wrench" },
+      { label: "Occupancy Analytics", icon: "Users" },
+      { label: "Digital Twins", icon: "Box" },
+    ],
+
+    capabilities: {
+      eyebrow: "OJAS Capabilities",
+      heading: "How OJAS applies its stack to intelligent buildings.",
+      description:
+        "OJAS connects building systems, sensors and infrastructure with IoT, Edge AI, automation and analytics to improve operational performance.",
+      image: smbuildHeroImg ,
+
+      inputs: [
+        { label: "IoT", icon: "Network" },
+        { label: "Building Systems", icon: "Building2" },
+        { label: "Sensors", icon: "Radio" },
+        { label: "Edge AI", icon: "Cpu" },
+      ],
+
+      outputs: [
+        { label: "Building Automation", icon: "Cog" },
+        { label: "Energy Management", icon: "Zap" },
+        { label: "Occupancy Analytics", icon: "Users" },
+        { label: "Digital Twins", icon: "Box" },
+      ],
+    },
+
+    applications: {
+      eyebrow: "Application Areas",
+      heading: "Where it works across intelligent buildings.",
+      description:
+        "Practical smart infrastructure and building applications mapped directly to the OJAS focus areas.",
+
+      items: [
+        {
+          icon: "Building2",
+          tag: "Building Automation",
+          title: "Building Automation",
+          description:
+            "Connected building systems that improve operational visibility and control.",
+        },
+        {
+          icon: "Zap",
+          tag: "Energy Management",
+          title: "Energy Management",
+          description:
+            "Analytics and connected systems for improved building energy efficiency.",
+        },
+        {
+          icon: "Wrench",
+          tag: "Predictive Maintenance",
+          title: "Predictive Maintenance",
+          description:
+            "Monitoring of building equipment and infrastructure to identify abnormal conditions.",
+        },
+        {
+          icon: "Users",
+          tag: "Occupancy Analytics",
+          title: "Occupancy Analytics",
+          description:
+            "Real-time occupancy intelligence for improved building utilization.",
+        },
+        {
+          icon: "Box",
+          tag: "Digital Twins",
+          title: "Digital Twins",
+          description:
+            "Connected digital representations of infrastructure and building systems.",
+        },
+      ],
+    },
+
+    cta: {
+      eyebrow: "Let’s build",
+      title: "Build Smarter Buildings.",
+      description:
+        "Tell us about your infrastructure challenge — our team will help shape the right IoT, Edge AI, automation and digital-twin approach.",
+    },
+  },
+
+
+  // 10 — RETAIL & TOURISM
+  "smart-cities/retail-tourism": {
+    section: "Industries · Smart Cities",
+
+    hero: {
+      index: "10",
+      eyebrow: "Retail & Tourism",
+      title: "Retail & Tourism",
+      headline: "Creating intelligent experiences for visitors and consumers.",
+      description:
+        "AI-powered analytics, computer vision and connected infrastructure help retail and tourism environments understand activity, improve safety and enhance customer experiences.",
+      image: smretailCardImg ,
+    },
+
+    focusAreas: [
+      { label: "Visitor Analytics", icon: "Users" },
+      { label: "Smart Retail", icon: "Store" },
+      { label: "Crowd Intelligence", icon: "UsersRound" },
+      { label: "Tourism Analytics", icon: "Map" },
+      { label: "Intelligent Security", icon: "ShieldCheck" },
+    ],
+
+    capabilities: {
+      eyebrow: "OJAS Capabilities",
+      heading: "How OJAS applies its stack to intelligent retail and tourism environments.",
+      description:
+        "OJAS combines AI, computer vision, IoT and connected infrastructure to understand activity, improve safety and enhance customer and visitor experiences.",
+      image: smretailSubImg ,
+
+      inputs: [
+        { label: "AI", icon: "Cpu" },
+        { label: "Computer Vision", icon: "Eye" },
+        { label: "IoT", icon: "Network" },
+        { label: "Real-Time Analytics", icon: "BarChart3" },
+      ],
+
+      outputs: [
+        { label: "Visitor Analytics", icon: "Users" },
+        { label: "Smart Retail", icon: "Store" },
+        { label: "Crowd Intelligence", icon: "UsersRound" },
+        { label: "Intelligent Security", icon: "ShieldCheck" },
+      ],
+    },
+
+    applications: {
+      eyebrow: "Application Areas",
+      heading: "Where it works across visitor and consumer environments.",
+      description:
+        "Practical retail and tourism applications mapped directly to the OJAS focus areas.",
+
+      items: [
+        {
+          icon: "Users",
+          tag: "Visitor Analytics",
+          title: "Visitor Analytics",
+          description:
+            "Analytics that help understand visitor activity and movement across retail and tourism environments.",
+        },
+        {
+          icon: "Store",
+          tag: "Smart Retail",
+          title: "Smart Retail Intelligence",
+          description:
+            "Connected intelligence for retail environments and customer activity.",
+        },
+        {
+          icon: "UsersRound",
+          tag: "Crowd Intelligence",
+          title: "Crowd Intelligence",
+          description:
+            "Computer vision and analytics for understanding activity in high-traffic environments.",
+        },
+        {
+          icon: "Map",
+          tag: "Tourism Analytics",
+          title: "Tourism Analytics",
+          description:
+            "Data-driven intelligence for understanding visitor activity and tourism environments.",
+        },
+        {
+          icon: "ShieldCheck",
+          tag: "Intelligent Security",
+          title: "Intelligent Security",
+          description:
+            "AI-powered monitoring to improve safety and security across visitor environments.",
+        },
+      ],
+    },
+
+    cta: {
+      eyebrow: "Let’s build",
+      title: "Build More Intelligent Visitor Experiences.",
+      description:
+        "Tell us about your retail or tourism challenge — our team will help shape the right AI, computer vision and connected-infrastructure approach.",
+    },
+  },
+
+
+  "technology-license-solutions/nvidia-jetson": {
+    section: TECHNOLOGY_SECTION,
+
+    hero: {
+      index: "01",
+      eyebrow: "NVIDIA Jetson",
+      title: "NVIDIA Jetson",
+      headline: "Edge AI for intelligent machines and real-time applications.",
+      description:
+        "NVIDIA Jetson platforms enable high-performance AI inference at the edge for computer vision, robotics, autonomous systems and industrial applications.",
+      image: nvidiaCardImg ,
+    },
+
+    focusAreas: [
+      { label: "Edge AI", icon: "Cpu" },
+      { label: "Computer Vision", icon: "Eye" },
+      { label: "Robotics", icon: "Bot" },
+      { label: "Autonomous Systems", icon: "Navigation" },
+    ],
+
+    capabilities: {
+      eyebrow: "OJAS Technology Capability",
+      heading: "High-performance intelligence at the edge.",
+      description:
+        "OJAS works with NVIDIA Jetson platforms to enable high-performance AI inference for computer vision, robotics, autonomous systems and industrial applications.",
+      image: nvidiaSubImg ,
+
+      inputs: [
+        { label: "AI Models", icon: "BrainCircuit" },
+        { label: "Computer Vision", icon: "Eye" },
+        { label: "Sensors", icon: "Radio" },
+        { label: "Real-Time Data", icon: "Activity" },
+      ],
+
+      outputs: [
+        { label: "Edge AI", icon: "Cpu" },
+        { label: "Intelligent Machines", icon: "Bot" },
+        { label: "Autonomous Systems", icon: "Navigation" },
+        { label: "Real-Time Applications", icon: "Zap" },
+      ],
+    },
+
+    applications: {
+      eyebrow: "Technology Applications",
+      heading: "Where NVIDIA Jetson enables intelligence.",
+      description:
+        "NVIDIA Jetson provides the edge AI compute foundation for intelligent machines and real-time industrial applications.",
+
+      items: [
+        {
+          icon: "Cpu",
+          tag: "Edge AI",
+          title: "Edge AI Inference",
+          description:
+            "High-performance AI inference deployed close to where data is generated.",
+        },
+        {
+          icon: "Eye",
+          tag: "Computer Vision",
+          title: "Computer Vision",
+          description:
+            "AI-powered visual intelligence for real-time perception and analysis.",
+        },
+        {
+          icon: "Bot",
+          tag: "Robotics",
+          title: "Intelligent Robotics",
+          description:
+            "Edge AI capabilities for robotic and intelligent-machine applications.",
+        },
+        {
+          icon: "Navigation",
+          tag: "Autonomous Systems",
+          title: "Autonomous Systems",
+          description:
+            "Edge computing support for systems that need real-time perception and decision-making.",
+        },
+      ],
+    },
+
+    cta: {
+      eyebrow: "Let’s build",
+      title: "Build Intelligent Edge Applications.",
+      description:
+        "Talk to OJAS about integrating NVIDIA Jetson into your AI, computer vision, robotics or autonomous-system requirements.",
+    },
+  },
 
 
   // ============================================================
@@ -2375,362 +3290,6 @@ export const INDUSTRY_SUBSECTIONS = {
       title: "Connect Automation With Intelligence.",
       description:
         "Talk to OJAS about integrating MES, SCADA, HMI and automation systems with modern software and analytics platforms.",
-    },
-  },
-
-  "technology-license-solutions/ai-vision-licensing": {
-    section: TECHNOLOGY_SECTION,
-
-    hero: {
-      index: "07",
-      eyebrow: "AI & Computer Vision Platforms",
-      title: "AI & Computer Vision Platforms",
-      headline: "Production-ready vision and AI software for industrial scale.",
-      description:
-        "Select, license and deploy enterprise computer vision, deep learning and edge inference platforms tailored for defect detection, safety monitoring and automated inspection.",
-      image: nvidiaSubImg,
-    },
-
-    focusAreas: [
-      { label: "Computer Vision", icon: "Eye" },
-      { label: "Edge Inference", icon: "Cpu" },
-      { label: "Model Lifecycle", icon: "Layers" },
-      { label: "Quality Inspection", icon: "ScanSearch" },
-      { label: "Safety AI", icon: "ShieldCheck" },
-    ],
-
-    capabilities: {
-      eyebrow: "OJAS Technology Capability",
-      heading: "Operationalizing AI vision platforms on the shopfloor.",
-      description:
-        "OJAS pairs leading AI and computer vision software licenses with camera integration, edge hardware sizing and MLOps workflows so vision systems run reliably in production.",
-      image: nvidiaCardImg,
-
-      inputs: [
-        { label: "Industrial Cameras", icon: "Camera" },
-        { label: "Vision SDKs", icon: "Eye" },
-        { label: "Edge GPUs", icon: "Cpu" },
-        { label: "Annotated Datasets", icon: "Database" },
-      ],
-
-      outputs: [
-        { label: "Automated Inspection", icon: "ScanSearch" },
-        { label: "Real-Time Alerts", icon: "Activity" },
-        { label: "Higher Yield", icon: "BarChart3" },
-        { label: "Scalable AI Fleet", icon: "Network" },
-      ],
-    },
-
-    applications: {
-      eyebrow: "Technology Applications",
-      heading: "Where licensed AI vision delivers immediate value.",
-      description:
-        "Enterprise AI and vision platforms accelerate deployment across inspection, safety and process monitoring.",
-
-      items: [
-        {
-          icon: "ScanSearch",
-          tag: "Quality",
-          title: "Automated Visual Inspection",
-          description:
-            "Deploy licensed vision platforms to detect surface, assembly and packaging defects in real time.",
-        },
-        {
-          icon: "ShieldCheck",
-          tag: "Safety",
-          title: "Workplace Safety & PPE Detection",
-          description:
-            "Monitor restricted zones, PPE compliance and ergonomic risks across industrial facilities.",
-        },
-        {
-          icon: "Cpu",
-          tag: "Edge AI",
-          title: "Edge Inference Deployment",
-          description:
-            "Optimize and license runtime engines for low-latency inference directly on factory-floor hardware.",
-        },
-        {
-          icon: "Layers",
-          tag: "MLOps",
-          title: "Fleet Model Management",
-          description:
-            "Manage model versioning, retraining and over-the-air updates across multi-site camera deployments.",
-        },
-      ],
-    },
-
-    cta: {
-      eyebrow: "Let’s build",
-      title: "Scale Industrial Vision With Confidence.",
-      description:
-        "Talk to OJAS about selecting, licensing and deploying AI and computer vision platforms across your facilities.",
-    },
-  },
-
-  "technology-license-solutions/digital-twin-simulation": {
-    section: TECHNOLOGY_SECTION,
-
-    hero: {
-      index: "08",
-      eyebrow: "Digital Twin & Simulation Platforms",
-      title: "Digital Twin & Simulation Platforms",
-      headline: "Simulate, validate and optimize before you build or change.",
-      description:
-        "Bring physics-accurate 3D digital twins, discrete-event simulation and virtual commissioning platforms into your engineering and operations workflow.",
-      image: techindustryHeroImg,
-    },
-
-    focusAreas: [
-      { label: "3D Digital Twins", icon: "Boxes" },
-      { label: "Virtual Commissioning", icon: "Cpu" },
-      { label: "Process Simulation", icon: "Activity" },
-      { label: "Layout Optimization", icon: "LayoutDashboard" },
-      { label: "Live Telemetry Sync", icon: "Network" },
-    ],
-
-    capabilities: {
-      eyebrow: "OJAS Technology Capability",
-      heading: "Connecting virtual models with live plant reality.",
-      description:
-        "OJAS helps engineering teams license, configure and integrate digital twin and simulation platforms with live PLC, SCADA and IoT data streams.",
-      image: techindustryCardImg,
-
-      inputs: [
-        { label: "CAD & BIM Models", icon: "Boxes" },
-        { label: "PLC & Robotics Logic", icon: "Cog" },
-        { label: "Live IoT Streams", icon: "Network" },
-        { label: "Production Schedules", icon: "BarChart3" },
-      ],
-
-      outputs: [
-        { label: "Faster Commissioning", icon: "Gauge" },
-        { label: "Bottleneck Visibility", icon: "Eye" },
-        { label: "Scenario Testing", icon: "GitBranch" },
-        { label: "Optimized Throughput", icon: "Factory" },
-      ],
-    },
-
-    applications: {
-      eyebrow: "Technology Applications",
-      heading: "Turning simulation software into operational advantage.",
-      description:
-        "Digital twin platforms reduce risk during line launches, retrofits and continuous throughput optimization.",
-
-      items: [
-        {
-          icon: "Cog",
-          tag: "Commissioning",
-          title: "Virtual Commissioning",
-          description:
-            "Validate PLC code, robot paths and cell logic virtually before physical installation.",
-        },
-        {
-          icon: "Factory",
-          tag: "Planning",
-          title: "Factory Layout & Line Balancing",
-          description:
-            "Simulate material flow, buffer sizing and operator movement to eliminate bottlenecks.",
-        },
-        {
-          icon: "Network",
-          tag: "Live Twin",
-          title: "Real-Time Operational Twins",
-          description:
-            "Bind live sensor and MES telemetry to 3D plant models for unified operational visibility.",
-        },
-        {
-          icon: "BarChart3",
-          tag: "Optimization",
-          title: "What-If Scenario Analysis",
-          description:
-            "Test product mix changes, shift schedules and energy strategies without disrupting live output.",
-        },
-      ],
-    },
-
-    cta: {
-      eyebrow: "Let’s build",
-      title: "Build Your Industrial Digital Twin.",
-      description:
-        "Talk to OJAS about licensing and integrating digital twin and simulation platforms for your operations.",
-    },
-  },
-
-  "technology-license-solutions/ot-cybersecurity-platforms": {
-    section: TECHNOLOGY_SECTION,
-
-    hero: {
-      index: "09",
-      eyebrow: "Industrial Cybersecurity & OT Governance",
-      title: "Industrial Cybersecurity & OT Governance",
-      headline: "Protect connected factories without slowing operations.",
-      description:
-        "Deploy purpose-built OT security, asset discovery, network segmentation and compliance platforms designed for industrial control environments.",
-      image: kepwareHeroImg,
-    },
-
-    focusAreas: [
-      { label: "OT Asset Visibility", icon: "Eye" },
-      { label: "Network Segmentation", icon: "Network" },
-      { label: "Threat Detection", icon: "ShieldCheck" },
-      { label: "Secure Remote Access", icon: "Lock" },
-      { label: "Compliance", icon: "FileCheck" },
-    ],
-
-    capabilities: {
-      eyebrow: "OJAS Technology Capability",
-      heading: "Securing OT/IT convergence from sensor to cloud.",
-      description:
-        "OJAS helps industrial organizations select, license and deploy non-intrusive OT cybersecurity platforms that protect PLCs, SCADA and edge infrastructure while preserving uptime.",
-      image: kepwareSubImg,
-
-      inputs: [
-        { label: "OT Network Traffic", icon: "Network" },
-        { label: "Asset Inventories", icon: "Database" },
-        { label: "Control Systems", icon: "Cpu" },
-        { label: "Security Policies", icon: "ShieldCheck" },
-      ],
-
-      outputs: [
-        { label: "Continuous Visibility", icon: "Eye" },
-        { label: "Anomaly Containment", icon: "Lock" },
-        { label: "Audit Readiness", icon: "FileCheck" },
-        { label: "Resilient Uptime", icon: "Activity" },
-      ],
-    },
-
-    applications: {
-      eyebrow: "Technology Applications",
-      heading: "Defense-in-depth tailored for industrial networks.",
-      description:
-        "OT cybersecurity platforms safeguard connected manufacturing without interfering with deterministic control.",
-
-      items: [
-        {
-          icon: "Eye",
-          tag: "Discovery",
-          title: "Passive OT Asset Inventory",
-          description:
-            "Automatically identify PLCs, HMIs, switches and firmware versions without active scanning.",
-        },
-        {
-          icon: "Network",
-          tag: "Architecture",
-          title: "Zone & Conduit Segmentation",
-          description:
-            "Enforce IEC 62443 network boundaries between corporate IT, DMZ and shopfloor OT layers.",
-        },
-        {
-          icon: "ShieldCheck",
-          tag: "Monitoring",
-          title: "Real-Time OT Threat Detection",
-          description:
-            "Detect unauthorized configuration changes, protocol anomalies and lateral movement early.",
-        },
-        {
-          icon: "Lock",
-          tag: "Access",
-          title: "Zero-Trust Remote Maintenance",
-          description:
-            "Provide audited, time-bound remote access for OEMs and support engineers.",
-        },
-      ],
-    },
-
-    cta: {
-      eyebrow: "Let’s build",
-      title: "Secure Your Connected Operations.",
-      description:
-        "Talk to OJAS about licensing and deploying OT cybersecurity and governance platforms across your plants.",
-    },
-  },
-
-  "technology-license-solutions/enterprise-license-management": {
-    section: TECHNOLOGY_SECTION,
-
-    hero: {
-      index: "10",
-      eyebrow: "Enterprise Software & License Optimization",
-      title: "Enterprise Software & License Optimization",
-      headline: "Right-size, govern and scale your industrial software stack.",
-      description:
-        "From architecture selection and multi-site volume licensing to renewal governance and adoption enablement, OJAS simplifies how enterprises procure and operationalize industrial technology.",
-      image: iotHeroImg,
-    },
-
-    focusAreas: [
-      { label: "Platform Selection", icon: "Layers" },
-      { label: "Volume Licensing", icon: "FileCheck" },
-      { label: "Multi-Site Rollout", icon: "Factory" },
-      { label: "Compliance & Renewals", icon: "ShieldCheck" },
-      { label: "Cost Optimization", icon: "BarChart3" },
-    ],
-
-    capabilities: {
-      eyebrow: "OJAS Technology Capability",
-      heading: "From license procurement to measurable plant adoption.",
-      description:
-        "OJAS aligns commercial licensing models with technical architecture so organizations avoid shelfware, eliminate compliance gaps and scale proven platforms across every site.",
-      image: iotSubImg,
-
-      inputs: [
-        { label: "Site Requirements", icon: "Factory" },
-        { label: "Existing Software Estate", icon: "Database" },
-        { label: "Vendor Roadmaps", icon: "GitBranch" },
-        { label: "Budget & SLA Targets", icon: "BarChart3" },
-      ],
-
-      outputs: [
-        { label: "Optimized Spend", icon: "Gauge" },
-        { label: "Standardized Stack", icon: "Layers" },
-        { label: "Faster Rollouts", icon: "Activity" },
-        { label: "Single-Partner Support", icon: "ShieldCheck" },
-      ],
-    },
-
-    applications: {
-      eyebrow: "Technology Applications",
-      heading: "Structured governance for industrial software estates.",
-      description:
-        "Ensure every software license translates into operational value across plants and engineering teams.",
-
-      items: [
-        {
-          icon: "Layers",
-          tag: "Advisory",
-          title: "Architecture & Vendor Evaluation",
-          description:
-            "Compare industrial platforms objectively against latency, protocol and scalability requirements.",
-        },
-        {
-          icon: "FileCheck",
-          tag: "Licensing",
-          title: "Enterprise & Multi-Site Licensing",
-          description:
-            "Consolidate edge, IoT, AI and automation software licenses under transparent commercial terms.",
-        },
-        {
-          icon: "Factory",
-          tag: "Deployment",
-          title: "Standardized Plant Rollout",
-          description:
-            "Replicate validated reference architectures rapidly across brownfield and greenfield sites.",
-        },
-        {
-          icon: "BarChart3",
-          tag: "Lifecycle",
-          title: "Utilization & Renewal Governance",
-          description:
-            "Track seat and node usage to right-size renewals and maximize return on technology investment.",
-        },
-      ],
-    },
-
-    cta: {
-      eyebrow: "Let’s build",
-      title: "Simplify Your Industrial Software Stack.",
-      description:
-        "Talk to OJAS about licensing, standardizing and scaling technology platforms across your enterprise.",
     },
   },
 };

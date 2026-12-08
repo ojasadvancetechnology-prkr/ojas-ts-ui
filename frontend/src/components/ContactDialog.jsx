@@ -4,7 +4,6 @@ import { contactFieldLimits, validateContactForm } from "@/lib/contactValidation
 import InterestSelect from "@/components/InterestSelect";
 import PhoneInput from "@/components/PhoneInput";
 import { ENQUIRY_INTEREST_OPTIONS } from "@/constants/navigation";
-import { enquiryEmail } from "@/constants/contact";
 
 const ContactDialogContext = createContext(null);
 const emptyForm = { name: "", company: "", email: "", phone: "", subject: "", message: "" };
@@ -44,13 +43,13 @@ export function EnquiryForm({ className = "", testIdPrefix = "contact" }) {
     }
     setIsSubmitting(true);
     try {
-      const response = await fetch(`${import.meta.env.VITE_API_BASE_URL || ""}/api/contact`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+      const response = await fetch(`${import.meta.env.VITE_API_BASE_URL || "http://localhost:8000"}/api/contact`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
       if (!response.ok) throw new Error("Unable to send enquiry");
       setSubmitted(true);
       setForm(emptyForm);
-      window.setTimeout(() => setSubmitted(false), 8000);
+      window.setTimeout(() => setSubmitted(false), 5000);
     } catch {
-      setError(enquiryEmail() ? `We couldn't send your enquiry right now. Please email ${enquiryEmail()}.` : "We couldn't send your enquiry right now. Please try again in a few minutes.");
+      setError("We couldn't send your enquiry right now. Please email contact@ojas-ts.com.");
     } finally {
       setIsSubmitting(false);
     }
@@ -67,7 +66,7 @@ export function EnquiryForm({ className = "", testIdPrefix = "contact" }) {
     {submitted && (
       <div className="contact-alert contact-success" data-testid={`${testIdPrefix}-success`} role="status">
         <CheckCircle2 size={16} />
-        <span>Thank you — your enquiry has been sent. Our team will be in touch shortly.</span>
+        <span>Thanks — your enquiry is queued. We&rsquo;ll be in touch shortly.</span>
       </div>
     )}
     <div className="contact-form-grid">
