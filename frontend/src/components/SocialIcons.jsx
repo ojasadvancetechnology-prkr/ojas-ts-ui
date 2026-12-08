@@ -25,3 +25,9 @@ export const InstagramIcon = (props) => (
 );
 
 export const YoutubeIcon = () => (<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" /><path d="m10 9 5 3-5 3z" fill="currentColor" stroke="none" /></svg>);
+
+export const FacebookIcon = (props) => (
+  <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true" {...props}>
+    <path d="M13.5 22v-9h3l.5-3.5h-3.5V7.25c0-1.01.28-1.7 1.73-1.7H17V2.42A23.7 23.7 0 0 0 14.42 2C11.86 2 10 3.56 10 6.43V9.5H7V13h3v9h3.5z" />
+  </svg>
+);

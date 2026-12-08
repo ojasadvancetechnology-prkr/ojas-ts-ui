@@ -28,11 +28,12 @@ export const CONTACT = {
   mapEmbedUrl: "",
   mapUrl: "https://maps.app.goo.gl/bB4y4tbmMhKcXMns5",
   social: {
-    linkedin: "",
-    x: "",
-    instagram: "",
-    youtube: "",
+    linkedin: "https://www.linkedin.com/company/ojas-nexora-software-india-private-limited/home/?viewAsMember=true",
+    x: "https://x.com/ojasphysicalai",
+    instagram: "https://www.instagram.com/ojas.physicalai?utm_source=qr&gwpx=MWRjZ3U1aGoxMmJ0Zg==",
+    youtube: "https://www.youtube.com/channel/UCLpGbZQG3rXbfeAvGLBKFRQ",
     github: "",
+    facebook: "https://www.facebook.com/share/1FiccVMe97/",
   },
 };
 

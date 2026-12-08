@@ -9,4 +9,6 @@
 - [x] Remove the added Technology & License Solutions case studies.
 - [x] Display all 14 listed ecosystem companies as Process Manufacturing-style image cards with descriptive matter.
 - [x] Verify the updated preview and package the revised source ZIP.
-- [ ] Connect social icons to real profiles — waiting for the user's LinkedIn and Instagram URLs (outside this request).
+- [x] Connect LinkedIn, Instagram, X, Facebook and YouTube icons to the supplied OJAS accounts.
+- [x] Replace Basavaraj and Dhananjay portraits with the supplied photos.
+- [x] Verify updated preview and package v12.

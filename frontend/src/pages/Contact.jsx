@@ -3,7 +3,7 @@ import { EnquiryForm } from "@/components/ContactDialog";
 import usePageTitle from "@/lib/usePageTitle";
 import { CONTACT, PLACEHOLDERS } from "@/constants/contact";
 
-import { LinkedinIcon, TwitterIcon, GithubIcon, InstagramIcon } from "@/components/SocialIcons";
+import { LinkedinIcon, TwitterIcon, GithubIcon, InstagramIcon, YoutubeIcon, FacebookIcon } from "@/components/SocialIcons";
 
 const buildChannels = () => [
   { icon: Mail, label: "Email", value: CONTACT.email || PLACEHOLDERS.email, href: CONTACT.email ? `mailto:${CONTACT.email}` : null, testid: "contact-email", placeholder: !CONTACT.email },
@@ -25,6 +25,8 @@ const buildSocials = () =>
     { icon: TwitterIcon, label: "X (Twitter)", href: CONTACT.social.x, testid: "contact-twitter" },
     { icon: GithubIcon, label: "GitHub", href: CONTACT.social.github, testid: "contact-github" },
     { icon: InstagramIcon, label: "Instagram", href: CONTACT.social.instagram, testid: "contact-instagram" },
+    { icon: YoutubeIcon, label: "YouTube", href: CONTACT.social.youtube, testid: "contact-youtube" },
+    { icon: FacebookIcon, label: "Facebook", href: CONTACT.social.facebook, testid: "contact-facebook" },
   ].filter((item) => item.href || item.label === "LinkedIn" || item.label === "Instagram");
 
 export default function Contact() {

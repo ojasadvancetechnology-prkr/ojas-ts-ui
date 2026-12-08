@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { LinkedinIcon, InstagramIcon, TwitterIcon, YoutubeIcon, GithubIcon } from "@/components/SocialIcons";
+import { LinkedinIcon, InstagramIcon, TwitterIcon, YoutubeIcon, GithubIcon, FacebookIcon } from "@/components/SocialIcons";
 import { CONTACT, PLACEHOLDERS, enquiryEmail } from "@/constants/contact";
 
 const SOCIAL_LABELS = [
@@ -8,6 +8,7 @@ const SOCIAL_LABELS = [
   ["instagram", "Instagram", InstagramIcon],
   ["youtube", "YouTube", YoutubeIcon],
   ["github", "GitHub", GithubIcon],
+  ["facebook", "Facebook", FacebookIcon],
 ];
 
 export default function Footer() {
