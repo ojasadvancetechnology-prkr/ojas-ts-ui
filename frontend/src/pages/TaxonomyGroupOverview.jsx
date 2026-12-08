@@ -2,7 +2,6 @@ import Img from "@/components/Img";
 import { Link, Navigate, useParams } from "react-router-dom";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import CaseStudiesSection from "@/components/CaseStudiesSection";
-import { ECOSYSTEM, ECOSYSTEM_DISCLAIMER } from "@/data/ecosystem";
 
 export default function TaxonomyGroupOverview({ nav }) {
   const { groupSlug } = useParams();
@@ -25,13 +24,9 @@ export default function TaxonomyGroupOverview({ nav }) {
         data-testid="taxonomy-group-intro"
       >
         <div className="hero-media" aria-hidden="true">
-          {group.heroImages
-            ? group.heroImages.map((image, index) => (
-                <Img key={`${group.slug}-hero-${index}`} src={image} alt="" />
-              ))
-            : group.items.slice(0, 4).map((item) => (
-                <Img key={item.slug} src={item.image} alt="" />
-              ))}
+          {group.items.slice(0, 4).map((item) => (
+            <Img key={item.slug} src={item.image} alt="" />
+          ))}
           <div className="hero-media-shade" />
         </div>
 
@@ -58,11 +53,10 @@ export default function TaxonomyGroupOverview({ nav }) {
       {/* =====================================================
           CAPABILITIES
           ===================================================== */}
-      {group.items.length > 0 && (
-        <section
-          className="taxonomy-group-grid-section"
-          data-testid="taxonomy-group-grid-section"
-        >
+      <section
+        className="taxonomy-group-grid-section"
+        data-testid="taxonomy-group-grid-section"
+      >
         <div className="taxonomy-group-section-header">
           <div>
             <div className="eyebrow">Capabilities</div>
@@ -125,69 +119,7 @@ export default function TaxonomyGroupOverview({ nav }) {
             </Link>
           ))}
         </div>
-        </section>
-      )}
-
-      {/* Technology & License Solutions uses the same image-card layout as
-          Process Manufacturing, with every listed company linking to its
-          existing technology detail page. */}
-      {group.slug === "technology-license-solutions" && (
-        <section
-          className="taxonomy-group-grid-section"
-          data-testid="technology-license-companies"
-        >
-          <div className="taxonomy-group-section-header">
-            <div>
-              <div className="eyebrow">Technology &amp; License Solutions</div>
-              <h2>
-                Platforms for
-                <span> connected industry.</span>
-              </h2>
-            </div>
-            <p>
-              Explore the industrial software, automation, AI, robotics and
-              cybersecurity companies in the technology ecosystem OJAS works
-              with to engineer and deploy connected operations.
-            </p>
-          </div>
-
-          <div className="taxonomy-group-grid">
-            {ECOSYSTEM.map((company, index) => (
-              <Link
-                to={`/ecosystem/${company.slug}`}
-                key={company.slug}
-                className="taxonomy-image-card"
-                data-testid={`technology-license-card-${company.slug}`}
-              >
-                <div className="taxonomy-image-card-media">
-                  <Img src={company.images[0]} alt="" loading="lazy" />
-                  <div className="taxonomy-image-card-shade" />
-                  <span className="taxonomy-image-card-index">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  <span className="taxonomy-image-card-arrow">
-                    <ArrowUpRight size={17} />
-                  </span>
-                </div>
-
-                <div className="taxonomy-image-card-body">
-                  <span className="taxonomy-image-card-tag">
-                    {company.category}
-                  </span>
-                  <h3>{company.name}</h3>
-                  <p>{company.tagline}</p>
-                  <span className="card-link">
-                    Explore technology
-                    <ArrowRight size={15} />
-                  </span>
-                </div>
-              </Link>
-            ))}
-          </div>
-
-          <p className="ecosystem-disclaimer">{ECOSYSTEM_DISCLAIMER}</p>
-        </section>
-      )}
+      </section>
 
       {/* =====================================================
           CASE STUDIES

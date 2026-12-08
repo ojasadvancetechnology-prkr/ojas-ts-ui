@@ -1,5 +1,3 @@
-import { ECOSYSTEM } from "@/data/ecosystem";
-import { LAAS_PATH } from "@/data/laas";
 import aerospaceimg from "@/assets/Industries/discrete-manufacturing/ojas-aerospace-card.webp";
 import automotiveimg from "@/assets/Industries/discrete-manufacturing/ojas-automotive-card.webp";
 import cleanEnergyimg from "@/assets/Industries/discrete-manufacturing/ojas-cleanenergy-card.webp";
@@ -22,6 +20,15 @@ import textileCardImg from "@/assets/Industries/process-manufacturing/ojas-textt
 import cementCardImg from "@/assets/Industries/process-manufacturing/ojas-cement-card.webp";
 import agriCardImg from "@/assets/Industries/process-manufacturing/ojas-agri-card.webp";
 
+import governCardImg from "@/assets/Industries/smart-cities/ojas-govern-card.webp";
+import smbuildCardImg from "@/assets/Industries/smart-cities/ojas-smbuild-card.webp";
+import smeduCardImg from "@/assets/Industries/smart-cities/ojas-smedu-card.webp";
+import smenergyCardImg from "@/assets/Industries/smart-cities/ojas-smenergy-card.webp";
+import smretailCardImg from "@/assets/Industries/smart-cities/ojas-smretail-card.webp";
+import smtransCardImg from "@/assets/Industries/smart-cities/ojas-smtrans-card.webp";
+import smwasteCardImg from "@/assets/Industries/smart-cities/ojas-smwaste-card.webp";
+import surveillanceCardImg from "@/assets/Industries/smart-cities/ojas-surveillance-card.webp";
+import smwaterHeroImg from "@/assets/Industries/smart-cities/ojas-smwater-hero.webp";
 
 
 import autoCardImg from "@/assets/Industries/tech-lisc/ojas-auto-card.webp";
@@ -96,6 +103,15 @@ const IMG = {
   agri:         agriCardImg,
   chemical:     chemicalCardImg,
 
+  govern:      governCardImg, 
+  smbuild:      smbuildCardImg,
+  smedu:        smeduCardImg,
+  smenergy:     smenergyCardImg,
+  smretail:     smretailCardImg,
+  smtrans:      smtransCardImg,
+  smwaste:      smwasteCardImg,
+  surveillance: surveillanceCardImg,
+  smwater:      smwaterHeroImg,
 
   auto:         autoCardImg,
   iot:          iotCardImg,
@@ -158,7 +174,6 @@ export const INDUSTRIES_NAV = {
         it("Aerospace & Defense", "aerospace-defense", "Precision Systems", "Safety-critical AI, avionics and autonomy for aerospace and defense platforms.", "aerospace"),
         it("Industrial Equipment / Heavy Machinery", "industrial-equipment", "Heavy Machinery", "Predictive intelligence for turbines, cranes, presses and heavy equipment fleets.", "industry"),
         it("Electronics & Semiconductors", "electronics-semiconductors", "Precision Electronics", "AI-powered inspection and yield analytics across electronics manufacturing lines.", "semiconductor"),
-        it("LaaS – Lab as a Service", "electronics-semiconductors/laas", "Semiconductor Labs", "Remote, cloud-connected semiconductor laboratories for design, test and validation on demand.", "test"),
         it("Consumer Durables / Appliances", "consumer-durables", "Appliance Lines", "High-volume assembly, quality and defect intelligence for consumer durables.", "applnces"),
         it("Medical Devices", "medical-devices", "Regulated Manufacturing", "Vision, traceability and validation systems for regulated medical device production.", "medical"),
         it("Fabricated Metal / Components", "fabricated-metal", "Metal Forming", "Adaptive control and quality AI for stamping, welding and precision metalwork.", "fabricimg"),
@@ -186,16 +201,36 @@ export const INDUSTRIES_NAV = {
       ],
     },
     {
+      label: "Smart Cities",
+      slug: "smart-cities",
+      comment: "Engineering Intelligent, Connected and Resilient Cities",
+      tagline: "Cities are becoming increasingly connected, data-driven and dependent on intelligent infrastructure. OJAS brings together AI, Edge Computing, Computer Vision, IoT, Robotics and real-time analytics to help cities improve services, safety, sustainability and quality of life. From intelligent infrastructure and utilities to mobility, healthcare, education and public safety, OJAS enables cities to turn real-time data into actionable intelligence.",
+      items: [
+        it("Smart Governance & Citizen Services", "smart-governance-citizen-services", "Governance", "AI-powered citizen services, workflows and civic operations for cities.", "govern"),
+        it("Smart Energy & Utilities", "smart-energy-utilities", "Energy Grids", "Real-time grid, utility and consumption intelligence for city networks.", "smenergy"),
+        it("Smart Water Management", "smart-water-management", "Water Systems", "Leak detection, quality analytics and asset intelligence for water networks.", "smbuild"),
+        it("Smart Waste Management", "smart-waste-management", "Waste Ops", "Route, bin and processing analytics for smarter urban waste management.", "smwaste"),
+        it("Smart Mobility & Transport", "smart-mobility-transport", "Urban Mobility", "Traffic, transit and autonomous mobility intelligence for connected cities.", "automotive"),
+        it("Smart Public Safety", "smart-public-safety", "Public Safety", "Vision and analytics for surveillance, emergency response and public safety.", "surveillance"),
+        it("Smart Healthcare", "smart-healthcare", "Health Systems", "Connected healthcare, telemetry and clinical operations intelligence.", "medical"),
+        it("Smart Education", "smart-education", "EdTech", "AI, analytics and connected infrastructure for modern educational campuses.", "smedu"),
+        it("Smart Infrastructure & Buildings", "smart-infrastructure-buildings", "Built Environment", "Building automation, energy and occupancy intelligence for smart infrastructure.", "smbuild"),
+        it("Retail & Tourism", "retail-tourism", "Retail & Hospitality", "Vision and analytics for smart retail, hospitality and tourism experiences.", "smretail"),
+      ],
+    },
+    {
       label: "Technology & License Solutions",
       slug: "technology-license-solutions",
       comment: "Technology Platforms. Engineering Expertise. One Intelligent Ecosystem.",
       tagline: "OJAS brings together leading technology platforms with deep engineering expertise to help organizations accelerate the adoption of AI, Edge Computing, Industrial IoT and Automation. From edge AI hardware and industrial connectivity to IoT and automation platforms, OJAS helps customers select, integrate, deploy and operationalize the right technologies for their business.",
-      // Preserve the existing hero artwork without showing the removed capability cards.
-      heroImages: [mvidiaCardImg, kepwareCardImg, litmusCardImg, techindustryCardImg],
-      items: [],
-      // Industrial ecosystem companies, listed in the navigation dropdown under this
-      // group (no partnership is implied). Each links to its /ecosystem/<slug> page.
-      partners: ECOSYSTEM.map(({ slug, name }) => ({ label: name, path: `/ecosystem/${slug}` })),
+      items: [
+        it("NVIDIA Jetson", "nvidia-jetson", "Edge AI Hardware", "Deployment-grade solutions built on the NVIDIA Jetson edge AI platform.", "mvidia"),
+        it("Kepware", "kepware", "Industrial Connectivity", "OPC-UA connectivity solutions powered by PTC Kepware for industrial data.", "kepware"),
+        it("Litmus", "litmus", "Industrial DataOps", "Real-time industrial data platform integrations with Litmus Edge.", "litmus"),
+        it("Industrial Edge Platforms", "industrial-edge-platforms", "Edge Platforms", "Certified deployments on Siemens, Advantech and other edge platforms.", "semiconductor"),
+        it("IoT Platforms", "iot-platforms", "IoT Stack", "Integrations with leading IoT platforms for scalable telemetry and control.", "iot"),
+        it("Automation Software", "automation-software", "SCADA & MES", "Partnerships with automation software vendors across SCADA and MES.", "techindustry"),
+      ],
     },
   ],
 };
@@ -203,8 +238,6 @@ export const INDUSTRIES_NAV = {
 export const TECHNOLOGIES_NAV = {
   overview: { label: "Overview", path: "/technologies" },
   section: "Technologies",
-  // Extra single-link rows shown at the end of the dropdown (below the last group).
-  extraLinks: [{ label: "Lab as a Service", path: LAAS_PATH }],
   groups: [
     { 
       label: "Embodied (Physical AI) & Robotics",
